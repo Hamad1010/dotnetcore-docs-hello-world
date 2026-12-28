@@ -4,6 +4,8 @@
     python3 channel/06-tools/clean_recording.py EP001 path/to/recording.m4a --isolate   (ElevenLabs Voice Isolator first)
     python3 channel/06-tools/clean_recording.py EP001 --marks     (only re-align the words, after a small text change)
     … --reuse-stt     a re-run after a change to the sound only: scenes of the same length keep their transcripts (no cost)
+    … --same-edit     the same recording sent again after a reset: every pause as in the approved edit (sync/timings.json),
+                      so the captions, chapters and visuals made for it still fit (EP005, 28 Dec 2026)
     … --voice=studio  the v5 studio sound (EP001–EP003) instead of the podcast voice
     … --voice=clear   the clearer voice (proposed for EP005, 10 Nov 2026): less boom, the missing top put back
 
@@ -49,14 +51,17 @@ loudness of work/raw.wav (10 ms steps): cut in a quiet stretch, and leave a natu
 Everything stays in the git-ignored audio/ folder: the owner's voice is never committed. Only the edit is: audio/timings.json
 and audio/cuts.json are copied to <episode>/sync/ (no sound in them), so after a reset of the session's machine the
 captions and chapters come back with `npm run render -- EP00N --captions`, and the owner's recording, sent again, gives
-the same cut with the same cuts.json.
+the same cut with the same cuts.json and `--same-edit` (the speech-to-text changes with time: its punctuation, which sets
+how long a pause may be, and the way it spells names).
 """
 import json
 import os
 import re
 import subprocess
 import sys
+import time
 import wave
+from concurrent.futures import ThreadPoolExecutor
 from difflib import SequenceMatcher
 
 import numpy as np
@@ -143,8 +148,12 @@ def transcribe(path):
            '-F', 'timestamps_granularity=word', '-F', 'tag_audio_events=false']
     if os.environ.get('ELEVENLABS_API_KEY'):
         cmd[1:1] = ['-H', f"xi-api-key: {os.environ['ELEVENLABS_API_KEY']}"]
-    out = subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
-    data = json.loads(out)
+    for wait in (10, 20, 40, 0):
+        out = subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
+        data = json.loads(out)
+        if 'words' in data or not re.search(r'too_many_concurrent_requests|system_busy', out):
+            break
+        time.sleep(wait)  # four scenes are sent at a time: more than some plans allow at once
     if 'words' not in data:
         sys.exit(f'speech-to-text failed: {out[:300]}')
     return [w for w in data['words'] if w.get('type') == 'word']
@@ -229,8 +238,46 @@ def find_words(words, phrase):
                  if all(same(fw[k], norm(words[i + k]['text'])) >= 0.75 for k in range(len(fw)))), None)
 
 
-def plan_cuts(group, narration, x, cuts=(), heard=()):
-    """Kept spans [(start, end[, crossfade])] in seconds for one scene, what was removed, and the kept words."""
+def phrase_starts(items, hit, tails, kt, like):
+    """--same-edit: when each phrase (the words after a pause) started in the approved edit's finished scene, by the number
+    of its first kept word. The median over its first six words, so one word's wrong time doesn't move it."""
+    script_word = {}
+    for k, j in enumerate(hit):
+        if j is not None and not tails[k]:
+            script_word.setdefault(j, k)
+    opens = [n for n in range(len(items)) if n == 0 or items[n]['cut'] or items[n]['start'] - items[n - 1]['end'] > PAUSE_CAP['word']]
+    aim = {}
+    for n, end in zip(opens, opens[1:] + [len(items)]):
+        at = [like['marks'][script_word[w['j']]] - (kt(w['start']) - kt(items[n]['start'])) for w in items[n:min(end, n + 6)] if w['j'] in script_word]
+        if at:
+            aim[n] = float(np.median(at))
+    return aim
+
+
+def quietest(x, a, b, length, floor, breath=False):
+    """Which `length` seconds to take out of the pause [a, b]: its quietest stretch, or a shorter one when that would take
+    sound louder than `floor` with it (the speech-to-text can end a word early, while its last sound still goes on).
+    `breath`: the loudest stretch under `floor` instead, so the breath in the middle of the pause goes with it.
+    Returns (start, end), or None when less than 60 ms can go."""
+    hop = int(0.005 * SR)
+    seg = x[int(a * SR):int(b * SR)]
+    n = len(seg) // hop
+    if n < 12:
+        return None
+    level = np.convolve((seg[:n * hop].reshape(n, hop) ** 2).mean(1), np.ones(4) / 4, 'same')
+    for size in range(min(n, int(length / 0.005)), 11, -1):
+        windows = np.lib.stride_tricks.sliding_window_view(level, size)
+        fits = np.flatnonzero(windows.max(1) <= floor)
+        if len(fits):
+            total = windows[fits].sum(1)
+            i = fits[int(np.argmax(total) if breath else np.argmin(total))]
+            return a + i * 0.005, a + (i + size) * 0.005
+    return None
+
+
+def plan_cuts(group, narration, x, cuts=(), heard=(), like=None):
+    """Kept spans [(start, end[, crossfade])] in seconds for one scene, what was removed, the kept words, and the stretches
+    to leave alone. `like`: this scene in the approved edit (sync/timings.json), whose pauses to follow (--same-edit)."""
     said = [norm(w) for w in spoken_words(narration)]
 
     def in_script(seq):  # the phrase is in the script (spelling may differ a little: وحدة / واحدة)
@@ -286,7 +333,7 @@ def plan_cuts(group, narration, x, cuts=(), heard=()):
     # recitation): the script expects them between two heard words, so that stretch is speech, not a pause. It is kept
     # whole: never tightened, never silenced as a breath (EP004's «وقفة» lost its verse and hadith before this, 18 Nov).
     script, tails = spoken_words(narration), number_tails(narration)
-    hit = align(script, group, heard_forms(narration))
+    hit = hear(narration, group)
     protect = []
     for k, j in enumerate(hit):
         if j is not None or not norm(script[k]) or tails[k]:
@@ -300,24 +347,38 @@ def plan_cuts(group, narration, x, cuts=(), heard=()):
             removed.append(('kept: words the transcript missed', a, f'{b - a:.2f}s'))
     # Each kept word, with the stretch of audio removed just before it (dropped words, or the first half of a stutter).
     items, pending = [], None
-    for w in group:
+    for j, w in enumerate(group):
         if id(w) not in kept:
             pending = [w['start'], w['end']] if pending is None else [pending[0], w['end']]
             continue
         start, cut = w['start'], pending
         m = re.match(r'^([^-]+)-(.+)$', w['text'])
-        if m and norm(m.group(2)).startswith(norm(m.group(1))):  # a stutter: restart at the quietest point of its first half
+        by_ear = any(a < w['end'] and b > w['start'] for a, b in drops)  # cut by time in cuts.json already
+        if m and not by_ear and norm(m.group(2)).startswith(norm(m.group(1))):  # a stutter: restart at the quietest point of its first half
             lo, hi, hop = int(w['start'] * SR), int((w['start'] + 0.6 * (w['end'] - w['start'])) * SR), int(0.01 * SR)
             rms = [np.sqrt(np.mean(x[i:i + hop] ** 2)) for i in range(lo, hi - hop, hop)]
             if rms:
                 start = (lo + int(np.argmin(rms)) * hop) / SR
                 cut = [w['start'] if cut is None else cut[0], start]
                 removed.append(('stutter', w['start'], w['text']))
-        items.append({'start': start, 'end': w['end'], 'text': w['text'], 'cut': cut, **patches.get(id(w), {})})
+        items.append({'start': start, 'end': w['end'], 'text': w['text'], 'cut': cut, 'j': j, **patches.get(id(w), {})})
         pending = None
+
+    def kt(t):  # a time in the recording, without the stretches cut by time before it
+        return t - sum(min(max(t - a, 0.0), b - a) for a, b in drops)
+
+    def away(t, h, way):  # the time h seconds of kept sound before (way -1) or after (+1) t
+        r = t + way * h
+        while h - abs(kt(t) - kt(r)) > 1e-6:
+            r += way * (h - abs(kt(t) - kt(r)))
+        return r
+
+    aim = phrase_starts(items, hit, tails, kt, like) if like else {}
+    power = [np.mean(x[int(w['start'] * SR):int(w['end'] * SR)] ** 2) for w in items if w['end'] - w['start'] > 0.05]
+    floor = float(np.median(power)) / 100 if power else 0.0  # 20 dB under this scene's words
     first = items[0]
     spans = [[first['start'] if first['cut'] else first['start'] - LEAD, first['end']]]
-    for prev, cur in zip(items, items[1:]):
+    for n, (prev, cur) in enumerate(zip(items, items[1:]), 1):
         tail = prev['text'][-1:]
         cap = PAUSE_CAP['end'] if tail in '؟?.!' else PAUSE_CAP['comma'] if tail in '،,:؛' else PAUSE_CAP['word']
         if cur.get('src'):  # the replacement word, crossfaded in, then the line goes on after the wrong word
@@ -331,6 +392,23 @@ def plan_cuts(group, narration, x, cuts=(), heard=()):
             spans.append([cur['start'] - after, cur['end']])
             continue
         gap = cur['start'] - prev['end']
+        if n in aim:  # the approved edit's pause here, whatever today's punctuation says
+            pause, raw_pause = kt(cur['start']) - kt(prev['end']), cur['start'] - prev['end']
+            cap = max(0.12, aim[n] - sum(kt(b) - kt(a) for a, b, *_ in spans[:-1]) - (kt(prev['end']) - kt(spans[-1][0])))
+            out = None
+            if pause < raw_pause - 1e-6 and pause > cap + 0.02:  # words cut by time in this pause: the same room on both sides
+                out = away(prev['end'], cap / 2, 1), away(cur['start'], cap / 2, -1)
+            elif abs(pause - raw_pause) <= 1e-6:
+                out = quietest(x, prev['end'] + 0.02, cur['start'] - 0.05, pause - cap, floor)
+                if pause - cap - (out[1] - out[0] if out else 0) > 0.1:  # a breath is in the way (12 dB louder allowed): take it out
+                    out = quietest(x, prev['end'] + 0.14, cur['start'] - 0.07, pause - cap, floor * 16, True) or out
+            if out:
+                spans[-1][1] = out[0]
+                spans.append([out[1], cur['end']])
+                removed.append(('pause', prev['end'], round(out[1] - out[0], 2)))
+            else:
+                spans[-1][1] = cur['end']
+            continue
         if gap > cap and not any(a - 0.05 <= prev['end'] and cur['start'] <= b + 0.05 for a, b in protect):
             spans[-1][1] = max(spans[-1][0], prev['end'] + cap / 2)
             spans.append([cur['start'] - cap / 2, cur['end']])
@@ -338,6 +416,8 @@ def plan_cuts(group, narration, x, cuts=(), heard=()):
         else:
             spans[-1][1] = cur['end']
     spans[-1][1] += TAIL
+    if like:  # the scene as long as in the approved edit, to the MP3 frame (24 ms; the encoder adds one and rounds up)
+        spans[-1][1] += max(0.1 - TAIL, like['duration'] - 0.036 - sum(kt(b) - kt(a) for a, b, *_ in spans))
     for a, b in drops:  # cut by time (audio/cuts.json "drop"): the spans lose [a, b], with the usual 8 ms fades
         spans = [p for s in spans for p in ([s] if s[1] <= a or s[0] >= b else
                                             ([[s[0], a, *s[2:]]] if s[0] < a else []) + ([[b, s[1]]] if s[1] > b else []))]
@@ -646,9 +726,32 @@ def align(script, words, forms=None):
     return hit
 
 
+def hear(narration, words):
+    """align() for a scene's narration, foreign names included. Since Dec 2026 the speech-to-text writes them in Latin
+    letters ("Toyota", "MIT", "Harvey Mackay") and small numbers in digits ("10", "بـ 70"), which no spelling can match to
+    «تويوتا» or «عشر»: script words left without a match are paired, in order, with the Latin or digit words heard in the
+    same place."""
+    hit, tails = align(spoken_words(narration), words, heard_forms(narration)), number_tails(narration)
+    k = 0
+    while k < len(hit):
+        if hit[k] is not None:
+            k += 1
+            continue
+        e = k
+        while e < len(hit) and hit[e] is None:
+            e += 1
+        lo, hi = hit[k - 1] + 1 if k else 0, hit[e] if e < len(hit) else len(words)
+        free = [j for j in range(lo, hi) if re.search(r'[A-Za-z0-9]', words[j]['text'])]
+        gap = [q for q in range(k, e) if not tails[q]]  # «وخمسين» of {1955|…} has nothing to match
+        for n, q in enumerate(gap if free else []):
+            hit[q] = free[n * len(free) // len(gap)]
+        k = e
+    return hit
+
+
 def marks_for(narration, words, duration):
     """Seconds at which each spoken word of the narration starts, aligned to what was heard."""
-    hit = align(spoken_words(narration), words, heard_forms(narration))
+    hit = hear(narration, words)
     n = len(hit)
     times = [None if j is None else words[j]['start'] for j in hit]
     known = [k for k, t in enumerate(times) if t is not None]
@@ -749,9 +852,24 @@ def main():
         print('cuts from sync/cuts.json')
     cuts = json.load(open(cuts_file, encoding='utf-8')) if os.path.exists(cuts_file) else {}
     check = SpeechCheck(x0) if '--keep-breaths' not in sys.argv else None
-    breaths = {}
+    like = json.load(open(os.path.join(ep_dir, 'sync', 'timings.json'))) if '--same-edit' in sys.argv else {}
+    breaths, parts = {}, []
+
+    def finish(scene_id):
+        """One scene's loudness, length and transcript (the slow part: four scenes at a time)."""
+        final = os.path.join(audio, f'{scene_id}.mp3')
+        loudnorm(os.path.join(work, f'{scene_id}.wav'), final)
+        dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', final],
+                                   capture_output=True, text=True).stdout)
+        stt = os.path.join(work, f'{scene_id}.stt.json')
+        if '--reuse-stt' in sys.argv and os.path.exists(stt) and abs(old.get(scene_id, {}).get('duration', -1) - dur) < 0.02:
+            return dur, json.load(open(stt))  # same cuts, same length (only the sound changed): the words haven't moved
+        heard = transcribe(final)
+        json.dump(heard, open(stt, 'w'), ensure_ascii=False)
+        return dur, heard
+
     for scene, group in zip(scenes, split_parts(words, scenes)):
-        spans, removed, items, protect = plan_cuts(group, scene['narration'], x, cuts.get(scene['id'], []), words)
+        spans, removed, items, protect = plan_cuts(group, scene['narration'], x, cuts.get(scene['id'], []), words, like.get(scene['id']))
         quiet = []
         for a, b in breath_gaps(x0, items, spans[0][0], spans[-1][1]) if check else []:
             if any(a < pb and b > pa for pa, pb in protect):
@@ -761,20 +879,24 @@ def main():
                 removed.append(('kept: sounds like speech', a, f'{b - a:.2f}s, speech {sp:.2f}'))
                 continue
             quiet.append((a, b))
+        after = min((w['start'] for w in words if w['start'] >= group[-1]['end'] - 0.01 and w not in group), default=None)
+        if after is not None and after - 0.07 < spans[-1][1]:  # the room after the last word reaches the next scene's first
+            quiet.append((max(group[-1]['end'], after - 0.07), spans[-1][1] + 0.05))
         breaths[scene['id']] = sum(1 for a, b in quiet if np.max(np.abs(x[int(a * SR):int(b * SR)]), initial=0) > 0.01)
-        part = os.path.join(work, f"{scene['id']}.wav")
-        write_wav(part, assemble(heard_voice, spans, quiet))
-        final = os.path.join(audio, f"{scene['id']}.mp3")
-        loudnorm(part, final)
-        dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', final],
-                                   capture_output=True, text=True).stdout)
-        stt = os.path.join(work, f"{scene['id']}.stt.json")
-        if '--reuse-stt' in sys.argv and os.path.exists(stt) and abs(old.get(scene['id'], {}).get('duration', -1) - dur) < 0.02:
-            heard = json.load(open(stt))  # same cuts, same length (only the sound changed): the words haven't moved
-        else:
-            heard = transcribe(final)
-            json.dump(heard, open(stt, 'w'), ensure_ascii=False)
-        timings[scene['id']] = {'duration': round(dur, 3), 'file': f"{scene['id']}.mp3", 'marks': marks_for(scene['narration'], heard, dur)}
+        write_wav(os.path.join(work, f"{scene['id']}.wav"), assemble(heard_voice, spans, quiet))
+        parts.append((scene, group, removed))
+    with ThreadPoolExecutor(4) as pool:
+        finished = list(pool.map(finish, [scene['id'] for scene, _, _ in parts]))
+    for (scene, group, removed), (dur, heard) in zip(parts, finished):
+        marks = marks_for(scene['narration'], heard, dur)
+        ok = like.get(scene['id'])
+        if ok:  # the approved edit's own marks, when its words are where they were
+            off = sorted(abs(a - b) for a, b in zip(marks, ok['marks']))
+            same_place = len(marks) == len(ok['marks']) and abs(dur - ok['duration']) < 0.1 and off[len(off) // 2] < 0.05 and off[int(len(off) * 0.9)] < 0.2
+            removed.append(('kept: the approved edit' if same_place else 'kept: today\'s marks, the words moved', 0.0,
+                            f"{dur - ok['duration']:+.3f}s, words off by {off[len(off) // 2]:.2f} (median) and {off[int(len(off) * 0.9)]:.2f}s (9 in 10)"))
+            marks = ok['marks'] if same_place else marks
+        timings[scene['id']] = {'duration': round(dur, 3), 'file': f"{scene['id']}.mp3", 'marks': marks}
         raw_span = group[-1]['end'] - group[0]['start']
         pauses = [r for r in removed if r[0] == 'pause']
         report.append(f"{scene['id']}: {raw_span:.1f}s spoken → {dur:.1f}s · {len(pauses)} long pauses tightened "
@@ -783,7 +905,7 @@ def main():
                                 for r in removed if r[0] != 'pause'))
         # The check: script words the finished scene no longer lets you hear (a clipped word, a cut too far)
         said, tails = spoken_words(scene['narration']), number_tails(scene['narration'])
-        hit = align(said, heard, heard_forms(scene['narration']))
+        hit = hear(scene['narration'], heard)
         lost = [said[k] for k, j in enumerate(hit) if j is None and norm(said[k]) and not tails[k]]
         if lost:
             report.append(f"  check {scene['id']}: not heard in the finished audio: " + ' · '.join(f'«{w}»' for w in lost))

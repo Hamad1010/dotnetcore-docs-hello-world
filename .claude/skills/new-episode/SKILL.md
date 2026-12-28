@@ -123,6 +123,9 @@ Fix any overflow/wrapping by shortening text (not by shrinking fonts).
   each added passage, run `check_cues.py`, then `npm run render -- EP00N`.
 - The cleaner copies the edit (timings, cuts; no sound) to the episode's committed `sync/`: commit it. After a reset
   of the session's machine, `npm run render -- EP00N --captions` still gives the subtitles and chapters.
+- The video lost in a reset: the owner's recording again, `clean_recording.py EP00N <recording> --same-edit` (every pause
+  as in the approved edit; the report says «kept: the approved edit» for each scene), then a full render. Always send the
+  owner the video the day it is rendered and ask them to save it: nothing else keeps it.
 
 ## 7. Bookkeeping
 - `lessons.csv`: `status` → `draft` (sent for approval) / `scripted` (episode.json built) / `voiced` / `rendered`,

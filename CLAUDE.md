@@ -82,7 +82,8 @@ npm run render -- EP00N --from=420 --until=480   # a 60-second window, to test a
 
 In a cloud session set `REMOTION_BROWSER=$(find /opt/pw-browsers \( -name headless_shell -o -name chrome-headless-shell \) -type f | head -1)`
 before rendering. A cloud session's machine can be reset: the owner's audio and `out/` (git-ignored) go with it, the
-edit stays in each episode's committed `sync/` (timings and cuts, no sound).
+edit stays in each episode's committed `sync/` (timings and cuts, no sound). The same recording sent again, cleaned with
+`--same-edit`, gives that edit back to the word, so the video can be rendered again (EP005, 28 Dec 2026).
 
 ## Remotion rules used here
 

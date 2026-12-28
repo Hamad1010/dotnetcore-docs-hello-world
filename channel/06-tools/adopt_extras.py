@@ -28,7 +28,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from clean_recording import MARK, ROOT, align, heard_forms, norm, number_tails, spoken_words  # noqa: E402
+from clean_recording import MARK, ROOT, hear, norm, number_tails, spoken_words  # noqa: E402
 
 
 def chunks(narration):
@@ -43,7 +43,7 @@ def chunks(narration):
 def extras(scene, heard, min_words):
     """(added runs, short runs, skipped script words) for one scene."""
     said = spoken_words(scene['narration'])
-    hit = align(said, heard, heard_forms(scene['narration']))
+    hit = hear(scene['narration'], heard)
     matched = {j for j in hit if j is not None}
     runs, j = [], 0
     while j < len(heard):
