@@ -73,7 +73,7 @@ for (let f = first; f <= last; f += step) frames.push(f);
 
 // Runs in the page: what is wrong in the frame on screen now?
 const probe = ({width, height}) => {
-  const texts = [];
+  const all = [];
   const seen = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (seen.nextNode()) {
     const node = seen.currentNode;
@@ -87,13 +87,14 @@ const probe = ({width, height}) => {
       opacity *= parseFloat(s.opacity);
       if (!clip && el !== document.body && el !== document.documentElement && (s.clipPath !== 'none' || s.overflow === 'hidden')) clip = el;
     }
-    if (opacity < 0.6) continue;
+    if (opacity < 0.01) continue;
     const range = document.createRange();
     range.selectNodeContents(node);
     const lines = [...range.getClientRects()].filter((r) => r.width > 3 && r.height > 3);
     if (!lines.length) continue;
-    texts.push({text, lines, clip: clip && clip.getBoundingClientRect(), parent: node.parentElement});
+    all.push({text, lines, opacity, clip: clip && clip.getBoundingClientRect(), parent: node.parentElement});
   }
+  const texts = all.filter((t) => t.opacity >= 0.6); // the ones a viewer reads; a fading one only counts as a change
   const found = [];
   const box = (r) => ({l: r.left, r: r.right, t: r.top, b: r.bottom});
   const name = (el) => el.textContent.replace(/\s+/g, ' ').trim() || el.dataset.moment;
@@ -138,7 +139,7 @@ const probe = ({width, height}) => {
     }
   }
   const at = (r) => [r.left, r.top, r.width, r.height].map(Math.round).join(',');
-  const places = [...texts.map((t) => `${t.text}@${t.lines.map(at).join(';')}`), ...cards.map((c) => at(c.getBoundingClientRect()))].join('|');
+  const places = all.map((t) => `${t.text}@${t.lines.map(at).join(';')}~${Math.round(t.opacity * 50)}`).join('|');
   return {found, places};
 };
 
@@ -211,7 +212,8 @@ if (option('changed')) {
     if (w && f - w[1] <= comp.fps) w[1] = f;
     else windows.push([f, f]);
   }
-  for (const [a, b] of windows) console.log(`changed ${clock(a)}–${clock(b)}  frames ${a}-${b}`);
+  // a change can start or end between two samples: render from one step before to one step after
+  for (const [a, b] of windows) console.log(`changed ${clock(a)}–${clock(b)}  frames ${Math.max(0, a - step)}-${Math.min(comp.durationInFrames - 1, b + step)}`);
   console.log(`${windows.length} window(s) changed`);
 }
 const WORDS = {edge: 'at the edge of the screen', cut: 'cut by its card', overlap: 'on top of', paper: '(its card) touches the edge of the screen', covers: '(its card) covers'};
