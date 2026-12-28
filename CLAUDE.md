@@ -70,6 +70,7 @@ python3 ../06-tools/draft_length.py EP00N    # length of each part
 npm run script -- EP00N                    # readable script.md for the owner to record
 python3 ../06-tools/check_cues.py EP00N    # every moment's word is in the narration (run again after any script change)
 npm run preview -- EP00N                   # still frames in out/preview/ → look at them
+npm run layout -- EP00N                    # text on top of text, cut by its card or off the screen (20 s; before every render)
 #    and the publish kit's 30 titles + 3 thumbnail prompts (05-templates/titles-and-thumbnails.md)
 # 2) owner records in the Booth and sends the file (one file for all parts is fine)
 python3 ../06-tools/clean_recording.py EP00N <recording>  # cuts, cleans, levels and syncs it word by word (keeps sync/)

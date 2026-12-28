@@ -136,10 +136,11 @@ const ProfileCard: React.FC<{m: Extract<Moment, {kind: 'profile'}>; c: Clock}> =
         const note = ramp(c.f, noteAt, 12);
         return (
           <div key={i} style={{borderTop: `2px solid ${C.line}`, paddingTop: 14, opacity: c.f < at ? 0.35 : 1}}>
-            <div style={{display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 20}}>
-              <div style={{fontSize: 28, fontWeight: 500, color: C.ink3, minWidth: 0}}>{fd.label}</div>
+            {/* a value too long to sit beside its label goes under it; `min-content` is the label's longest word */}
+            <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', columnGap: 20}}>
+              <div style={{fontSize: 28, fontWeight: 500, color: C.ink3, flex: '1 1 0', minWidth: 'min-content'}}>{fd.label}</div>
               {c.f >= at ? (
-                <div style={{fontSize: 40, fontWeight: 700, color: tone.main, whiteSpace: 'nowrap', flexShrink: 0, transform: `translateX(${(1 - p) * -30}px)`, opacity: p}}>{counted(fd.value, interpolate(c.f, [at, at + 18], [0, 1], clamp))}</div>
+                <div style={{fontSize: 40, fontWeight: 700, color: tone.main, flex: '0 0 auto', maxWidth: '100%', textWrap: 'balance', transform: `translateX(${(1 - p) * -30}px)`, opacity: p}}>{counted(fd.value, interpolate(c.f, [at, at + 18], [0, 1], clamp))}</div>
               ) : (
                 <div style={{width: 170, height: 24, borderRadius: 10, background: C.line}} />
               )}
@@ -336,8 +337,10 @@ const ShareCard: React.FC<{m: Extract<Moment, {kind: 'share'}>; c: Clock}> = ({m
 };
 
 // ------------------------------------------------------------------ chips: a short list, things crossed out
+// The row's place: a side slot shares the screen with another card, the others have the whole width.
+const chipRoom = (slot: MomentSlot | undefined, portrait: boolean) => (portrait ? 980 : /left|right/.test(slot ?? '') ? 900 : 1800);
 const ChipRow: React.FC<{m: Extract<Moment, {kind: 'chips'}>; c: Clock}> = ({m, c}) => (
-  <div style={{display: 'flex', alignItems: 'center', gap: 20, direction: 'rtl', fontFamily: FONT}}>
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 20, width: 'max-content', maxWidth: chipRoom(m.slot, usePortrait()), direction: 'rtl', fontFamily: FONT}}>
     {m.title ? <div style={{fontSize: 38, fontWeight: 700, color: ON_STAGE.ink, whiteSpace: 'nowrap'}}>{m.title}</div> : null}
     {m.items.map((it, i) => {
       const at = c.at(it.cue, 0.3 + i * 0.2);
@@ -617,6 +620,8 @@ export const Moments: React.FC<{moments?: Moment[]; plan: ScenePlan; narration: 
           <React.Fragment key={i}>
             {shown ? (
               <div
+                data-moment={m.kind}
+                data-over={m.over ? 1 : undefined}
                 style={{
                   position: 'absolute',
                   left: sx + (mx - sx) * mv + dx,

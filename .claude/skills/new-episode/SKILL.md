@@ -106,6 +106,7 @@ cd channel/04-studio && (test -d node_modules || npm install)
 export REMOTION_BROWSER=${REMOTION_BROWSER:-$(find /opt/pw-browsers \( -name headless_shell -o -name chrome-headless-shell \) -type f 2>/dev/null | head -1)}
 npm run script -- EP00N
 npm run preview -- EP00N      # then LOOK at 3–4 frames: the hook cards, the comparison, a stats scene
+npm run layout -- EP00N       # text on top of text, cut by its card or off the screen (20 s): must say ✓ before every full render
 ```
 Fix any overflow/wrapping by shortening text (not by shrinking fonts).
 

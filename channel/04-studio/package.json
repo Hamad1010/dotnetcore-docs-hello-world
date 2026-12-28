@@ -14,7 +14,8 @@
     "thumbs": "node scripts/thumbs.mjs",
     "brandkit": "node scripts/brandkit.mjs",
     "launchkit": "node scripts/launchkit.mjs",
-    "presenters": "node scripts/presenters.mjs"
+    "presenters": "node scripts/presenters.mjs",
+    "layout": "node scripts/check-layout.mjs"
   },
   "dependencies": {
     "@fontsource/amiri": "5.3.0",
