@@ -22,8 +22,9 @@ Recording Booth, and the studio links your voice and renders the video, thumbnai
 3. **Upload EP004** (re-rendered 18 Nov from the recording you sent again, with the year counter fixed) with
    `03-episodes/EP004/publish.md`: `EP004-upload.mp4`, pairing A of §0 (title + thumbnail from prompt 1), description 1;
    upload `03-episodes/EP004/subtitles.ar.srt` (the file I sent); cards at 3:13 and 5:10; altered content: No.
-4. **Upload EP005 (approved)** after EP004 with `03-episodes/EP005/publish.md`: `EP005-upload.mp4`, pairing A of §2,
-   description 1, the pinned comment, and `03-episodes/EP005/subtitles.ar.srt` (the exact captions, rebuilt 18 Nov).
+4. **Upload EP005 (approved)** after EP004 with `03-episodes/EP005/publish.md`: `EP005-upload.mp4` (rendered again on
+   28 Dec 2026), pairing A of §2, description 1, the pinned comment, and `03-episodes/EP005/subtitles.ar.srt` (the exact
+   captions).
 5. **EP006:** read script draft v2, then record it in the Booth: talk beyond the script as much as you like (framework v7
    §3.21). **EP007–EP010:** read drafts v2, written in the same style.
 6. **Send EP001's first-week numbers** (views, CTR, average view duration, and the retention export for `/yt-retention`).

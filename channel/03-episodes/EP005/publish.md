@@ -7,7 +7,7 @@
 
 ## 1. Start here: the package I would publish
 
-The file I sent, `EP005-upload.mp4` (13:12) · **pairing A of §2 (title 1 + prompt 1) + description 1** · the captions file `subtitles.ar.srt` (§6) · cards at 1:45
+The file `EP005-upload.mp4` (13:12, rendered again on 28 Dec 2026) · **pairing A of §2 (title 1 + prompt 1) + description 1** · the captions file `subtitles.ar.srt` (§6) · cards at 1:45
 (EP004, «من الثقة… للعلاقة») and 2:01 (the playlist) · end screen on the last 20 seconds (the dark teaser, then the card).
 
 ## 2. Titles (`/yt-package`): 30 in 5 groups (v7, 18 Nov)
