@@ -567,3 +567,686 @@ def wall(w=2500, h=640):
     a.light([(0, -26), (w, -26)], w=3)
     a.wash([rect(0, -h, w, h)], (232, 214, 180), a=0.40, dx=0, dy=0, edge=0.10, clean=True)
     return a.wash([[(0, 4), (w, 4), (w + 120, 150), (-120, 150)]], (186, 96, 82), a=0.50, dx=0, dy=0, dry=0.5)
+
+
+# ---------------------------------------------------------------- added for the full EP006 (Dec 2026)
+CREAM = (252, 247, 236)
+WOOD = (176, 128, 88)
+SKIN = (236, 200, 168)
+
+
+def pie(r=120, share=0.9, c1=YELLOW, c2=CORAL, start=-90):
+    """An hour (or a whole) cut in two: `share` of it in c1, the rest in c2."""
+    mid = start + 360 * share
+    a = Art().line(ellipse(0, 0, r), w=6, close=True)
+    for k in range(12):
+        t = math.radians(30 * k)
+        a.line([(math.cos(t) * r * 0.86, math.sin(t) * r * 0.86), (math.cos(t) * r * 0.95, math.sin(t) * r * 0.95)], w=3.5, twice=False, a=0.7)
+    for t in (start, mid):
+        a.line([(0, 0), (r * 0.97 * math.cos(math.radians(t)), r * 0.97 * math.sin(math.radians(t)))], w=5)
+    a.wash([[(0, 0), *ellipse(0, 0, r * 0.98, None, start, mid)]], c1, a=0.78, dx=3, dy=3, edge=0.2)
+    return a.wash([[(0, 0), *ellipse(0, 0, r * 0.98, None, mid, start + 360)]], c2, a=0.80, dx=3, dy=3, edge=0.2)
+
+
+def blackboard(w=520, h=320, c=(64, 92, 84)):
+    """A dark board in a wooden frame; what is written on it is lettering in PAPER colour, added by the page."""
+    a = Art().line(rect(0, 0, w, h), w=6, close=True).line(rect(16, 16, w - 32, h - 32), w=3.5, close=True, twice=False, a=0.8)
+    a.line([(w * 0.30, h + 4), (w * 0.62, h + 4)], w=7, twice=False)
+    a.wash([[(0, 0), (w, 0), (w, h), (0, h), (0, 16), (16, 16), (16, h - 16), (w - 16, h - 16), (w - 16, 16), (0, 16)]], WOOD, a=0.72, dx=2, dy=2, edge=0.15)
+    return a.wash([rect(16, 16, w - 32, h - 32)], c, a=0.93, dx=0, dy=0, edge=0.12, rag=0.6)
+
+
+def easel(h=420):
+    """The legs of a board that stands on the floor: put them under it. The feet are on y = 0."""
+    return Art().line([(-120, 0), (-60, -h)], w=6).line([(120, 0), (60, -h)], w=6).line([(-84, -h * 0.42), (84, -h * 0.42)], w=4.5)
+
+
+def magnifier(r=70):
+    a = Art().line(ellipse(0, 0, r), w=7, close=True).line(ellipse(0, 0, r * 0.84), w=3, close=True, twice=False, a=0.7)
+    a.line([(r * 0.74, r * 0.74), (r * 1.95, r * 1.95)], w=15, twice=False).line(spline([(-r * 0.52, -r * 0.2), (-r * 0.4, -r * 0.46), (-r * 0.14, -r * 0.56)]), w=4, twice=False, a=0.7)
+    return a.wash([ellipse(0, 0, r * 0.84)], (190, 214, 226), a=0.42, dx=2, dy=2, edge=0.2)
+
+
+def sheet(w=300, h=380, lines=8, title=True, c=CREAM, stamp=False):
+    """A typed page: a heading and lines of text."""
+    a = Art().line([(0, 0), (w - 44, 0), (w, 44), (w, h), (0, h), (0, 0)], w=5.5).line([(w - 44, 0), (w - 44, 44), (w, 44)], w=4, twice=False)
+    if title:
+        a.line([(w * 0.12, h * 0.12), (w * 0.62, h * 0.12)], w=7, twice=False)
+    for i in range(lines):
+        y = h * (0.24 if title else 0.14) + i * h * (0.68 if title else 0.78) / max(1, lines)
+        a.line([(w * 0.12, y), (w * (0.88 - 0.24 * (i % 4 == 3)), y)], w=3, twice=False, a=0.6)
+    return a.wash([[(0, 0), (w - 44, 0), (w, 44), (w, h), (0, h)]], c, a=0.94, dx=4, dy=4, edge=0.12, rag=0.6, clean=True)
+
+
+def tick(s=60, c=GREEN, w=12):
+    return Art().line(spline([(0, s * 0.55), (s * 0.34, s * 0.92), (s * 1.0, 0)]), w=w, c=c)
+
+
+def seal(r=44, c=GREEN):
+    """A round mark with a tick in it: checked."""
+    a = Art().line(ellipse(0, 0, r), w=5.5, close=True, c=c).line(spline([(-r * 0.42, r * 0.02), (-r * 0.10, r * 0.36), (r * 0.46, -r * 0.34)]), w=8, c=c, twice=False)
+    return a.wash([ellipse(0, 0, r)], c, a=0.30, dx=2, dy=2)
+
+
+def rubber(w=330, h=120, c=CORAL):
+    """The frame of a rubber stamp; its word is lettering in the same colour, added by the page."""
+    return Art().line(rounded(0, 0, w, h, 14), w=8, close=True, c=c).line(rounded(11, 11, w - 22, h - 22, 9), w=3.5, close=True, c=c, twice=False)
+
+
+def cloud(w=420, h=230, c=None, tail=None):
+    """A thought: a cloud and small bubbles leading down to the head ('left', 'right' or none)."""
+    pts = []
+    n = 11
+    for k in range(n):
+        t = 2 * math.pi * k / n - math.pi / 2
+        cx, cy = w / 2 + w * 0.36 * math.cos(t), h / 2 + h * 0.30 * math.sin(t)
+        r = (w * 0.13 + h * 0.10) * (1.0 + 0.12 * math.sin(k * 2.3))
+        d = math.degrees(t)
+        pts += ellipse(cx, cy, r, r * 0.86, d - 66, d + 66, 7)
+    a = Art().line(pts, w=5.5, close=True)
+    if tail:
+        sx = 1 if tail == 'right' else -1
+        for i, (dx, dy, r) in enumerate(((0.26, 1.06, 17), (0.33, 1.24, 11), (0.37, 1.38, 7))):
+            a.line(ellipse(w / 2 + sx * w * dx, h * dy, r), w=4.5, close=True, twice=False)
+    return a.wash([pts], c or CREAM, a=0.90 if c is None else 0.60, dx=4, dy=4, edge=0.10 if c is None else 0.22, rag=0.6, clean=c is None)
+
+
+def tower(w=190, h=380, c=GREY, floors=5, cols=3, roof='flat'):
+    """An office building on y = 0."""
+    a = Art().line([(0, 0), (0, -h), (w, -h), (w, 0)], w=5.5)
+    if roof == 'point':
+        a.line([(0, -h), (w / 2, -h - 74), (w, -h)], w=5).line([(w / 2, -h - 74), (w / 2, -h - 116)], w=4, twice=False)
+    elif roof == 'step':
+        a.line([(w * 0.2, -h), (w * 0.2, -h - 44), (w * 0.8, -h - 44), (w * 0.8, -h)], w=5)
+    ww, wh = w * 0.62 / cols, h * 0.44 / floors
+    win = [rect(w * 0.12 + i * (w * 0.76 - ww) / max(1, cols - 1), -h + h * 0.08 + j * h * 0.74 / floors, ww, wh) for j in range(floors) for i in range(cols)]
+    for q in win:
+        a.line(q, w=3, close=True, twice=False, a=0.75)
+    dr = rect(w * 0.38, -h * 0.14, w * 0.24, h * 0.14)
+    a.line(dr, w=4, close=True, twice=False)
+    body = rect(0, -h, w, h) if roof != 'point' else [(0, 0), (0, -h), (w / 2, -h - 74), (w, -h), (w, 0)]
+    a.wash([body], c, a=0.56, holes=win)
+    return a.wash(win, (252, 226, 150), a=0.55, dx=2, dy=2, edge=0.1)
+
+
+def smallcar(c=OCHRE):
+    """An ordinary small car: 420 wide, wheels on y = 0, nose to the left."""
+    body = spline([(8, -52), (14, -92), (70, -104), (122, -112), (168, -164), (214, -172), (300, -170), (344, -112), (398, -104), (412, -60), (404, -40)]) + [(14, -40)]
+    a = Art().line(body, w=5.5, close=True)
+    glass = spline([(142, -112), (178, -154), (232, -158), (232, -112)]) + [(142, -112)]
+    glass2 = [(246, -112), (246, -158), (292, -157), (322, -112), (246, -112)]
+    a.line(glass, w=4).line(glass2, w=4).line([(238, -110), (238, -46)], w=3, twice=False)
+    for cx in (96, 322):
+        a.line(ellipse(cx, -36, 36), w=5.5, close=True).line(ellipse(cx, -36, 15), w=3.5, close=True, twice=False)
+    a.wash([body], c, a=0.72, holes=[glass, glass2]).wash([glass, glass2], BLUE, a=0.42, dx=2, dy=2, edge=0.2)
+    return a.wash([ellipse(96, -36, 35), ellipse(322, -36, 35)], DARK, a=0.70, dx=2, dy=2, holes=[ellipse(96, -36, 15), ellipse(322, -36, 15)])
+
+
+def ticket(w=120, h=170):
+    """A parking ticket: a P and a sum to pay."""
+    a = Art().line(rect(0, 0, w, h), w=4.5, close=True).line([(0, h * 0.30), (w, h * 0.30)], w=3.5, twice=False)
+    a.line([(w * 0.40, h * 0.25), (w * 0.40, h * 0.06)], w=6, twice=False).line(ellipse(w * 0.47, h * 0.11, w * 0.10, h * 0.05, -90, 90, 4), w=5, twice=False)
+    for k in (0.44, 0.56, 0.68):
+        a.line([(w * 0.16, h * k), (w * (0.84 if k < 0.6 else 0.56), h * k)], w=2.8, twice=False, a=0.6)
+    a.coral([(w * 0.18, h * 0.84), (w * 0.82, h * 0.84)], w=5, twice=False)
+    return a.wash([rect(0, 0, w, h)], (255, 244, 214), a=0.92, dx=2, dy=2, clean=True, edge=0.12).wash([rect(0, 0, w, h * 0.30)], CORAL, a=0.55, dx=2, dy=2)
+
+
+def bars(w=420, h=440, n=7):
+    """A cell: its bars, floor to ceiling; the person stands behind them (a lower z)."""
+    a = Art().line([(-14, 0), (w + 14, 0)], w=8).line([(-14, h), (w + 14, h)], w=8).line([(-6, h * 0.46), (w + 6, h * 0.46)], w=5)
+    for k in range(n):
+        x = w * k / (n - 1)
+        a.line([(x, 0), (x, h)], w=7)
+    a.line(rect(w * 0.80, h * 0.42, w * 0.13, h * 0.11), w=4.5, close=True, twice=False)
+    return a.wash([rect(-14, -8, w + 28, 16), rect(-14, h - 8, w + 28, 16)] + [rect(w * k / (n - 1) - 6, 0, 12, h) for k in range(n)], (110, 116, 130), a=0.62, dx=2, dy=2, edge=0.1)
+
+
+def bunk():
+    """Two bunk beds of a shelter: 420 wide, feet on y = 0."""
+    a = Art()
+    for x in (0, 420):
+        a.line([(x, 0), (x, -300)], w=6.5)
+    for y in (-90, -230):
+        a.line([(0, y), (420, y)], w=6).line([(0, y + 26), (420, y + 26)], w=4.5)
+        a.line(spline([(16, y - 2), (26, y - 40), (84, y - 44), (104, y - 4)]), w=4.5, twice=False)
+        a.line(spline([(110, y - 6), (180, y - 34), (300, y - 26), (408, y - 8)]), w=4.5, twice=False)
+    a.wash([rect(0, -90, 420, 26), rect(0, -230, 420, 26)], WOOD, a=0.6)
+    a.wash([spline([(16, y - 2), (26, y - 40), (84, y - 44), (104, y - 4)], close=True) for y in (-90, -230)], CREAM, a=0.95, dx=2, dy=2, clean=True)
+    return a.wash([spline([(110, y - 4), (180, y - 34), (300, y - 26), (408, y - 4)], close=True) for y in (-90, -230)], BLUE, a=0.62, dx=3, dy=3)
+
+
+def train():
+    """A city train seen from the side: 640 wide, on y = 0, nose to the left."""
+    body = spline([(0, -40), (8, -150), (60, -206), (120, -214)]) + [(640, -214), (640, -40)]
+    a = Art().line(body, w=6, close=True).line([(20, -92), (640, -92)], w=3.5, twice=False)
+    win = [rounded(150 + 118 * i, -186, 88, 66, 8) for i in range(4)]
+    for q in win:
+        a.line(q, w=4, close=True, twice=False)
+    front = spline([(34, -124), (44, -166), (76, -188), (124, -188)]) + [(124, -124)]
+    a.line(front, w=4, close=True, twice=False)
+    for x in (90, 180, 460, 550):
+        a.line(ellipse(x, -22, 22), w=5, close=True, twice=False)
+    a.line([(-30, 2), (670, 2)], w=5)
+    a.wash([body], (196, 206, 214), a=0.66, holes=[*win, front]).wash([rect(4, -92, 636, 30)], BLUE, a=0.70, dx=2, dy=2)
+    return a.wash([*win, front], NAVY, a=0.46, dx=2, dy=2)
+
+
+def clapper(w=270, h=210):
+    """A film clapperboard; the year or title is lettering, added by the page."""
+    a = Art().line(rect(0, 56, w, h - 56), w=5.5, close=True).line([(0, 52), (w, 22), (w - 6, -14), (-6, 16)], w=5.5, close=True)
+    for k in range(4):
+        x = w * (0.08 + 0.25 * k)
+        a.line([(x, 47 - k * 7), (x + 34, 6 - k * 7)], w=4.5, twice=False)
+    a.wash([rect(0, 56, w, h - 56)], (70, 74, 92), a=0.86, dx=2, dy=2)
+    return a.wash([[(0, 52), (w, 22), (w - 6, -14), (-6, 16)]], CREAM, a=0.95, dx=2, dy=2, clean=True).wash([[(w * (0.08 + 0.25 * k), 47 - k * 7), (w * (0.08 + 0.25 * k) + 34, 6 - k * 7), (w * (0.08 + 0.25 * k) + 62, 3 - k * 7), (w * (0.08 + 0.25 * k) + 28, 44 - k * 7)] for k in range(4)], (70, 74, 92), a=0.86, dx=1, dy=1, edge=0.1)
+
+
+def stage(w=1040, h=620):
+    """A theatre stage: curtains, boards and a spotlight on the middle; the boards are on y = 0."""
+    a = Art().line([(0, 0), (w, 0)], w=6).line([(-50, 70), (w + 50, 70)], w=5).line([(0, 0), (-50, 70)], w=4.5).line([(w, 0), (w + 50, 70)], w=4.5)
+    lc = spline([(0, -h), (w * 0.20, -h), (w * 0.16, -h * 0.66), (w * 0.06, -h * 0.40), (w * 0.10, -h * 0.16), (w * 0.12, 0)]) + [(0, 0)]
+    rc = [(w - x, y) for x, y in lc]
+    top = spline([(0, -h), (0, -h * 0.90), (w * 0.12, -h * 0.80), (w * 0.25, -h * 0.90), (w * 0.38, -h * 0.80), (w * 0.5, -h * 0.90), (w * 0.62, -h * 0.80), (w * 0.75, -h * 0.90), (w * 0.88, -h * 0.80), (w, -h * 0.90), (w, -h)])
+    a.line(lc, w=5.5, close=True).line(rc, w=5.5, close=True).line(top, w=5.5, close=True)
+    for x in (0.05, 0.10, 0.145):
+        a.line(spline([(w * x, -h * 0.80), (w * x * 0.8, -h * 0.42), (w * x * 0.9, -h * 0.04)]), w=3, twice=False, a=0.55).line(spline([(w * (1 - x), -h * 0.80), (w * (1 - x * 0.8), -h * 0.42), (w * (1 - x * 0.9), -h * 0.04)]), w=3, twice=False, a=0.55)
+    a.wash([[(w * 0.46, -h * 0.84), (w * 0.54, -h * 0.84), (w * 0.72, 30), (w * 0.28, 30)]], (255, 226, 130), a=0.50, dx=0, dy=0, soft=True, edge=0)
+    a.wash([lc, rc, top], (178, 62, 58), a=0.80)
+    return a.wash([[(0, 0), (w, 0), (w + 50, 70), (-50, 70)]], WOOD, a=0.62, dx=2, dy=2).wash([ellipse(w / 2, 32, w * 0.20, 24)], (255, 236, 170), a=0.75, dx=0, dy=0, soft=True, edge=0)
+
+
+def brain(hot=True):
+    """A brain seen from the side, 330 x 260, its reward spots glowing when `hot`."""
+    out = spline([(24, 150), (8, 104), (30, 52), (84, 18), (150, 6), (222, 16), (284, 54), (318, 112), (308, 166), (262, 188), (226, 184), (206, 214), (176, 222), (150, 196), (96, 200), (46, 186)], close=True)
+    a = Art().line(out, w=6).line(spline([(206, 214), (212, 244), (200, 262)]), w=6).line(spline([(176, 222), (178, 248), (170, 262)]), w=6)
+    for q in ([(56, 70), (96, 84), (112, 56), (150, 60)], [(150, 12), (140, 44), (172, 76), (160, 110)], [(222, 24), (206, 62), (240, 90), (228, 124)], [(284, 62), (262, 92), (292, 122)],
+              [(30, 122), (74, 116), (96, 142), (140, 134)], [(150, 194), (164, 160), (208, 156), (246, 164)], [(98, 100), (124, 112), (150, 104)]):
+        a.line(spline(q), w=4, twice=False, a=0.8)
+    a.wash([out], (232, 168, 158), a=0.74)
+    if hot:
+        a.wash([ellipse(118, 150, 34, 28), ellipse(178, 128, 26, 22)], (255, 196, 40), a=0.92, dx=0, dy=0, edge=0.3, late=True)
+        for cx, cy, r in ((118, 150, 48), (178, 128, 38)):
+            for k in range(8):
+                t = math.radians(45 * k + 10)
+                a.line([(cx + r * math.cos(t), cy + r * 0.84 * math.sin(t)), (cx + (r + 13) * math.cos(t), cy + (r + 13) * 0.84 * math.sin(t))], w=4.5, c=CORAL, twice=False)
+    return a
+
+
+def plate():
+    """A plate of food with steam: 260 x 180."""
+    a = Art().line(ellipse(130, 120, 126, 40), w=5.5, close=True).line(ellipse(130, 114, 84, 24), w=3.5, close=True, twice=False, a=0.7)
+    food = spline([(58, 110), (76, 70), (118, 58), (164, 62), (194, 86), (204, 112)]) + [(58, 110)]
+    a.line(food, w=5)
+    for x in (100, 134, 168):
+        a.line(spline([(x, 44), (x - 9, 28), (x + 7, 12), (x - 3, -6)]), w=3.5, twice=False, a=0.6)
+    return a.wash([ellipse(130, 120, 126, 40)], CREAM, a=0.94, dx=3, dy=3, clean=True, edge=0.12).wash([food], OCHRE, a=0.84).wash([ellipse(96, 92, 14, 10), ellipse(160, 88, 13, 9)], RED, a=0.75, dx=1, dy=1)
+
+
+def gift(w=170, h=150, c=TEAL):
+    a = Art().line(rect(0, 40, w, h - 40), w=5.5, close=True).line(rect(-8, 14, w + 16, 34), w=5, close=True).line([(w / 2 - 12, 14), (w / 2 - 12, h)], w=4, twice=False).line([(w / 2 + 12, 14), (w / 2 + 12, h)], w=4, twice=False)
+    l, r = spline([(w / 2, 12), (w / 2 - 52, -34), (w / 2 - 64, 2), (w / 2, 12)]), spline([(w / 2, 12), (w / 2 + 52, -34), (w / 2 + 64, 2), (w / 2, 12)])
+    a.line(l, w=5).line(r, w=5)
+    return a.wash([rect(0, 40, w, h - 40), rect(-8, 14, w + 16, 34)], c, a=0.70).wash([rect(w / 2 - 12, 14, 24, h - 14), l, r], CORAL, a=0.80, dx=2, dy=2)
+
+
+def sun(r=58, rays=11):
+    a = Art().line(ellipse(0, 0, r), w=5.5, close=True)
+    for k in range(rays):
+        t = math.radians(360 / rays * k - 90)
+        a.line([((r + 16) * math.cos(t), (r + 16) * math.sin(t)), ((r + 42) * math.cos(t), (r + 42) * math.sin(t))], w=5, twice=False)
+    return a.wash([ellipse(0, 0, r)], YELLOW, a=0.88)
+
+
+def moon(r=54):
+    c, k = 0.62 * r, 0.659 * r
+    p = ellipse(0, 0, r, None, 40, 320, 6) + ellipse(c, 0, k, None, -77, -283, 6)
+    a = Art().line(p, w=5.5, close=True).wash([p], (246, 214, 130), a=0.88)
+    for x, y in ((r * 1.7, -r * 0.8), (r * 2.3, r * 0.2), (-r * 1.7, -r * 0.7)):
+        a.line([(x - 8, y), (x + 8, y)], w=3.5, twice=False).line([(x, y - 8), (x, y + 8)], w=3.5, twice=False)
+    return a
+
+
+def school():
+    """A school front, 700 wide, on y = 0; its name is lettering, added by the page."""
+    a = Art().line([(0, 0), (0, -250), (700, -250), (700, 0)], w=6).line([(240, -250), (240, -340), (460, -340), (460, -250)], w=5.5)
+    a.line([(350, -340), (350, -452)], w=5).line([(350, -452), (430, -430), (350, -404)], w=4.5, twice=False)
+    win = [rect(40 + 96 * i, y, 60, 62) for i in (0, 1, 5, 6) for y in (-216, -118)]
+    for q in win:
+        a.line(q, w=4, close=True, twice=False)
+    dr = rect(290, -140, 120, 140)
+    a.line(dr, w=5, close=True).line([(350, -138), (350, 0)], w=4, twice=False).line([(-40, 2), (740, 2)], w=5)
+    a.wash([rect(0, -250, 700, 250), rect(240, -340, 220, 90)], (238, 212, 168), a=0.62, holes=[*win, dr]).wash(win, BLUE, a=0.5, dx=3, dy=3)
+    return a.wash([dr], WOOD, a=0.7, dx=2, dy=2).wash([[(350, -452), (430, -430), (350, -404)]], GREEN, a=0.85, dx=2, dy=2)
+
+
+def desk(empty=False):
+    """A pupil's desk and chair: 150 wide, on y = 0."""
+    a = Art().line([(0, -86), (150, -86)], w=6).line([(14, -84), (8, 0)], w=4.5).line([(136, -84), (142, 0)], w=4.5).line([(10, -70), (140, -70)], w=3.5, twice=False)
+    a.line(spline([(40, -104), (40, -150), (110, -150), (110, -104)]), w=5) if empty else None
+    return a.wash([rect(0, -90, 150, 22)], WOOD, a=0.7, dx=2, dy=2)
+
+
+def bulb(r=60):
+    """An idea."""
+    g = spline([(-r * 0.36, r * 0.98), (-r * 0.46, r * 0.62), (-r * 0.92, r * 0.16), (-r * 0.86, -r * 0.54), (0, -r), (r * 0.86, -r * 0.54), (r * 0.92, r * 0.16), (r * 0.46, r * 0.62), (r * 0.36, r * 0.98)])
+    a = Art().line(g, w=5.5).line([(-r * 0.36, r * 0.98), (r * 0.36, r * 0.98)], w=4.5).line([(-r * 0.32, r * 1.18), (r * 0.32, r * 1.18)], w=4.5, twice=False).line([(-r * 0.2, r * 1.36), (r * 0.2, r * 1.36)], w=4.5, twice=False)
+    a.line(spline([(-r * 0.2, r * 0.9), (-r * 0.30, r * 0.1), (0, r * 0.34), (r * 0.30, r * 0.1), (r * 0.2, r * 0.9)]), w=3.5, twice=False, a=0.8)
+    for t in (-150, -120, -90, -60, -30):
+        q = math.radians(t)
+        a.line([(r * 1.28 * math.cos(q), r * 1.22 * math.sin(q)), (r * 1.62 * math.cos(q), r * 1.56 * math.sin(q))], w=5, c=CORAL, twice=False)
+    return a.wash([g], YELLOW, a=0.86)
+
+
+def warning(s=150):
+    p = [(0, s * 0.88), (s / 2, 0), (s, s * 0.88)]
+    a = Art().line(rounded_poly(p, 14), w=6.5, close=True).line([(s / 2, s * 0.30), (s / 2, s * 0.58)], w=10, twice=False).line(ellipse(s / 2, s * 0.72, 3), w=9, close=True, twice=False)
+    return a.wash([rounded_poly(p, 14)], (250, 190, 60), a=0.86)
+
+
+def rounded_poly(p, r):
+    """A polygon with its corners rounded."""
+    out = []
+    n = len(p)
+    for i in range(n):
+        a, b, c = p[i - 1], p[i], p[(i + 1) % n]
+        da, dc = math.dist(a, b), math.dist(c, b)
+        s = (b[0] + (a[0] - b[0]) * r / da, b[1] + (a[1] - b[1]) * r / da)
+        e = (b[0] + (c[0] - b[0]) * r / dc, b[1] + (c[1] - b[1]) * r / dc)
+        out += [((1 - t) ** 2 * s[0] + 2 * t * (1 - t) * b[0] + t * t * e[0], (1 - t) ** 2 * s[1] + 2 * t * (1 - t) * b[1] + t * t * e[1]) for t in (0, 0.25, 0.5, 0.75, 1)]
+    return out
+
+
+def podium(w=190, h=230):
+    """A speaker's stand on y = 0 with a microphone."""
+    p = [(0, -h), (w, -h), (w * 0.86, 0), (w * 0.14, 0)]
+    a = Art().line(p, w=5.5, close=True).line([(-12, -h), (w + 12, -h), (w + 12, -h - 18), (-12, -h - 18)], w=5, close=True).line(spline([(w * 0.5, -h - 18), (w * 0.52, -h - 54), (w * 0.70, -h - 76)]), w=4, twice=False).line(ellipse(w * 0.73, -h - 80, 11), w=5, close=True, twice=False)
+    return a.wash([p, rect(-12, -h - 18, w + 24, 18)], WOOD, a=0.70)
+
+
+def closedbook(w=230, h=300, c=TEAL):
+    """A book standing face to us; its title is lettering, added by the page."""
+    a = Art().line(rounded(0, 0, w, h, 8), w=6, close=True).line([(24, 2), (24, h - 2)], w=3.5, twice=False, a=0.8).line(rect(44, 26, w - 68, h - 52), w=3, close=True, twice=False, a=0.6)
+    a.line([(6, h + 9), (w + 8, h + 9), (w + 8, 10)], w=4, twice=False)
+    return a.wash([rounded(0, 0, w, h, 8)], c, a=0.80).wash([rect(0, 0, 24, h)], (40, 60, 70), a=0.26, dx=2, dy=2, edge=0.1)
+
+
+def plant(kind=0):
+    """A potted plant, on y = 0: 0 leaves, 1 a flower, 2 a cactus."""
+    pot = [(-46, -74), (46, -74), (34, 0), (-34, 0)]
+    a = Art().line(pot, w=5.5, close=True).line([(-54, -92), (54, -92), (54, -74), (-54, -74)], w=5, close=True)
+    green = []
+    if kind == 0:
+        for x0, x1, y1, b in ((-6, -84, -210, -40), (0, -30, -260, -20), (4, 34, -250, 22), (8, 88, -196, 42)):
+            leaf = spline([(x0, -92), ((x0 + x1) / 2 - b * 0.5, (-92 + y1) / 2 - 12), (x1, y1), ((x0 + x1) / 2 + 30, (-92 + y1) / 2 + 12)], close=True)
+            a.line(leaf, w=4.5).line(spline([(x0 + 4, -98), ((x0 + x1) / 2 + 8, (-92 + y1) / 2), (x1, y1)]), w=2.8, twice=False, a=0.6)
+            green.append(leaf)
+    elif kind == 1:
+        a.line(spline([(0, -92), (6, -150), (-2, -206)]), w=5)
+        for s in (-1, 1):
+            leaf = spline([(2, -128), (s * 34, -166), (s * 72, -164), (s * 48, -132)], close=True)
+            a.line(leaf, w=4.5)
+            green.append(leaf)
+        petals = [ellipse(-2 + 30 * math.cos(math.radians(60 * k)), -236 + 30 * math.sin(math.radians(60 * k)), 20, 20) for k in range(6)]
+        for q in petals:
+            a.line(q, w=4, close=True, twice=False)
+        a.line(ellipse(-2, -236, 14), w=4, close=True, twice=False)
+        a.wash(petals, ROSE, a=0.85, dx=2, dy=2).wash([ellipse(-2, -236, 14)], YELLOW, a=0.95, dx=1, dy=1)
+    else:
+        body = rounded(-34, -240, 68, 150, 32)
+        arm = spline([(34, -150), (64, -150), (66, -196)])
+        a.line(body, w=5.5, close=True).line(arm, w=16, twice=False, c=(110, 146, 104)).line(arm, w=4, twice=False)
+        for x in (-14, 8):
+            a.line([(x, -222), (x, -106)], w=2.6, twice=False, a=0.55)
+        green.append(body)
+    if green:
+        a.wash(green, GREEN, a=0.84, dx=3, dy=3)
+    return a.wash([pot, rect(-54, -92, 108, 18)], (196, 112, 80), a=0.78)
+
+
+def leafpage(w=260, h=330):
+    """A botanist's page: a pressed leaf and its notes."""
+    a = sheet(w, h, 0, False)
+    a.line(spline([(w * 0.5, h * 0.62), (w * 0.49, h * 0.4), (w * 0.52, h * 0.14)]), w=4)
+    lf = []
+    for s in (-1, 1):
+        for y in (0.50, 0.38, 0.26):
+            q = spline([(w * 0.5, h * y), (w * (0.5 + s * 0.16), h * (y - 0.09)), (w * (0.5 + s * 0.30), h * (y - 0.05)), (w * (0.5 + s * 0.15), h * (y + 0.02))], close=True)
+            a.line(q, w=3.5, twice=False)
+            lf.append(q)
+    for k in (0.72, 0.79, 0.86):
+        a.line([(w * 0.14, h * k), (w * (0.84 if k < 0.8 else 0.6), h * k)], w=3, twice=False, a=0.6)
+    return a.wash(lf, GREEN, a=0.8, dx=2, dy=2)
+
+
+def skyline(w=1500):
+    """New York as a row of towers, on y = 0."""
+    a = Art()
+    x = 0
+    for i, (bw, bh, c, roof) in enumerate(((150, 250, BLUE, 'flat'), (120, 360, DUSK, 'step'), (170, 300, GREY, 'flat'), (150, 470, BLUE, 'point'), (190, 330, SAND, 'step'), (130, 420, GREY, 'flat'), (160, 280, DUSK, 'flat'), (140, 390, BLUE, 'step'), (170, 240, SAND, 'flat'))):
+        if x + bw > w:
+            break
+        a.add(tower(bw, bh, c, 5 if bh > 300 else 4, 3 if bw > 140 else 2, roof), x, 0)
+        x += bw + 14
+    return a
+
+
+def polaroid(w=230, h=270, c=(206, 222, 226)):
+    """An instant photo; whoever is in it is drawn by the page."""
+    a = Art().line(rect(0, 0, w, h), w=5, close=True).line(rect(16, 16, w - 32, h - 82), w=4, close=True, twice=False)
+    a.wash([rect(10, 12, w, h)], GREY, a=0.30, dx=0, dy=0, edge=0.05, rag=0.6)
+    a.wash([rect(0, 0, w, h)], (254, 251, 244), a=0.98, dx=0, dy=0, clean=True, edge=0.08, rag=0.4)
+    return a.wash([rect(16, 16, w - 32, h - 82)], c, a=0.66, dx=0, dy=0, edge=0.15)
+
+
+def phone(w=330, h=640, c=(70, 74, 92)):
+    """A smartphone, its screen left as paper."""
+    a = Art().line(rounded(0, 0, w, h, 42), w=7, close=True).line(rounded(16, 44, w - 32, h - 92, 14), w=3.5, close=True, twice=False)
+    a.line([(w * 0.40, 23), (w * 0.60, 23)], w=5, twice=False).line(ellipse(w / 2, h - 24, 11), w=3.5, close=True, twice=False)
+    a.wash([rounded(16, 44, w - 32, h - 92, 14)], (254, 251, 244), a=0.98, dx=0, dy=0, clean=True, edge=0.05, rag=0.3)
+    return a.wash([rounded(0, 0, w, h, 42)], c, a=0.78, dx=0, dy=0, holes=[rounded(16, 44, w - 32, h - 92, 14)], edge=0.15)
+
+
+def iceberg():
+    """Small talk above the water, the deep talk under it: 620 wide, the water line at y = 0."""
+    top = [(-120, 0), (-84, -70), (-30, -96), (20, -150), (74, -84), (128, -60), (156, 0)]
+    under = [(-190, 6), (-240, 90), (-196, 190), (-110, 268), (-10, 336), (96, 282), (196, 196), (250, 96), (210, 6)]
+    a = Art().line(spline([(-330, 4), (-200, -5), (-60, 5), (90, -4), (220, 5), (340, -2)]), w=5.5).line(top, w=5.5).line(under, w=5.5)
+    a.line([(-30, -96), (-6, 0)], w=3, twice=False, a=0.6).line([(20, -150), (40, -60), (30, 0)], w=3, twice=False, a=0.6).line([(-110, 30), (-60, 150), (-10, 336)], w=3, twice=False, a=0.5).line([(110, 26), (90, 160), (-10, 336)], w=3, twice=False, a=0.5)
+    a.wash([top], (226, 238, 244), a=0.92, dx=2, dy=2, edge=0.2)
+    a.wash([rect(-330, 2, 670, 350)], (92, 148, 180), a=0.42, dx=0, dy=0, soft=True, edge=0)
+    return a.wash([under], TEAL, a=0.66)
+
+
+def weather():
+    """A sun behind a cloud: small talk. 220 x 150."""
+    c = spline([(40, 140), (8, 118), (24, 82), (62, 82), (80, 50), (128, 48), (148, 80), (190, 84), (204, 116), (180, 140)]) + [(40, 140)]
+    a = Art().line(ellipse(140, 44, 34, 34, -190, 40), w=5)
+    for t in (-170, -130, -90, -50, -10):
+        q = math.radians(t)
+        a.line([(140 + 46 * math.cos(q), 44 + 46 * math.sin(q)), (140 + 64 * math.cos(q), 44 + 64 * math.sin(q))], w=4.5, twice=False)
+    a.line(c, w=5.5)
+    return a.wash([ellipse(140, 44, 34)], YELLOW, a=0.85).wash([c], (222, 230, 236), a=0.95, dx=2, dy=2, clean=True, edge=0.14)
+
+
+def bikeshop():
+    """A small shop front of the 1890s, 760 wide, on y = 0; its sign is lettering, added by the page."""
+    a = Art().line([(0, 0), (0, -400), (760, -400), (760, 0)], w=6).line([(-18, -400), (778, -400), (760, -440), (0, -440)], w=5.5, close=True)
+    a.line(rect(60, -380, 640, 78), w=5, close=True)
+    awn = [(40, -286), (720, -286), (756, -222), (4, -222)]
+    a.line(awn, w=5, close=True)
+    for k in range(1, 8):
+        a.line([(40 + 85 * k, -286), (4 + 94 * k, -222)], w=3, twice=False, a=0.7)
+    w1, w2, dr = rect(40, -196, 230, 160), rect(490, -196, 230, 160), rect(316, -204, 128, 204)
+    for q in (w1, w2):
+        a.line(q, w=5, close=True)
+    a.line(dr, w=5, close=True).line(rect(336, -184, 88, 90), w=3.5, close=True, twice=False).line([(424, -84), (424, -70)], w=6, twice=False).line([(-40, 2), (800, 2)], w=5)
+    a.wash([rect(0, -400, 760, 400)], (206, 160, 124), a=0.62, holes=[w1, w2, dr, rect(60, -380, 640, 78), awn])
+    a.wash([awn], TEAL, a=0.62, dx=2, dy=2).wash([rect(60, -380, 640, 78)], CREAM, a=0.95, dx=2, dy=2, clean=True).wash([w1, w2], (200, 220, 226), a=0.62, dx=2, dy=2)
+    a.add(bicycle(), 72, -44, 0.42).add(bicycle(), 520, -44, 0.42)
+    return a.wash([dr], WOOD, a=0.72, dx=2, dy=2)
+
+
+def flyer():
+    """The aeroplane of 1903, seen a little from the front: two wings, struts, a rudder, a pilot lying down. 900 x 300, centre (0, 0)."""
+    a = Art()
+    up = [(-430, -96), (430, -120), (444, -92), (-418, -66)]
+    lo = [(-430, 44), (430, 20), (444, 48), (-418, 74)]
+    a.line(up, w=5.5, close=True).line(lo, w=5.5, close=True)
+    for k in range(8):
+        x = -400 + 116 * k
+        yu, yl = -80 - 0.028 * (x + 430), 52 - 0.028 * (x + 430)
+        a.line([(x, yu + 6), (x + 4, yl)], w=3.8, twice=False)
+        if k < 7:
+            a.line([(x, yu + 6), (x + 116, yl)], w=1.8, twice=False, a=0.45).line([(x + 116, yu + 6), (x, yl)], w=1.8, twice=False, a=0.45)
+    a.line([(-90, 60), (-300, 118), (-350, 96)], w=4, twice=False).line([(-60, 62), (-280, 142), (-340, 122)], w=4, twice=False).line([(-404, 84), (-272, 100), (-260, 122), (-396, 104)], w=4.5, close=True)
+    a.line([(80, -76), (290, -140)], w=3.5, twice=False).line([(80, 40), (290, -40)], w=3.5, twice=False).line([(284, -190), (334, -196), (338, -30), (288, -24)], w=4.5, close=True)
+    for x in (-160, 150):
+        a.line([(x, -58), (x + 8, 34)], w=6, twice=False).line(ellipse(x + 4, -12, 11, 56), w=2.4, close=True, twice=False, a=0.4)
+    a.line(rect(20, 0, 58, 34), w=4, close=True, twice=False)
+    a.line(ellipse(-52, 12, 13), w=5, close=True, twice=False).line([(-40, 18), (14, 26)], w=8, twice=False)
+    a.line(spline([(-190, 104), (0, 112), (170, 92)]), w=4.5, twice=False)
+    a.wash([up, lo], (244, 228, 192), a=0.90, edge=0.25).wash([[(-404, 84), (-272, 100), (-260, 122), (-396, 104)], [(284, -190), (334, -196), (338, -30), (288, -24)]], (244, 228, 192), a=0.85, dx=2, dy=2)
+    return a.wash([rect(20, 0, 58, 34)], DARK, a=0.7, dx=1, dy=1)
+
+
+def dunes(w=1700):
+    """Sand hills by the sea; the ground line is about y = 0."""
+    p = spline([(0, 0), (w * 0.14, -34), (w * 0.30, -10), (w * 0.52, -4), (w * 0.72, -28), (w * 0.88, -74), (w, -50)])
+    q = spline([(w * 0.62, -20), (w * 0.78, -110), (w * 0.92, -150), (w, -128)])
+    a = Art().light(q, w=3.5).line(p, w=5.5)
+    for x in (0.10, 0.36, 0.60):
+        a.line(spline([(w * x, 40), (w * (x + 0.05), 34), (w * (x + 0.11), 42)]), w=3, twice=False, a=0.5)
+    a.wash([[*q, (w, 10), (w * 0.62, 10)]], (222, 198, 150), a=0.5, dx=0, dy=0)
+    return a.wash([[*p, (w, 120), (0, 120)]], (232, 206, 150), a=0.66, dx=0, dy=0, dry=0.4)
+
+
+def paperplane(s=1.0):
+    p = [(0, 40), (150, 0), (62, 104), (54, 62)]
+    a = Art().line([(q[0] * s, q[1] * s) for q in p], w=5.5, close=True).line([(150 * s, 0), (54 * s, 62 * s)], w=4, twice=False)
+    return a.wash([[(q[0] * s, q[1] * s) for q in p]], CREAM, a=0.95, dx=3, dy=3, clean=True, edge=0.15)
+
+
+def bookrow(n=6, seed=2, h=170):
+    """Books on a shelf, their feet on y = 0."""
+    import random
+    q, a, x = random.Random(seed), Art(), 0
+    for i in range(n):
+        w, k = q.uniform(30, 54), h * q.uniform(0.74, 1.0)
+        c = (TEAL, OCHRE, ROSE, BLUE, DUSK, OLIVE, (190, 96, 78))[(i + seed) % 7]
+        a.line(rect(x, -k, w, k), w=4.5, close=True, twice=False).line([(x + 6, -k * 0.8), (x + w - 6, -k * 0.8)], w=3, twice=False, a=0.7)
+        a.wash([rect(x, -k, w, k)], c, a=0.76, dx=2, dy=2)
+        x += w + 3
+    return a
+
+
+def shelves(w=560, h=520, rows=3, gap=None):
+    """A bookshop's shelf, on y = 0. `gap` = (row, x0, x1): an empty place on it."""
+    a = Art().line(rect(0, -h, w, h), w=6, close=True)
+    a.wash([rect(0, -h, w, h)], WOOD, a=0.42)
+    for r in range(rows):
+        y = -h + (r + 1) * h / rows
+        a.line([(0, y), (w, y)], w=5)
+        x, k = 14, 0
+        while x < w - 60:
+            if gap and gap[0] == r and gap[1] - 40 < x < gap[2]:
+                x = gap[2]
+                continue
+            n = 3
+            b = bookrow(n, seed=3 + r * 5 + k, h=h / rows * 0.80)
+            bw = max(p[0] for l in b.lines for p in l['p'])
+            if x + bw > w - 8 or (gap and gap[0] == r and x < gap[1] and x + bw > gap[1]):
+                x += 30
+                k += 1
+                if k > 40:
+                    break
+                continue
+            a.add(b, x, y - 2)
+            x += bw + 8
+            k += 1
+    return a
+
+
+def booklet(w=260, h=350, c=OCHRE):
+    """The guide: a booklet with a spiral; its title is lettering, added by the page."""
+    a = Art().line(rounded(0, 0, w, h, 12), w=6, close=True).line(rect(w * 0.16, h * 0.14, w * 0.70, h * 0.34), w=4, close=True, twice=False)
+    for k in range(9):
+        y = h * (0.08 + 0.105 * k)
+        a.line(ellipse(0, y, 13, 7, 40, 320, 4), w=4, twice=False)
+    for k in (0.60, 0.68, 0.76):
+        a.line([(w * 0.18, h * k), (w * (0.84 if k < 0.7 else 0.6), h * k)], w=3.5, twice=False, a=0.6)
+    a.wash([rounded(8, 12, w, h, 12)], GREY, a=0.32, dx=0, dy=0, edge=0.05)
+    return a.wash([rounded(0, 0, w, h, 12)], c, a=0.82, dx=2, dy=2).wash([rect(w * 0.16, h * 0.14, w * 0.70, h * 0.34)], CREAM, a=0.96, dx=1, dy=1, clean=True)
+
+
+def mask():
+    """A theatre mask on a stick: a question that is only an act. 190 x 240."""
+    p = spline([(8, 20), (60, 34), (95, 36), (130, 34), (182, 20), (184, 96), (152, 158), (95, 188), (38, 158), (6, 96)], close=True)
+    e1, e2 = spline([(40, 82), (62, 68), (82, 84), (60, 92)], close=True), spline([(108, 84), (128, 68), (150, 82), (130, 92)], close=True)
+    m = spline([(52, 122), (95, 142), (138, 122), (95, 164)], close=True)
+    a = Art().line(p, w=6).line(e1, w=4, twice=False).line(e2, w=4, twice=False).line(m, w=4.5, twice=False).line([(182, 100), (226, 250)], w=8, twice=False)
+    return a.wash([p], (238, 214, 180), a=0.9, holes=[e1, e2, m]).wash([e1, e2, m], DARK, a=0.7, dx=1, dy=1)
+
+
+def eye(w=190):
+    p = spline([(0, 0), (w * 0.24, -w * 0.20), (w * 0.5, -w * 0.27), (w * 0.76, -w * 0.20), (w, 0), (w * 0.76, w * 0.18), (w * 0.5, w * 0.24), (w * 0.24, w * 0.18)], close=True)
+    a = Art().line(p, w=5.5).line(ellipse(w / 2, -w * 0.01, w * 0.15), w=5, close=True).line(ellipse(w / 2, -w * 0.01, w * 0.055), w=w * 0.07, close=True, twice=False)
+    return a.wash([p], (254, 251, 244), a=0.96, dx=1, dy=1, clean=True).wash([ellipse(w / 2, -w * 0.01, w * 0.15)], TEAL, a=0.8, dx=1, dy=1)
+
+
+def lantern():
+    """A hanging lantern, its ring at (0, 0): 150 wide, 330 tall."""
+    a = Art().line(ellipse(0, 12, 12), w=5, close=True, twice=False).line([(0, 24), (0, 48)], w=4.5, twice=False)
+    cap = spline([(-58, 118), (-46, 82), (0, 48), (46, 82), (58, 118)]) + [(-58, 118)]
+    body = [(-58, 118), (58, 118), (44, 268), (-44, 268)]
+    foot = [(-52, 268), (52, 268), (34, 304), (-34, 304)]
+    a.line(cap, w=5.5).line(body, w=5.5, close=True).line(foot, w=5, close=True).line([(-20, 120), (-15, 266)], w=3.5, twice=False).line([(20, 120), (15, 266)], w=3.5, twice=False)
+    a.line(spline([(0, 246), (-12, 220), (0, 188), (12, 220), (0, 246)]), w=4, twice=False)
+    a.wash([ellipse(0, 200, 170, 190)], (255, 224, 130), a=0.46, dx=0, dy=0, soft=True, edge=0)
+    return a.wash([cap, foot], OCHRE, a=0.88, dx=2, dy=2).wash([body], (255, 226, 140), a=0.72, dx=2, dy=2).wash([spline([(0, 246), (-12, 220), (0, 188), (12, 220)], close=True)], (240, 140, 50), a=0.9, dx=0, dy=0)
+
+
+def rosette(r=70, c=TEAL):
+    """An eight-point star of the Arabic geometric pattern."""
+    sq = lambda t: [(r * math.cos(math.radians(t + 90 * k)), r * math.sin(math.radians(t + 90 * k))) for k in range(4)]
+    a = Art().line(sq(45), w=4.5, close=True).line(sq(0), w=4.5, close=True).line(ellipse(0, 0, r * 0.40), w=3.5, close=True, twice=False)
+    return a.wash([sq(45), sq(0)], c, a=0.52, dx=2, dy=2, holes=[ellipse(0, 0, r * 0.40)])
+
+
+def openbook(w=560):
+    """A large open book seen from the front, 0.42 w tall: its text is lettering, added by the page."""
+    h = w * 0.42
+    l = spline([(w / 2, h * 0.10), (w * 0.38, 0), (w * 0.18, 0), (0, h * 0.07)]) + [(0, h * 0.93)] + spline([(0, h * 0.93), (w * 0.18, h * 0.86), (w * 0.38, h * 0.87), (w / 2, h)])
+    r = [(w - x, y) for x, y in l]
+    a = Art().line(l, w=5.5).line(r, w=5.5).line([(w / 2, h * 0.10), (w / 2, h)], w=4.5).line(spline([(-14, h * 0.97), (w * 0.24, h * 0.94), (w / 2, h * 1.06), (w * 0.76, h * 0.94), (w + 14, h * 0.97)]), w=4.5, twice=False)
+    return a.wash([[*l], [*r]], (254, 249, 236), a=0.97, dx=0, dy=0, clean=True, edge=0.12)
+
+
+def tv(w=520, h=310):
+    """A frame for a video: 16:9, left empty for the end screen."""
+    a = Art().line(rounded(0, 0, w, h, 22), w=7, close=True).line(rounded(14, 14, w - 28, h - 28, 14), w=3, close=True, twice=False, a=0.7)
+    return a.wash([rounded(12, 14, w, h, 22)], GREY, a=0.30, dx=0, dy=0, edge=0.05).wash([rounded(0, 0, w, h, 22)], (252, 247, 236), a=0.92, dx=0, dy=0, clean=True, edge=0.10)
+
+
+def comment(w=520, h=190):
+    """A comment box: a round picture and two lines."""
+    a = Art().line(rounded(0, 0, w, h, 24), w=5.5, close=True).line(ellipse(w - 62, 62, 34), w=4.5, close=True, twice=False).line([(w - 120, 48), (w - 300, 48)], w=5, twice=False, a=0.8)
+    a.line([(w - 120, 92), (40, 92)], w=3.5, twice=False, a=0.6).line([(w - 120, 126), (w * 0.34, 126)], w=3.5, twice=False, a=0.6)
+    return a.wash([rounded(0, 0, w, h, 24)], CREAM, a=0.95, dx=3, dy=3, clean=True, edge=0.12).wash([ellipse(w - 62, 62, 34)], TEAL, a=0.75, dx=2, dy=2)
+
+
+def steps(n=3, w=230, h=90, c=(OCHRE, ROSE, TEAL)):
+    """Stairs going up to the left; the bottom right corner is (0, 0)."""
+    a = Art()
+    pts = [(0, 0)]
+    for k in range(n):
+        pts += [(-w * k, -h * (k + 1)), (-w * (k + 1), -h * (k + 1))]
+    pts += [(-w * n, 0)]
+    a.line(pts, w=6, close=True)
+    for k in range(n):
+        a.wash([rect(-w * (k + 1), -h * (k + 1), w, h * (k + 1))], c[k % len(c)], a=0.66, dx=2, dy=2)
+    return a
+
+
+def tie(s=1.0):
+    p = [(-12, 0), (12, 0), (8, 18), (20, 74), (0, 98), (-20, 74), (-8, 18)]
+    q = [(x * s, y * s) for x, y in p]
+    return Art().line(q, w=4, close=True).line([(-8 * s, 18 * s), (8 * s, 18 * s)], w=3.5, twice=False).wash([q], CORAL, a=0.85, dx=1, dy=1)
+
+
+def scales(w=300, tilt=0.0):
+    """A balance on y = 0; `tilt` in degrees, the left pan goes down when it is positive."""
+    t = math.radians(tilt)
+    a = Art().line([(-60, 0), (60, 0)], w=7).line([(0, 0), (0, -240)], w=6).line(ellipse(0, -250, 10), w=5, close=True, twice=False)
+    ends = [(-w / 2 * math.cos(t), -240 + w / 2 * math.sin(t)), (w / 2 * math.cos(t), -240 - w / 2 * math.sin(t))]
+    a.line(ends, w=6)
+    for x, y in ends:
+        a.line([(x, y), (x - 50, y + 96)], w=3, twice=False).line([(x, y), (x + 50, y + 96)], w=3, twice=False).line(spline([(x - 58, y + 96), (x - 34, y + 118), (x + 34, y + 118), (x + 58, y + 96)]) + [(x - 58, y + 96)], w=5)
+        a.wash([spline([(x - 58, y + 96), (x - 34, y + 118), (x + 34, y + 118), (x + 58, y + 96)], close=True)], OCHRE, a=0.8, dx=2, dy=2)
+    return a
+
+
+def crossroad(w=420, h=320):
+    """One road that becomes two: it starts at (0, h) and ends at (-w/2, 0) and (w/2, 0)."""
+    a = Art()
+    for s in (-1, 1):
+        a.line(spline([(s * 34, h), (s * 34, h * 0.62), (s * (w / 2 + 30), 0)]), w=5.5).line(spline([(0, h * 0.46), (s * w * 0.18, h * 0.26), (s * (w / 2 - 34), 0)]), w=5.5)
+    a.wash([[*spline([(34, h), (34, h * 0.62), (w / 2 + 30, 0)]), (w / 2 - 34, 0), *spline([(w / 2 - 34, 0), (w * 0.18, h * 0.26), (0, h * 0.46)]), *spline([(0, h * 0.46), (-w * 0.18, h * 0.26), (-w / 2 + 34, 0)]), (-w / 2 - 30, 0), *spline([(-w / 2 - 30, 0), (-34, h * 0.62), (-34, h)])]], SAND, a=0.6, dx=2, dy=2)
+    return a
+
+
+def key(w=150):
+    a = Art().line(ellipse(0, 0, 34), w=7, close=True).line(ellipse(0, 0, 13), w=4.5, close=True, twice=False).line([(34, 0), (w, 0)], w=9, twice=False).line([(w - 14, 0), (w - 14, 26)], w=8, twice=False).line([(w - 42, 0), (w - 42, 20)], w=8, twice=False)
+    return a.wash([ellipse(0, 0, 34)], YELLOW, a=0.86, holes=[ellipse(0, 0, 13)])
+
+
+def curtainline(w=700):
+    """A wavy loose line, under a scene."""
+    return Art().light(spline([(0, 0), (w * 0.25, -8), (w * 0.5, 6), (w * 0.75, -6), (w, 2)]), w=4)
+
+
+def peoplegrid(cols=20, rows=6, dx=44, dy=70, c=(150, 139, 127), wash=BLUE):
+    """A crowd as rows of tiny people: a study's volunteers."""
+    a = Art()
+    for j in range(rows):
+        for i in range(cols):
+            x, y = i * dx + (dx / 2 if j % 2 else 0), j * dy
+            a.line(ellipse(x, y, 7, None, 0, 360, 5), w=3.4, close=True, twice=False, c=c, wob=0.5).line([(x, y + 8), (x, y + 30)], w=3.4, twice=False, c=c, wob=0.5).line([(x - 9, y + 17), (x + 9, y + 17)], w=2.8, twice=False, c=c, wob=0.4).line([(x - 7, y + 46), (x, y + 30), (x + 7, y + 46)], w=3, twice=False, c=c, wob=0.4)
+    return a.wash([rect(-24, -20, cols * dx + 30, rows * dy + 6)], wash, a=0.20, dx=0, dy=0, soft=True, edge=0)
+
+
+def gauge(r=130):
+    """A dial from green to red, centre (0, 0); its needle is another drawing."""
+    a = Art().line(ellipse(0, 0, r, None, 180, 360), w=6).line(ellipse(0, 0, r * 0.66, None, 180, 360), w=4, twice=False).line([(-r, 0), (-r * 0.66, 0)], w=5).line([(r, 0), (r * 0.66, 0)], w=5)
+    band = lambda a0, a1: ellipse(0, 0, r, None, a0, a1) + ellipse(0, 0, r * 0.66, None, a1, a0)
+    return a.wash([band(180, 250)], GREEN, a=0.82, dx=0, dy=0, edge=0.1).wash([band(250, 306)], YELLOW, a=0.85, dx=0, dy=0, edge=0.1).wash([band(306, 360)], CORAL, a=0.85, dx=0, dy=0, edge=0.1)
+
+
+def newspaper(w=340, h=420):
+    """A page of an old magazine: heading, a picture, two columns."""
+    a = Art().line(rect(0, 0, w, h), w=5.5, close=True).line([(24, 34), (w - 24, 34)], w=9, twice=False).line([(24, 58), (w - 24, 58)], w=3, twice=False)
+    a.line(rect(24, 78, w * 0.42, h * 0.28), w=4, close=True, twice=False)
+    for i in range(6):
+        a.line([(w * 0.56, 90 + i * 22), (w - 24, 90 + i * 22)], w=3, twice=False, a=0.6)
+    for i in range(8):
+        y = h * 0.52 + i * h * 0.053
+        a.line([(24, y), (w * 0.47, y)], w=3, twice=False, a=0.6).line([(w * 0.54, y), (w - 24, y)], w=3, twice=False, a=0.6)
+    return a.wash([rect(0, 0, w, h)], (240, 224, 188), a=0.86, dx=3, dy=3).wash([rect(24, 78, w * 0.42, h * 0.28)], GREY, a=0.5, dx=1, dy=1)
+
+
+def torii(w=230, h=200):
+    """A Japanese gate, on y = 0: Japan."""
+    a = Art().line([(w * 0.16, 0), (w * 0.20, -h * 0.86)], w=10).line([(w * 0.84, 0), (w * 0.80, -h * 0.86)], w=10).line(spline([(-14, -h * 1.02), (w * 0.5, -h * 0.93), (w + 14, -h * 1.02)]), w=13).line([(w * 0.10, -h * 0.68), (w * 0.90, -h * 0.68)], w=9)
+    return a.wash([[(-14, -h * 1.05), (w + 14, -h * 1.05), (w + 8, -h * 0.88), (-8, -h * 0.88)], rect(w * 0.10, -h * 0.72, w * 0.80, h * 0.08), rect(w * 0.14, -h * 0.88, w * 0.08, h * 0.88), rect(w * 0.78, -h * 0.88, w * 0.08, h * 0.88)], (206, 74, 54), a=0.8, dx=2, dy=2)
+
+
+def stackcash(n=6, w=230):
+    """Bundles of banknotes, the lowest on y = 0."""
+    a = Art()
+    for k in range(n):
+        y, x = -(k + 1) * 44, 6 * math.sin(k * 1.7)
+        a.line([(x, y + 14), (x + 34, y), (x + w + 34, y), (x + w, y + 14), (x, y + 14)], w=4, twice=False).line(rect(x, y + 14, w, 30), w=4.5, close=True, twice=False).line([(x + w, y + 44), (x + w + 34, y + 30), (x + w + 34, y)], w=4, twice=False)
+        a.wash([rect(x, y + 14, w, 30), [(x, y + 14), (x + 34, y), (x + w + 34, y), (x + w, y + 14)], [(x + w, y + 14), (x + w + 34, y), (x + w + 34, y + 30), (x + w, y + 44)]], GREEN, a=0.74, dx=1, dy=1, edge=0.15).wash([rect(x + w * 0.40, y + 14, w * 0.18, 30)], CREAM, a=0.9, dx=0, dy=0, clean=True)
+    return a
+
+
+def chain(n=4, r=26):
+    a = Art()
+    for k in range(n):
+        a.line(ellipse(k * r * 1.5, 0, r, r * 0.62), w=6, close=True, twice=False)
+    return a.wash([ellipse(k * r * 1.5, 0, r, r * 0.62) for k in range(n)], GREY, a=0.5, holes=[ellipse(k * r * 1.5, 0, r * 0.66, r * 0.34) for k in range(n)], dx=1, dy=1)
+
+
+def ruler(w=460, h=70):
+    a = Art().line(rect(0, 0, w, h), w=5.5, close=True)
+    for k in range(1, 23):
+        a.line([(w * k / 23, 0), (w * k / 23, h * (0.52 if k % 5 == 0 else 0.30))], w=3, twice=False)
+    return a.wash([rect(0, 0, w, h)], (246, 214, 130), a=0.82)
+
+
+def snooze():
+    """Letters of sleep."""
+    a = Art()
+    for x, y, s in ((0, 0, 30), (40, -44, 22), (70, -78, 15)):
+        a.line([(x, y - s), (x + s, y - s), (x, y), (x + s, y)], w=5, twice=False)
+    return a

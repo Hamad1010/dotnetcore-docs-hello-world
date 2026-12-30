@@ -42,6 +42,7 @@ Mistakes the rules can't see (a slip like "من نفس الشركة", a half sen
 audio/cuts.json after listening to the report: {"<scene id>": ["words to cut", {"find": "اشتغل في إحدى", "cut": "في"}]}.
 A word said wrong is replaced by the same word said right elsewhere in the recording, crossfaded in:
 {"find": "أكثر من مليون مليار", "replace": "مليون", "with": "ثلاثين", "from": "أكثر من ثلاثين مليون"}.
+"with" can be several words: {"find": "وش قالت اللي", "replace": "وش", "with": "وش لو", "from": "وش لو سوى اللي"}.
 A word cut off mid-way ("وقب-", "سو--") is dropped, unless it was a whole word said fast: {"keep": "بتحمي-"}.
 A sound the speech-to-text didn't write down as a word (a half word inside the next word's time, "رج-- رجل" heard as
 one «رجل»), cut by its time in the recording, in seconds: {"drop": [770.21, 770.98]}. Find the times on the
@@ -56,6 +57,7 @@ captions and chapters come back with `npm run render -- EP00N --captions`, and t
 the same cut with the same cuts.json and `--same-edit` (the speech-to-text changes with time: its punctuation, which sets
 how long a pause may be, and the way it spells names).
 """
+import hashlib
 import json
 import os
 import re
@@ -69,7 +71,7 @@ from difflib import SequenceMatcher
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from premium_voice import decode, premium  # noqa: E402
+from premium_voice import decode, premium, write  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SR = 48000
@@ -186,6 +188,32 @@ def write_wav(path, x):
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
+
+
+def unstretch(words, x):
+    """Where the speech-to-text joins two pieces of a long file, it can give the last word all the time until the next one
+    (EP006: 13 s for «واسألهم», 6 s for «الطيارات»: the owner turning the Booth's page). A word much longer than its
+    letters need ends where its voice first stops for a third of a second. Also drops the direction marks it writes there."""
+    fixed = []
+    for w in words:
+        w = {**w, 'text': re.sub(r'[\u200e\u200f\u202a-\u202e\u2066-\u2069]', '', w['text'])}
+        letters = len(norm(w['text'])) if not re.search(r'\d', w['text']) else 24
+        if w['end'] - w['start'] > max(1.1, 0.16 * letters):
+            hop = int(0.01 * SR)
+            seg = x[int(w['start'] * SR):int(w['end'] * SR)]
+            n = len(seg) // hop
+            level = np.convolve(np.sqrt((seg[:n * hop].reshape(n, hop) ** 2).mean(1)), np.ones(3) / 3, 'same')
+            loud = level > max(10 ** (-46 / 20), 0.06 * np.percentile(level[:80], 90))
+            quiet = 0
+            for k in range(15, n):
+                quiet = 0 if loud[k] else quiet + 1
+                if quiet >= 33:
+                    end = round(w['start'] + (k - quiet + 1) * 0.01, 3)
+                    print(f"  «{w['text']}» at {w['start']:.1f}s: {w['end'] - w['start']:.1f} s in the transcript, {end - w['start']:.2f} s of voice")
+                    w['end'] = end
+                    break
+        fixed.append(w)
+    return fixed
 
 
 def split_parts(words, scenes):
@@ -305,12 +333,14 @@ def plan_cuts(group, narration, x, cuts=(), heard=(), like=None):
             print(f"  ! patch not found: «{c['find'] if at is None else c['from']}»")
             continue
         t = keep[at + [norm(w) for w in c['find'].split()].index(norm(c['replace']))]
-        s = src + [norm(w) for w in c['from'].split()].index(norm(c['with']))
+        said_right, right = [norm(w) for w in c['from'].split()], [norm(w) for w in c['with'].split()]
+        s = src + next(o for o in range(len(said_right)) if said_right[o:o + len(right)] == right)
+        e = s + len(right) - 1
         g = group.index(t)
         # cut both words at the middle of the short gaps around them, so the joins fall between words
-        patches[id(t)] = {'src': ((heard[s - 1]['end'] + heard[s]['start']) / 2, (heard[s]['end'] + heard[s + 1]['start']) / 2),
+        patches[id(t)] = {'src': (max((heard[s - 1]['end'] + heard[s]['start']) / 2, heard[s]['start'] - 0.12), min((heard[e]['end'] + heard[e + 1]['start']) / 2, heard[e]['end'] + 0.12)),
                           'cuts': ((group[g - 1]['end'] + t['start']) / 2, (t['end'] + group[g + 1]['start']) / 2)}
-        removed.append(('patch', t['start'], f"{t['text']} → {heard[s]['text']} from {heard[s]['start']:.1f}s"))
+        removed.append(('patch', t['start'], f"{t['text']} → {c['with']} from {heard[s]['start']:.1f}s"))
     cuts = [c for c in cuts if not (isinstance(c, dict) and 'replace' in c)]
     # Cuts chosen after listening (audio/cuts.json): find the words in what was heard, drop the `cut` part.
     for c in cuts:
@@ -465,11 +495,19 @@ def clear_voice(source, denoise, work, studio_x):
 
 
 def premium_voice(recording, work, studio_x):
-    """The clear podcast voice (premium_voice.py), lined up with the studio chain like the others."""
-    y = premium(recording, work, os.path.join(work, 'premium.wav'))
+    """The clear podcast voice (premium_voice.py), lined up with the studio chain like the others. Two minutes for a whole
+    episode, so it is made again only for another recording or after a change to premium_voice.py."""
+    out, note = os.path.join(work, 'premium.wav'), os.path.join(work, 'premium.json')
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'premium_voice.py'), 'rb') as f:
+        made = {'source': os.path.abspath(recording), 'chain': hashlib.sha256(f.read()).hexdigest()}
+    if os.path.exists(out) and os.path.exists(note) and json.load(open(note)) == made:
+        y = decode(out)
+    else:
+        y = premium(recording, work, out)
+        json.dump(made, open(note, 'w'))
     lag = lag_behind(studio_x, y)
     y = np.concatenate([y[lag:], np.zeros(lag, np.float32)]) if lag > 0 else np.concatenate([np.zeros(-lag, np.float32), y[:len(y) + lag]])
-    return np.pad(y, (0, max(0, len(studio_x) - len(y))))[:len(studio_x)]
+    return np.pad(y, (0, max(0, len(studio_x) - len(y))))[:len(studio_x)].astype(np.float32)
 
 
 def podcast_voice(source, denoise, work, studio_x):
@@ -827,8 +865,10 @@ def main():
     raw = os.path.join(work, 'raw.wav')
     # a phone's mp3 holds peaks up to 3 dB over full scale: opened as 16-bit samples they are cut flat, and the voice turns
     # harsh (EP004-EP005 lost them this way), so the level comes down first when it has to
-    peak = float(np.abs(decode(recording)).max())
-    ffmpeg('-i', recording, '-af', f'volume={min(1.0, 0.97 / peak):.4f}', '-ac', '1', '-ar', str(SR), '-c:a', 'pcm_s16le', raw)
+    # (decode() also picks the clearer microphone when a stereo file holds two)
+    sound = decode(recording)
+    write(raw, sound * min(1.0, 0.97 / float(np.abs(sound).max())))
+    del sound
     stt_cache = os.path.join(work, 'stt.json')
     if os.path.exists(stt_cache) and json.load(open(stt_cache)).get('source') == os.path.abspath(recording):
         words = json.load(open(stt_cache))['words']
@@ -851,6 +891,7 @@ def main():
     studio = os.path.join(work, 'studio.wav')
     ffmpeg('-i', source, '-af', CHAIN.format(denoise=denoise), '-ac', '1', '-ar', str(SR), '-c:a', 'pcm_s16le', studio)
     x = read_wav(studio)
+    words = unstretch(words, x)
     x0 = read_wav(raw)  # the unprocessed voice: what the voicing and the speech check listen to
     # what the viewer hears: the podcast voice (default), the clearer voice (--voice=clear) or the studio chain itself
     # (--voice=studio, EP001–EP003)

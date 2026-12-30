@@ -8,7 +8,8 @@ Why (measured on EP004, EP005 and EP006's trial, 29 Dec 2026): the owner's recor
 scale and nothing above 8.5 kHz. Opened as 16-bit samples, those peaks were cut flat (the harshness), and no equaliser can
 lift a top end that isn't there (the dull, "old recorder" sound). So:
 
-1. The file is opened in floating point: the peaks stay whole.
+1. The file is opened in floating point: the peaks stay whole. When a phone wrote two microphones as stereo, the clearer
+   one is used alone (their average is dull: EP006's full recording, 30 Dec 2026).
 2. DeepFilterNet 3 (open source, runs on this machine: the voice is never uploaded) takes away noise and room.
    setup_voice_tools.sh builds it; without it, RNNoise does a simpler job.
 3. The tone is measured in third-octave bands and brought to one target, a produced spoken voice: warm at 100-250 Hz, no
@@ -33,10 +34,32 @@ TARGET = np.array([-13, -4, 0, 1, 1, 0, 0, 0, 0, -1.5, -3.5, -5.5, -6.5, -8, -9.
 TOOL = os.environ.get('DEEP_FILTER') or shutil.which('deep-filter') or os.path.expanduser('~/.cache/channel-voice/deep-filter')
 
 
-def decode(path):
-    """The recording in floating point: peaks over full scale stay whole."""
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
-    return np.frombuffer(raw, np.float32).astype(np.float64)
+def decode(path, tell=False):
+    """The recording in floating point: peaks over full scale stay whole. A phone may write two different microphones, one
+    in each channel. They hear the same word a few samples apart, so their average cancels part of the voice (EP006: 3 to
+    5 dB at 2-4 kHz, where the consonants are): when that happens, the clearer microphone is used alone."""
+    ch = int(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=channels', '-of', 'csv=p=0', path],
+                            capture_output=True, text=True, check=True).stdout.strip().strip(',') or 1)
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, *(['-ac', '2'] if ch > 1 else []), '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.float32).astype(np.float64)
+    if ch == 1:
+        return x
+    x = x.reshape(-1, 2)
+    five = 5 * SR
+    some = np.concatenate([x[a:a + five] for a in np.linspace(0, max(0, len(x) - five), min(36, len(x) // five + 1)).astype(int)])
+
+    def clarity(v):  # the consonants (2-5 kHz) of the words: against the pauses, and against the rest of the voice
+        e, whole = db((frames(band(v, 2000, 5000), SR // 20) ** 2).mean(1)), db((frames(v, SR // 20) ** 2).mean(1))
+        talk, rest = whole > np.percentile(whole, 60), whole < np.percentile(whole, 12)
+        return e[talk].mean() - e[rest].mean(), e[talk].mean() - whole[talk].mean()
+
+    (snr_l, top_l), (snr_r, top_r), (_, top_m) = clarity(some[:, 0]), clarity(some[:, 1]), clarity(some.mean(1))
+    best = int(snr_r > snr_l)
+    lost = (top_l, top_r)[best] - top_m
+    if tell:
+        print(f"two channels: the consonants stand {snr_l:.1f} dB (left) and {snr_r:.1f} dB (right) over the pauses, and their average loses {lost:.1f} dB of them"
+              + (f": the {('left', 'right')[best]} microphone alone" if lost > 1 else ': the same sound, averaged'))
+    return x[:, best].copy() if lost > 1 else x.mean(1)
 
 
 def write(path, x, bits=16):
@@ -74,7 +97,7 @@ def third_octaves(x):
     return lv - lv[(BANDS >= 250) & (BANDS <= 630)].mean() - 0.3
 
 
-def denoise(x, work, limit=22, keep=0.06):
+def denoise(x, work, limit=30, keep=0.04):
     """DeepFilterNet 3: noise and room taken down by at most `limit` dB, with a little of the original left in."""
     src, out = os.path.join(work, 'dfn-in.wav'), os.path.join(work, 'dfn')
     g = 0.6 / max(np.abs(x).max(), 1e-6)
@@ -94,7 +117,7 @@ def denoise(x, work, limit=22, keep=0.06):
     return ((1 - keep) * y + keep * x * g) / g
 
 
-def match_tone(x, most_up=9.0, most_down=10.0):
+def match_tone(x, most_up=12.0, most_down=10.0):
     """One smooth, zero-phase filter that brings the voice's own tone to TARGET (below 8 kHz: the air is another step)."""
     want = np.clip(TARGET - third_octaves(x), -most_down, most_up)
     use = BANDS <= 7000
@@ -195,10 +218,10 @@ def even(x, target=-20.0):
 
 def premium(path, work, out=None, verbose=True, **o):
     """The whole recording, same length: (samples at 48 kHz, what was done)."""
-    x = decode(path)
+    x = decode(path, verbose)
     peak = np.abs(x).max()
     x = signal.sosfiltfilt(signal.butter(3, 62, 'high', fs=SR, output='sos'), x)
-    y = denoise(x, work, o.get('limit', 22), o.get('keep', 0.06))
+    y = denoise(x, work, o.get('limit', 30), o.get('keep', 0.04))
     y, eq = match_tone(y)
     y = deess(y)
     y = even(y)
