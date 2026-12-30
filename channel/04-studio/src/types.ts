@@ -310,6 +310,8 @@ export type SketchScene = Base & {
   /** how this page comes after the last one: the sheet slides along (default), or out of a door's light */
   enter?: 'slide' | 'light' | 'none';
   exit?: 'slide' | 'light' | 'none';
+  /** no sound effects and the background fades out: the «وقفة» (framework v5 §3.15) */
+  quiet?: boolean;
 };
 
 export type Scene =

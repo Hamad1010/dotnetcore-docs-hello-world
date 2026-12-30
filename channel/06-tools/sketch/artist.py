@@ -16,9 +16,11 @@ the thing that matters (sketchnote). Everything is our own drawing.
 
 Units are world pixels (at zoom 1 the screen is 1920 x 1080 of them). Pictures are saved at 1.5 x.
 """
+import hashlib
 import json
 import math
 import os
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 import skia
@@ -259,11 +261,8 @@ class Page:
     """One page of the notebook = one scene: drawings, words, people and the camera's stops, each on a spoken word."""
 
     def __init__(self, scene, seed=1):
-        self.scene, self.seed, self.items, self.shots, self.pics = scene, seed * 1000, [], [], []
-
-    def _next(self):
-        self.seed += 11
-        return self.seed
+        self.scene, self.seed, self.items, self.shots, self.pics, self.hands = scene, seed * 1000, [], [], {}, {}
+        self.night, self.note = None, None  # the lamp for a dark teaser; the scrap of paper in the corner (SketchPage.tsx)
 
     def shot(self, cue, x, y, z=1.0, r=0.0, d=1.0, dt=0.0, drift=1.0):
         """From this word the camera moves (in d seconds) to look at (x, y), zoom z, turned r degrees."""
@@ -273,15 +272,19 @@ class Page:
     def draw(self, art, x, y, cue=None, d=0.8, s=1.0, dt=0.0, flip=False, until=None, wash_cue=None, wash_dt=None, wash_d=0.9, frm=(0.2, 0.9), z=2, name=None, **fx):
         """A drawing at (x, y): its lines appear in d seconds from the word `cue`, then its washes spread."""
         a = Art().add(art, 0, 0, s, flip) if (s != 1 or flip) else art
-        seed = self._next()
         item = dict(k='art', x=x, y=y, cue=cue, dt=dt, d=d, until=until, z=z, name=name or f'{self.scene}-{len(self.items)}', **fx)
+        # a drawing is named after what is in it, so it is painted once and kept; the same one again gets one of three hands
+        what = hashlib.sha1(repr((a.lines, a.washes)).encode()).hexdigest()[:12]
+        hand = self.hands[what] = (self.hands.get(what, -1) + 1) % 3
+        seed = self.seed + int(what[:5], 16) % 90000 + 1000 * hand
+        what = f'{self.scene}-{what}{"abc"[hand]}'
         if a.lines:
             pts = [q for l in a.lines for q in l['p']]
             pad = 14
             ox, oy = math.floor(min(q[0] for q in pts) - pad), math.floor(min(q[1] for q in pts) - pad)
             w, h = int((max(q[0] for q in pts) - ox + pad) * K), int((max(q[1] for q in pts) - oy + pad) * K)
-            f = self._pic(pencil(a.lines, seed, ox, oy, w, h), item['name'] + '-line', 'png')
-            item['line'] = dict(f=f, x=ox, y=oy, w=w / K, h=h / K)
+            self.pics[f'{what}-l.png'] = ('pencil', (a.lines, seed, ox, oy, w, h))
+            item['line'] = dict(f=f'{what}-l.png', x=ox, y=oy, w=w / K, h=h / K)
             total = sum(math.sqrt(sum(math.dist(p, q) for p, q in zip(l['p'], l['p'][1:])) + 20) for l in a.lines)
             at = 0
             item['strokes'] = []
@@ -291,25 +294,21 @@ class Page:
                 at += span
         item['washes'] = []
         for i, v in enumerate(a.washes):
-            pic, wx, wy = paint(v, seed + 3 + i)
-            f = self._pic(pic, f"{item['name']}-wash{i}", 'webp')
-            item['washes'].append(dict(f=f, x=wx, y=wy, w=pic.shape[1] / K, h=pic.shape[0] / K, i=i, late=v['late']))
+            self.pics[f'{what}-{i}.webp'] = ('paint', (v, seed + 3 + i))
+            item['washes'].append(dict(f=f'{what}-{i}.webp', i=i, late=v['late']))
         item.update(washCue=wash_cue, washDt=wash_dt, washD=wash_d, frm=list(frm))
         self.items.append(item)
         return item
-
-    def _pic(self, arr, name, ext):
-        self.pics.append((f'{name}.{ext}', arr))
-        return f'{name}.{ext}'
 
     def text(self, text, x, y, size=64, cue=None, d=None, font='hand', w=700, c=INK, mark=None, under=False, until=None, align='center', width=None, dt=0.0, rot=0.0, en=False, z=5, halo=True, lh=1.35, **fx):
         """Hand lettering, written on its word. `mark`: the words under the yellow marker."""
         self.items.append(dict(k='text', text=text, x=x, y=y, size=size, cue=cue, d=d or max(0.35, len(text) * 0.045), font=font, weight=w, c='rgb(%d,%d,%d)' % c, mark=mark, under=under, until=until, align=align, width=width, dt=dt, rot=rot, en=en, z=z, halo=halo, lh=lh, **fx))
         return self
 
-    def person(self, x, y, h=300, cue=None, poses=(), c=None, until=None, z=3, d=0.45, flip=False, tone=None, dt=0.0, name=None, **fx):
-        """A stick person standing at (x, y), h tall. poses = [(cue, pose, dx) …]: what the body does from each word."""
-        self.items.append(dict(k='person', x=x, y=y, h=h, cue=cue, poses=[dict(cue=q[0], pose=q[1], dx=q[2] if len(q) > 2 else 0, dt=q[3] if len(q) > 3 else 0) for q in poses], c=('rgb(%d,%d,%d)' % c) if c else None, until=until, z=z, d=d, flip=flip, tone=tone, dt=dt, name=name, **fx))
+    def person(self, x, y, h=300, cue=None, poses=(), c=None, until=None, z=3, d=0.45, flip=False, tone=None, dt=0.0, name=None, cloak=None, **fx):
+        """A stick person standing at (x, y), h tall. poses = [(cue, pose, dx) …]: what the body does from each word.
+        `cloak`: a woman or a girl, in a long dress (colour c) and a scarf (this colour)."""
+        self.items.append(dict(k='person', x=x, y=y, h=h, cue=cue, poses=[dict(cue=q[0], pose=q[1], dx=q[2] if len(q) > 2 else 0, dt=q[3] if len(q) > 3 else 0) for q in poses], c=('rgb(%d,%d,%d)' % c) if c else None, until=until, z=z, d=d, flip=flip, tone=tone, dt=dt, name=name, cloak=('rgb(%d,%d,%d)' % cloak) if cloak else None, **fx))
         return self
 
     def item(self, k, **o):
@@ -317,17 +316,54 @@ class Page:
         return self
 
     def save(self, out):
-        os.makedirs(out, exist_ok=True)
-        for name, arr in self.pics:
-            im = Image.fromarray(arr, 'RGBA')
-            if name.endswith('.webp'):
-                im.save(os.path.join(out, name), quality=88, method=4)
-            else:
-                im.quantize(96, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(os.path.join(out, name), optimize=True)
-        for it in self.items:
+        save_all([self], out)
+
+
+def _picture(job):
+    """Paint one picture into its file: (file, where its corner is on the page, its size)."""
+    out, name, (kind, data) = job
+    if kind == 'pencil':
+        im = Image.fromarray(pencil(*data), 'RGBA')
+        im.quantize(96, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(os.path.join(out, name), optimize=True)
+        return name, [data[2], data[3], im.width / K, im.height / K]
+    arr, x, y = paint(*data)
+    Image.fromarray(arr, 'RGBA').save(os.path.join(out, name), quality=88, method=4)
+    return name, [x, y, arr.shape[1] / K, arr.shape[0] / K]
+
+
+def save_all(pages, out):
+    """Write the pages: only pictures that are new since the last time are painted, four at a time."""
+    os.makedirs(out, exist_ok=True)
+    src = open(os.path.abspath(__file__), encoding='utf-8').read()
+    engine = hashlib.sha1((src[:src.index('class Page:')]).encode()).hexdigest()[:12]
+    kept, jobs = {}, []
+    for p in pages:
+        f = os.path.join(out, f'{p.scene}.pics.json')
+        old = json.load(open(f)) if os.path.exists(f) else {}
+        old = old.get('at', {}) if old.get('engine') == engine else {}
+        kept[p.scene] = {n: old[n] for n in p.pics if n in old and os.path.exists(os.path.join(out, n))}
+        jobs += [(out, n, job) for n, job in p.pics.items() if n not in kept[p.scene]]
+    jobs.sort(key=lambda j: -len(repr(j[2])[:200000]))
+    if len(jobs) > 6:
+        with ProcessPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
+            new = dict(pool.map(_picture, jobs, chunksize=2))
+    else:
+        new = dict(map(_picture, jobs))
+    for p in pages:
+        at = {**kept[p.scene], **{n: new[n] for n in p.pics if n in new}}
+        json.dump(dict(engine=engine, at=at), open(os.path.join(out, f'{p.scene}.pics.json'), 'w'))
+        for it in p.items:
+            for w in it.get('washes', []):
+                w.update(zip('xywh', at[w['f']]))
             if 'until_dt' in it:
                 it['untilDt'] = it.pop('until_dt')
-        json.dump(dict(scene=self.scene, items=self.items, shots=self.shots), open(os.path.join(out, f'{self.scene}.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+        if p.note and 'until_dt' in p.note:
+            p.note['untilDt'] = p.note.pop('until_dt')
+        json.dump(dict(scene=p.scene, items=p.items, shots=p.shots, night=p.night, note=p.note), open(os.path.join(out, f'{p.scene}.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+        for n in os.listdir(out):  # pictures of this page that nothing uses any more
+            if n.startswith(f'{p.scene}-') and n.endswith(('.png', '.webp')) and n not in p.pics:
+                os.remove(os.path.join(out, n))
+        print(f'  {p.scene}: {len(p.items)} drawings and words, {len(p.shots)} camera stops, {len(p.pics)} pictures, {sum(n in new for n in p.pics)} of them new')
 
 
 # ---------------------------------------------------------------- the sheet of paper, once for the channel

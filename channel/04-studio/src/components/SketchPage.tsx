@@ -34,16 +34,21 @@ type ArtItem = Common & {
   /** turns round its own origin (a clock's hand): full turns between two words */
   spin?: {cue: string; end: string; turns: number};
   pop?: boolean; quiet?: boolean; sound?: 'pencil' | 'brush' | 'thud' | 'paper' | 'none';
+  /** uncovered from one side instead of drawn (a bar that grows, a thermometer) */
+  grow?: 'up' | 'left' | 'right';
 };
 type TextItem = Common & {
   k: 'text'; x: number; y: number; text: string; size: number; d: number; font: keyof typeof FONTS; weight: number; c: string;
   mark?: string | null; under?: boolean; align: 'center' | 'right' | 'left'; width?: number | null; rot: number; en: boolean; halo: boolean; lh: number;
+  /** a number that counts from one value to another in d seconds: {from, to, pre, post} */
+  count?: {from: number; to: number; pre?: string; post?: string};
 };
 type Pose = keyof typeof POSES;
-type PersonItem = Common & {k: 'person'; x: number; y: number; h: number; d: number; c?: string | null; tone?: string | null; flip?: boolean; /** sitting behind a table: no legs */ bust?: boolean; poses: (On & {pose: Pose; dx: number; d?: number})[]};
+type PersonItem = Common & {k: 'person'; x: number; y: number; h: number; d: number; c?: string | null; tone?: string | null; flip?: boolean; /** sitting behind a table: no legs */ bust?: boolean; /** a long dress and a scarf in this colour */ cloak?: string | null; tie?: boolean; poses: (On & {pose: Pose; dx: number; d?: number})[]};
 type Item = ArtItem | TextItem | PersonItem;
 type Shot = On & {x: number; y: number; z: number; r: number; d: number; drift: number};
-export type SketchData = {scene: string; items: Item[]; shots: Shot[]};
+/** `night`: from this word the page is lit by one lamp (the dark teaser); `note`: a paper note in the corner, «فيه مشهد في النهاية» */
+export type SketchData = {scene: string; items: Item[]; shots: Shot[]; night?: (On & {d?: number}) | null; note?: (On & {until?: string; untilDt?: number; text: string; plain?: boolean}) | null};
 
 // ------------------------------------------------------------------ data: one JSON per page, fetched once
 const cache = new Map<string, SketchData>();
@@ -94,8 +99,10 @@ const Art: React.FC<{it: ArtItem; c: Clock; dir: string; id: string}> = ({it, c,
   if (c.f < at) return null;
   const end = it.until ? c.at({cue: it.until, dt: it.untilDt}) : 1e9;
   if (c.f >= end + 9) return null;
-  const p = it.d <= 0 ? 1 : interpolate(c.f, [at, at + it.d * c.fps], [0, 1], clamp);
-  const washAt = it.washCue ? c.at({cue: it.washCue, dt: it.washDt ?? 0}) : at + ((it.washDt ?? 0) + it.d * 0.55) * c.fps;
+  const g = it.grow ? interpolate(c.f, [at, at + it.d * c.fps], [0, 1], {...clamp, easing: SETTLE}) : 1;
+  const clip: React.CSSProperties = g >= 1 ? {} : {clipPath: it.grow === 'up' ? `inset(${(1 - g) * 100}% 0 0 0)` : it.grow === 'left' ? `inset(0 0 0 ${(1 - g) * 100}%)` : `inset(0 ${(1 - g) * 100}% 0 0)`};
+  const p = it.d <= 0 || it.grow ? 1 : interpolate(c.f, [at, at + it.d * c.fps], [0, 1], clamp);
+  const washAt = it.grow ? at - 1e6 : it.washCue ? c.at({cue: it.washCue, dt: it.washDt ?? 0}) : at + ((it.washDt ?? 0) + it.d * 0.55) * c.fps;
   const m = place(c, it.moves);
   const pop = it.pop ? spring({frame: c.f - at, fps: c.fps, config: {damping: 11, stiffness: 170, mass: 0.6}}) : 1;
   let turn = '';
@@ -113,11 +120,11 @@ const Art: React.FC<{it: ArtItem; c: Clock; dir: string; id: string}> = ({it, c,
     <div style={{position: 'absolute', left: it.x + m.x, top: it.y + m.y, width: 0, height: 0, zIndex: it.z ?? 2, opacity: m.a * interpolate(c.f, [end, end + 8], [1, 0], clamp), transform: `scale(${m.s * pop}) rotate(${m.r}deg) ${turn}`, transformOrigin: origin}}>
       {it.washes.map((w) => {
         const wp = interpolate(c.f, [washAt + w.i * 3 + (w.late ? 10 : 0), washAt + w.i * 3 + (w.late ? 10 : 0) + it.washD * c.fps], [0, 1], {...clamp, easing: Easing.out(Easing.quad)});
-        return wp > 0 ? <Img key={w.f} src={staticFile(`${dir}/${w.f}`)} style={{position: 'absolute', left: w.x, top: w.y, width: w.w, height: w.h, maxWidth: 'none', ...spread(wp, w.w, w.h, it.frm)}} /> : null;
+        return wp > 0 ? <Img key={w.f} src={staticFile(`${dir}/${w.f}`)} style={{position: 'absolute', left: w.x, top: w.y, width: w.w, height: w.h, maxWidth: 'none', ...clip, ...spread(wp, w.w, w.h, it.frm)}} /> : null;
       })}
       {it.line ? (
         p >= 1 ? (
-          <Img src={staticFile(`${dir}/${it.line.f}`)} style={{position: 'absolute', left: it.line.x, top: it.line.y, width: it.line.w, height: it.line.h, maxWidth: 'none'}} />
+          <Img src={staticFile(`${dir}/${it.line.f}`)} style={{position: 'absolute', left: it.line.x, top: it.line.y, width: it.line.w, height: it.line.h, maxWidth: 'none', ...clip}} />
         ) : (
           <svg style={{position: 'absolute', left: it.line.x, top: it.line.y, overflow: 'visible'}} width={it.line.w} height={it.line.h}>
             <defs>
@@ -161,7 +168,9 @@ const Lettering: React.FC<{it: TextItem; c: Clock}> = ({it, c}) => {
   if (c.f < at) return null;
   const end = it.until ? c.at({cue: it.until, dt: it.untilDt}) : 1e9;
   if (c.f >= end + 9) return null;
-  const lines = it.text.split('\n');
+  const lines = it.count
+    ? [`${it.count.pre ?? ''}${Math.round(interpolate(c.f, [at, at + it.d * c.fps], [it.count.from, it.count.to], {...clamp, easing: Easing.out(Easing.quad)}))}${it.count.post ?? ''}`]
+    : it.text.split('\n');
   const chars = lines.map((l) => l.length + 4);
   const sum = chars.reduce((a, b) => a + b, 0);
   const m = place(c, it.moves);
@@ -185,7 +194,7 @@ const Lettering: React.FC<{it: TextItem; c: Clock}> = ({it, c}) => {
           const a = at + (before / sum) * it.d * c.fps;
           before += chars[i];
           const b = at + (before / sum) * it.d * c.fps;
-          const p = interpolate(c.f, [a, b], [0, 1], clamp);
+          const p = it.count ? 1 : interpolate(c.f, [a, b], [0, 1], clamp);
           const [head, tail] = it.mark && l.includes(it.mark) ? [l.slice(0, l.indexOf(it.mark)), l.slice(l.indexOf(it.mark) + it.mark.length)] : [l, null];
           const mp = interpolate(c.f, [b + 1, b + 11], [0, 1], {...clamp, easing: SETTLE});
           return (
@@ -276,15 +285,21 @@ const Person: React.FC<{it: PersonItem; c: Clock}> = ({it, c}) => {
     const my = (root[1] + l[3]) / 2;
     return `M${root[0].toFixed(2)} ${root[1].toFixed(2)} Q${(mx + (l[0] - mx) * 2 * q).toFixed(2)} ${(my + (l[1] - my) * 2 * q).toFixed(2)} ${l[2].toFixed(2)} ${l[3].toFixed(2)}`;
   };
-  const lines = [`M${neck[0]} ${neck[1] - 1} Q${(neck[0] + body.hip[0]) / 2 + 1.2} ${(neck[1] + body.hip[1]) / 2} ${body.hip[0]} ${body.hip[1]}`, limb(shoulder, body.la, 0.8), limb(shoulder, body.ra, 0.8), ...(it.bust ? [] : [limb(body.hip, body.ll, 0.75), limb(body.hip, body.rl, 0.75)])];
+  const lines = [`M${neck[0]} ${neck[1] - 1} Q${(neck[0] + body.hip[0]) / 2 + 1.2} ${(neck[1] + body.hip[1]) / 2} ${body.hip[0]} ${body.hip[1]}`, limb(shoulder, body.la, 0.8), limb(shoulder, body.ra, 0.8), ...(it.bust || it.cloak ? [] : [limb(body.hip, body.ll, 0.75), limb(body.hip, body.rl, 0.75)])];
   const ink = it.tone ?? INK;
   const n = neck;
   const h = body.hip;
+  const sway = stride * 1.6;
   return (
     <div style={{position: 'absolute', left: it.x + dx + m.x, top: it.y + m.y, width: 0, height: 0, zIndex: it.z ?? 3, opacity: m.a * interpolate(c.f, [end, end + 8], [1, 0], clamp), transform: `scale(${m.s})`}}>
       <svg width={1} height={1} style={{position: 'absolute', overflow: 'visible', transform: `scale(${(it.flip ? -1 : 1) * (0.3 + 0.7 * up)}, ${0.3 + 0.7 * up})`, transformOrigin: '0 0', opacity: Math.min(1, up * 2)}}>
         <g transform={`scale(${k})`} fill="none" stroke={ink} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round">
-          {it.c ? (
+          {it.cloak ? (
+            <path
+              d={`M${n[0] - 6} ${n[1] + 1} Q${n[0] - 12} ${n[1] + 14} ${n[0] - 12.5} ${it.bust ? h[1] : -34} T${-14 + sway} ${it.bust ? h[1] + 4 : -2} Q${sway} ${it.bust ? h[1] + 7 : 1.5} ${14 + sway} ${it.bust ? h[1] + 4 : -2} Q${n[0] + 13} ${it.bust ? h[1] : -30} ${n[0] + 12} ${n[1] + 16} T${n[0] + 6} ${n[1] + 1} Z`}
+              fill={it.c ?? it.cloak} fillOpacity={0.86} strokeWidth={w * 0.8}
+            />
+          ) : it.c ? (
             <path
               d={`M${n[0] - 7} ${n[1] + 2.5} Q${n[0]} ${n[1] - 1.5} ${n[0] + 8} ${n[1] + 2} Q${n[0] + 10.5} ${(n[1] + h[1]) / 2 + 1} ${h[0] + 8.5} ${h[1] + 2.5} Q${h[0] + 1} ${h[1] + 5} ${h[0] - 6.5} ${h[1] + 2} Q${n[0] - 9} ${(n[1] + h[1]) / 2 - 1} ${n[0] - 7} ${n[1] + 2.5} Z`}
               transform="translate(1.6 1.2)" fill={it.c} fillOpacity={0.78} stroke={it.c} strokeOpacity={0.55} strokeWidth={1.1}
@@ -296,8 +311,15 @@ const Person: React.FC<{it: PersonItem; c: Clock}> = ({it, c}) => {
           {lines.map((d, i) => (
             <path key={i} d={d} />
           ))}
-          <circle cx={head[0]} cy={head[1]} r={11} fill={PAPER} />
-          <path d={`M${head[0] + 7.4} ${head[1] - 9.2} A11.8 11.8 0 1 0 ${head[0] + 9.6} ${head[1] - 6.6}`} opacity={0.35} strokeWidth={w * 0.5} />
+          {it.cloak ? (
+            <path
+              d={`M${head[0] - 13.4} ${head[1] + 1} A13.4 13.6 0 1 1 ${head[0] + 13.4} ${head[1] + 1} Q${head[0] + 14} ${head[1] + 13} ${n[0] + 7} ${n[1] + 7} Q${n[0]} ${n[1] + 10} ${n[0] - 7} ${n[1] + 7} Q${head[0] - 14} ${head[1] + 13} ${head[0] - 13.4} ${head[1] + 1} Z`}
+              fill={it.cloak} fillOpacity={1} strokeWidth={w * 0.8}
+            />
+          ) : null}
+          {it.tie ? <path d={`M${n[0] - 1.6} ${n[1] + 3.5} L${n[0] + 1.9} ${n[1] + 3.5} L${n[0] + 3.4} ${n[1] + 17} L${n[0] + 0.6} ${n[1] + 21.5} L${n[0] - 2.2} ${n[1] + 17} Z`} fill="rgb(214,98,70)" strokeWidth={1.3} /> : null}
+          <circle cx={head[0] + (it.cloak ? 0.8 : 0)} cy={head[1] + (it.cloak ? 0.6 : 0)} r={it.cloak ? 8.4 : 11} fill={PAPER} strokeWidth={it.cloak ? w * 0.7 : w} />
+          <path display={it.cloak ? 'none' : undefined} d={`M${head[0] + 7.4} ${head[1] - 9.2} A11.8 11.8 0 1 0 ${head[0] + 9.6} ${head[1] - 6.6}`} opacity={0.35} strokeWidth={w * 0.5} />
         </g>
       </svg>
     </div>
@@ -305,7 +327,7 @@ const Person: React.FC<{it: PersonItem; c: Clock}> = ({it, c}) => {
 };
 
 // ------------------------------------------------------------------ the page
-const Header: React.FC<{episode: Episode; brand: Brand; still: boolean}> = ({episode, brand, still}) => {
+const Header: React.FC<{episode: Episode; brand: Brand; still: boolean; night?: number}> = ({episode, brand, still, night = 0}) => {
   const f = useCurrentFrame();
   const p = still ? 1 : interpolate(f, [4, 18], [0, 1], clamp);
   return (
@@ -313,7 +335,7 @@ const Header: React.FC<{episode: Episode; brand: Brand; still: boolean}> = ({epi
       <div style={{borderRadius: 99, padding: 5, border: `4px solid ${INK}`, background: PAPER}}>
         <ChannelAvatar size={62} />
       </div>
-      <div style={{fontSize: 33, fontWeight: 700, WebkitTextStroke: `7px ${PAPER}`, paintOrder: 'stroke fill'}}>{brand.name}</div>
+      <div style={{fontSize: 33, fontWeight: 700, ...(night > 0.5 ? {color: PAPER} : {WebkitTextStroke: `7px ${PAPER}`, paintOrder: 'stroke fill'})}}>{brand.name}</div>
       <div style={{position: 'relative', fontSize: 26, fontWeight: 500, fontFamily: FONTS.note, padding: '5px 20px 7px', background: 'rgba(252,247,236,0.94)', borderRadius: '14px 18px 12px 20px / 18px 12px 20px 14px', border: `3px solid ${INK}`, whiteSpace: 'nowrap'}}>
         {episodeTag(episode, brand)} · {episode.title}
       </div>
@@ -335,6 +357,25 @@ const camera = (c: Clock, shots: Shot[]) => {
   return v;
 };
 
+/** «فيه مشهد في النهاية»: a scrap of paper that slides in at the corner and leaves when the last scene starts. */
+const CornerNote: React.FC<{note: NonNullable<SketchData['note']>; c: Clock}> = ({note, c}) => {
+  const a = c.at(note);
+  const b = note.until ? c.at({cue: note.until, dt: note.untilDt}) : 1e9;
+  if (c.f < a || c.f > b + 14) return null;
+  const p = spring({frame: c.f - a, fps: c.fps, config: {damping: 15, stiffness: 110, mass: 0.8}}) * interpolate(c.f, [b, b + 12], [1, 0], {...clamp, easing: Easing.in(Easing.quad)});
+  return (
+    <div style={{position: 'absolute', left: 64, bottom: 74, transform: `translateX(${(1 - p) * -620}px) rotate(${-2.4 + Math.sin(c.f / 24) * 0.5}deg)`, display: 'flex', alignItems: 'center', gap: 20, direction: 'rtl', padding: '16px 30px 20px 26px', background: 'rgb(253,249,239)', border: `4px solid ${INK}`, borderRadius: '14px 20px 12px 22px / 20px 12px 22px 14px', boxShadow: '7px 9px 0 rgba(90,72,52,0.20)', fontFamily: FONTS.note, fontSize: note.plain ? 32 : 40, fontWeight: 700, color: INK, whiteSpace: 'nowrap'}}>
+      <svg width={62} height={54} viewBox="0 0 62 54" display={note.plain ? 'none' : undefined} fill="none" stroke={INK} strokeWidth={4} strokeLinejoin="round" strokeLinecap="round">
+        <path d="M4 20 H58 V50 H4 Z" fill="rgb(250,214,110)" />
+        <path d="M4 18 L56 6 L54 -1 L2 11 Z" transform="translate(0 2)" fill="#fff" />
+        <path d="M14 15 L20 8 M28 12 L34 5 M42 9 L48 2" />
+      </svg>
+      {note.text}
+      <div style={{position: 'absolute', top: -20, left: '42%', width: 120, height: 34, background: 'rgba(222,196,140,0.75)', transform: 'rotate(-3deg)'}} />
+    </div>
+  );
+};
+
 const BIG = 30000;
 type Way = 'slide' | 'light' | 'none';
 export const SketchPage: React.FC<{sceneId: string; plan: ScenePlan; narration: string; episode: Episode; brand: Brand; folder: string; enter: Way; exit: Way}> = ({sceneId, plan, narration, episode, brand, folder, enter, exit}) => {
@@ -351,6 +392,8 @@ export const SketchPage: React.FC<{sceneId: string; plan: ScenePlan; narration: 
   const away = interpolate(f, [plan.frames - 9, plan.frames], [0, 1], {...clamp, easing: Easing.in(Easing.quad)});
   if (enter === 'slide') v.x += (into * width * 1.05) / v.z;
   if (exit === 'slide') v.x -= (away * width * 0.95) / v.z;
+  const dusk = data.night ? c.at(data.night) : 0;
+  const dark = data.night ? interpolate(f, [dusk, dusk + (data.night.d ?? 1.1) * fps], [0, 1], {...clamp, easing: Easing.inOut(Easing.quad)}) : 0;
   const glow = Math.max(enter === 'light' ? interpolate(f, [0, 20], [1, 0], clamp) : 0, exit === 'light' ? interpolate(f, [plan.frames - 12, plan.frames - 1], [0, 1], clamp) : 0);
   const reach = Math.hypot(width, height) / 2 / v.z + 60;
   const near = (x: number, y: number, r: number) => Math.hypot(x - v.x, y - v.y) < reach + r;
@@ -372,7 +415,9 @@ export const SketchPage: React.FC<{sceneId: string; plan: ScenePlan; narration: 
       </div>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 46%, transparent 62%, rgba(92,70,46,0.13) 100%)'}} />
       {glow > 0 ? <AbsoluteFill style={{background: `radial-gradient(circle at 50% 52%, rgba(255,232,160,${glow}) ${glow * 90}%, rgba(255,244,214,${glow * glow}) 100%)`}} /> : null}
-      <Header episode={episode} brand={brand} still={enter !== 'none'} />
+      {dark > 0 ? <AbsoluteFill style={{mixBlendMode: 'multiply', opacity: dark, background: 'radial-gradient(ellipse 62% 74% at 50% 50%, rgb(255,240,206) 0%, rgb(250,222,178) 42%, rgb(150,128,128) 70%, rgb(52,48,74) 92%, rgb(34,32,54) 100%)'}} /> : null}
+      <Header episode={episode} brand={brand} still={enter !== 'none'} night={dark} />
+      {data.note ? <CornerNote note={data.note} c={c} /> : null}
       <Sounds data={data} c={c} />
     </AbsoluteFill>
   );

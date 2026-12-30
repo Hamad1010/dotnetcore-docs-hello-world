@@ -2,10 +2,9 @@
 corridor, the first door. Run by the studio (scripts/storyboard.mjs); `python3 storyboard.py hook` draws one page."""
 import os
 import sys
-from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '06-tools', 'sketch'))
-from artist import BLUE, CORAL, DUSK, GREEN, GREY, INK, LIGHT, NAVY, OCHRE, ROSE, SAND, TEAL, YELLOW, Page  # noqa: E402
+from artist import BLUE, CORAL, DUSK, GREEN, GREY, INK, LIGHT, NAVY, OCHRE, ROSE, SAND, TEAL, YELLOW, Page, save_all  # noqa: E402
 import drawings as D  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sketch')
@@ -331,14 +330,5 @@ def door1():
 PAGES = {'hook': hook, 'bridge': bridge, 'corridor': corridor, 'door1': door1}
 
 
-def make(name):
-    p = PAGES[name]()
-    p.save(OUT)
-    return f'{name}: {len(p.items)} drawings and words, {len(p.shots)} camera stops, {len(p.pics)} pictures'
-
-
 if __name__ == '__main__':
-    names = [n for n in sys.argv[1:] if n in PAGES] or list(PAGES)
-    with ProcessPoolExecutor(min(4, len(names))) as pool:
-        for line in pool.map(make, names):
-            print(' ', line)
+    save_all([PAGES[n]() for n in ([n for n in sys.argv[1:] if n in PAGES] or PAGES)], OUT)

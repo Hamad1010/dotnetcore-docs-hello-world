@@ -1250,3 +1250,95 @@ def snooze():
     for x, y, s in ((0, 0, 30), (40, -44, 22), (70, -78, 15)):
         a.line([(x, y - s), (x + s, y - s), (x, y), (x + s, y)], w=5, twice=False)
     return a
+
+
+def smiley(r=60, c=YELLOW, happy=True):
+    a = Art().line(ellipse(0, 0, r), w=5.5, close=True).line(ellipse(-r * 0.34, -r * 0.18, r * 0.07), w=6, close=True, twice=False).line(ellipse(r * 0.34, -r * 0.18, r * 0.07), w=6, close=True, twice=False)
+    s = 1 if happy else -1
+    a.line(spline([(-r * 0.48, r * (0.26 if happy else 0.56)), (0, r * (0.26 if happy else 0.56) + s * r * 0.30), (r * 0.48, r * (0.26 if happy else 0.56))]), w=5.5, twice=False)
+    return a.wash([ellipse(0, 0, r)], c, a=0.82)
+
+
+def market(w=460, h=280):
+    """A price line that goes up and down and ends where it began (never a promise)."""
+    a = Art().line([(0, 0), (0, h), (w, h)], w=6)
+    pts = [(0.04, 0.56), (0.13, 0.34), (0.21, 0.52), (0.31, 0.22), (0.42, 0.62), (0.52, 0.40), (0.61, 0.72), (0.72, 0.36), (0.82, 0.58), (0.94, 0.50)]
+    a.line([(w * x, h * y) for x, y in pts], w=6.5, c=CORAL)
+    for x, y in pts[1::2]:
+        a.line(ellipse(w * x, h * y, 6), w=5, close=True, twice=False, c=CORAL)
+    for k in (0.25, 0.5, 0.75):
+        a.line([(6, h * k), (w * 0.96, h * k)], w=2, twice=False, a=0.35)
+    return a.wash([rect(4, 4, w - 8, h - 8)], BLUE, a=0.22, dx=2, dy=2, edge=0.1)
+
+
+def pause(r=70):
+    a = Art().line(ellipse(0, 0, r), w=6, close=True).line([(-r * 0.26, -r * 0.42), (-r * 0.26, r * 0.42)], w=r * 0.24, twice=False).line([(r * 0.26, -r * 0.42), (r * 0.26, r * 0.42)], w=r * 0.24, twice=False)
+    return a.wash([ellipse(0, 0, r)], CORAL, a=0.55)
+
+
+def stains(w=60, h=90):
+    """Marks on a shirt."""
+    return Art().wash([ellipse(w * 0.2, h * 0.2, 9, 7), ellipse(w * 0.66, h * 0.36, 12, 8), ellipse(w * 0.34, h * 0.68, 10, 9), ellipse(w * 0.8, h * 0.78, 8, 7)], (104, 82, 58), a=0.85, dx=0, dy=0, edge=0.3)
+
+
+def noterow(n=10, w=150, h=84, gap=14, cols=5):
+    """n banknotes in rows."""
+    a = Art()
+    for i in range(n):
+        a.add(note(w, h), i % cols * (w + gap), i // cols * (h + gap))
+    return a
+
+
+def questioncard(w=420, h=190, c=(255, 222, 122)):
+    return Art().line(rounded(0, 0, w, h, 26), w=6, close=True).wash([rounded(0, 0, w, h, 26)], c, a=0.86, dx=3, dy=3, edge=0.18)
+
+
+def meeting(w=1000, h=170):
+    """A plain meeting table with papers on it: its top edge is y = 0, people sit behind it."""
+    a = Art().line([(0, 0), (w, 0), (w, 26), (0, 26)], w=6, close=True).line([(50, 28), (50, h + 40)], w=6).line([(w - 50, 28), (w - 50, h + 40)], w=6).line([(50, h - 30), (w - 50, h - 30)], w=4, twice=False)
+    sheets = [[(w * x, -2), (w * x + 16, -18), (w * x + 96, -18), (w * x + 84, -2)] for x in (0.10, 0.36, 0.62, 0.84)]
+    for q in sheets:
+        a.line(q, w=4, close=True, twice=False)
+    a.wash([rect(0, 0, w, 26)], WOOD, a=0.85, dx=2, dy=2).wash([rect(50, 26, w - 100, h - 56)], (214, 180, 146), a=0.72, dx=2, dy=2)
+    return a.wash(sheets, CREAM, a=0.97, dx=0, dy=0, clean=True, edge=0.1)
+
+
+def puzzle(s=1.0, c1=TEAL, c2=OCHRE):
+    """Two pieces that fit: 200 x 100."""
+    k = lambda pts: [(x * s, y * s) for x, y in pts]
+    knob = [(100, 34)] + ellipse(114, 50, 19, 19, -140, 140, 14) + [(100, 66)]
+    l = [(0, 0), (100, 0), *knob, (100, 100), (0, 100)]
+    r = [(100, 0), (200, 0), (200, 100), (100, 100), *reversed(knob)]
+    a = Art().line(k(l), w=5.5, close=True).line(k([(100, 0), (200, 0), (200, 100), (100, 100)]), w=5.5)
+    return a.wash([k(l)], c1, a=0.78, dx=2, dy=2).wash([k(r)], c2, a=0.80, dx=2, dy=2)
+
+
+def medal(r=36, c=YELLOW):
+    a = Art().line([(-r * 0.7, -r * 2.2), (-r * 0.2, -r * 0.9)], w=5).line([(r * 0.7, -r * 2.2), (r * 0.2, -r * 0.9)], w=5).line([(-r * 0.2, -r * 2.2), (r * 0.1, -r * 0.95)], w=4, twice=False).line([(r * 0.2, -r * 2.2), (-r * 0.1, -r * 0.95)], w=4, twice=False)
+    a.line(ellipse(0, 0, r), w=5.5, close=True).line(ellipse(0, 0, r * 0.68), w=3, close=True, twice=False)
+    a.wash([[(-r * 0.7, -r * 2.2), (-r * 0.2, -r * 2.2), (r * 0.1, -r * 0.9), (-r * 0.2, -r * 0.9)], [(r * 0.7, -r * 2.2), (r * 0.2, -r * 2.2), (-r * 0.1, -r * 0.9), (r * 0.2, -r * 0.9)]], CORAL, a=0.8, dx=1, dy=1)
+    return a.wash([ellipse(0, 0, r)], c, a=0.9, dx=2, dy=2)
+
+
+def needle(l=100, deg=200, c=INK, w=9):
+    """A gauge's needle, its pin at (0, 0): 180 is left, 270 up, 360 right."""
+    t = math.radians(deg)
+    return Art().line([(-14 * math.cos(t), -14 * math.sin(t)), (l * math.cos(t), l * math.sin(t))], w=w, c=c, twice=False).line(ellipse(0, 0, 11), w=8, close=True, twice=False, c=c)
+
+
+def lens(r=130):
+    """A large magnifier to put over someone."""
+    a = Art().line(ellipse(0, 0, r), w=9, close=True).line([(r * 0.72, r * 0.72), (r * 1.55, r * 1.55)], w=20, twice=False)
+    return a.wash([ellipse(0, 0, r * 0.96)], (190, 214, 226), a=0.22, dx=0, dy=0, edge=0.3)
+
+
+def laptop(w=230):
+    h = w * 0.62
+    a = Art().line(rounded(0, -h, w, h, 10), w=5.5, close=True).line(rect(12, -h + 12, w - 24, h - 24), w=3, close=True, twice=False).line([(-26, 4), (w + 26, 4), (w + 14, 18), (-14, 18)], w=5, close=True)
+    return a.wash([rect(12, -h + 12, w - 24, h - 24)], (222, 234, 238), a=0.9, dx=0, dy=0, clean=True).wash([[(-26, 4), (w + 26, 4), (w + 14, 18), (-14, 18)]], GREY, a=0.6, dx=1, dy=1)
+
+
+def uturn(w=300, h=180, c=CORAL):
+    """An arrow that comes back: it starts at (0, 0) and ends at (w, 0)."""
+    pts = spline([(0, 0), (-w * 0.04, -h * 0.66), (w * 0.30, -h), (w * 0.78, -h * 0.84), (w * 0.98, -h * 0.24)])
+    return Art().line(pts, w=12, c=c, twice=False).line([(w * 0.98 - 34, -h * 0.40), (w, 0), (w * 0.98 + 40, -h * 0.34)], w=12, c=c, twice=False)

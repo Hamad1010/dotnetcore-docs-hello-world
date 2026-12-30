@@ -40,7 +40,7 @@ export const EpisodeVideo: React.FC<EpisodeProps> = ({episodeId, showCaptions, d
   // The «وقفة» (framework v5 §3.15) is quiet: no sound effects, and the background fades out around it.
   const isQuiet = (i: number) => {
     const s = episode.scenes[i];
-    return s.type === 'stage' && !!s.quiet;
+    return (s.type === 'stage' || s.type === 'sketch') && !!s.quiet;
   };
   const quiet = plan.scenes.filter((_, i) => isQuiet(i)).map((sp) => [sp.from, sp.from + sp.frames] as const);
   const hush = (f: number) =>
