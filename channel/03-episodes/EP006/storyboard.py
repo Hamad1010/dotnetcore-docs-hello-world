@@ -16,6 +16,18 @@ NOUF, NOUF_S, HEAD, HEAD_S, GIRL = ROSE, (168, 84, 86), DUSK, (84, 74, 108), (17
 CARNEGIE, BOTANIST, HOST = OCHRE, GREEN, ROSE
 BRANDON = DUSK
 WILBUR, ORVILLE = TEAL, OCHRE
+
+
+def crossed_days(w, h, n):
+    """n days crossed out on a drawings.calendar(w, h), from its second row, right to left."""
+    a = D.Art()
+    for k in range(n):
+        x, y = w - (k % 7 + 0.5) * w / 7, 58 + (k // 7 + 1.5) * (h - 70) / 5
+        for q in (1, -1):
+            a.line([(x - 11 * q, y - 11), (x + 11 * q, y + 11)], w=5, c=CORAL, twice=False)
+    return a
+
+
 DOORS = [(720, TEAL), (300, OCHRE), (-120, ROSE), (-540, BLUE), (-960, DUSK)]
 
 
@@ -637,19 +649,21 @@ def door1():
     a.person(860, 424, 340, 'كان يدخل', c=CHRIS, flip=True, z=6, poses=[(None, 'stand'), ('مقابلات وحدة', 'walk', -150, 0.0), ('ورا الثانية', 'walk', -560, 0.0), ('ووحدة منهم', 'stand', -960, 0.0), ('شركة اسمها', 'look', -1200, 0.0)])
     a.names('دين ويتر', 'Dean Witter', -640, -290, 'دين ويتر', size=92)
 
-    # the night before
+    # before the interview: ten days in jail (sources.md; the film shows one night)
     a = c[13]
     a.shot('وقبل هالمقابلة', 0, 0, 1.06, 0.5, d=1.0)
     a.draw(D.calendar(300, 270), 470, -260, 'وقبل هالمقابلة', d=0.5, wash_d=0.4)
-    a.text('قبلها بيوم', 620, 80, 66, 'بيوم، انمسك', dt=-0.2, d=0.35, font='note')
-    a.person(-180, 420, 420, 'وقبل هالمقابلة', dt=0.2, c=CHRIS, poses=[(None, 'stand'), ('انمسك!', 'sad'), ('ما دفعها', 'shrug'), ('ونام ليلة', 'sad')], z=2)
+    a.text('قبل المقابلة', 620, 80, 62, 'وقبل هالمقابلة', dt=0.3, d=0.4, font='note', until='ما دفعها', until_dt=0.1)
+    a.draw(crossed_days(300, 270, 10), 470, -260, 'ما دفعها', dt=0.1, d=0.75, z=3)
+    a.text('10 أيام', 620, 74, 94, 'ما دفعها', dt=0.35, d=0.35, c=CORAL)
+    a.person(-180, 420, 420, 'وقبل هالمقابلة', dt=0.2, c=CHRIS, poses=[(None, 'stand'), ('انمسك!', 'sad'), ('ما دفعها', 'shrug'), ('ونام في', 'sad')], z=2)
     a.draw(D.bars(480, 500), -420, -70, 'انمسك!', dt=-0.05, d=0.18, wash_d=0.25, z=6, sound='thud')
     a.text('انمسك!', -180, -190, 124, 'انمسك!', dt=0.1, d=0.25, c=CORAL)
-    for i, (x, y, r) in enumerate(((210, 130, -8), (350, 170, 6), (480, 120, 12), (610, 180, -5))):
+    for i, (x, y, r) in enumerate(((210, 158, -8), (350, 192, 6), (480, 166, 12), (610, 200, -5))):
         a.draw(D.ticket(), x, y, 'مخالفات مواقف', dt=0.14 * i, d=0.25, wash_d=0.2, z=4 + i, sound='paper', moves=[dict(cue='مخالفات مواقف', dt=0, r=r, d=0.01)])
-    a.text('مخالفات مواقف', 460, 410, 64, 'مخالفات مواقف', dt=0.1, d=0.5, font='note')
-    a.draw(D.moon(56), -720, -250, 'ونام ليلة', d=0.35, wash_d=0.3)
-    a.draw(D.snooze(), 96, 40, 'ونام ليلة', dt=0.3, d=0.4, z=7)
+    a.text('مخالفات مواقف', 460, 434, 60, 'مخالفات مواقف', dt=0.1, d=0.5, font='note')
+    a.draw(D.moon(56), -720, -250, 'ونام في', d=0.35, wash_d=0.3)
+    a.draw(D.snooze(), 96, 40, 'ونام في', dt=0.25, d=0.35, z=7)
 
     # the interview, in the same clothes
     a = c[14]
@@ -1102,6 +1116,7 @@ def door2():
     a.person(-570, 74, 170, 'ولما يطلبها', dt=0.2, c=TEAL, poses=[(None, 'wave')], z=5)
     a.draw(D.star(26), -480, -70, 'هو خبير', d=0.2, wash_d=0.2, z=6, pop=True)
     a.text('واللي تسأله خبير فيها', -570, 126, 50, 'شي هو', dt=-0.4, d=0.7, halo=False)
+    a.text('للأمانة: دراسة ثانية على 2,521 موظف لقت إن السؤال ما نقّص قدرهم عند المدير… ولا زاده', 0, 466, 38, 'شافوه أكفأ', dt=0.6, d=1.1, font='note', c=(104, 92, 84))
 
     # careful
     a = c[17]
@@ -2318,8 +2333,8 @@ def close():
     p = Page('close', 14)
     c = cells(p, 7)
     g = 390
-    p.note = dict(cue='بس فيه شي', dt=0.6, until='في عام ألفين', until_dt=-0.35, text='فيه مشهد في النهاية')
-    p.night = dict(cue='في عام ألفين', dt=-0.35, d=1.1)
+    p.note = dict(cue='بس فيه شي', dt=0.6, until='كان فيه معلّم', until_dt=-0.35, text='فيه مشهد في النهاية')
+    p.night = dict(cue='كان فيه معلّم', dt=-0.35, d=1.1)
     jack, son = dict(c=OCHRE), dict(c=NAVY, tie=True)
 
     # you asked, and they opened up; but something comes before
@@ -2362,9 +2377,8 @@ def close():
 
     # the next file, by the light of one lamp
     a = c[4]
-    a.shot('في عام ألفين', 0, 0, 1.12, 0.3, d=1.0, dt=-0.2)
-    a.ground(-640, 640, 330, 'في عام ألفين')
-    a.text('2000', 330, -230, 170, 'في عام ألفين', dt=0.2, d=0.5, c=CORAL)
+    a.shot('كان فيه معلّم', 0, 0, 1.12, 0.3, d=1.0, dt=-0.2)
+    a.ground(-640, 640, 330, 'كان فيه معلّم')
     a.draw(D.blackboard(460, 290), -520, -270, 'كان فيه معلّم', d=0.5, wash_d=0.4)
     a.text('A B C', -290, -130, 100, 'معلّم إنجليزي', d=0.4, font='latin', en=True, c=WHITE, halo=False)
     a.person(20, 350, 400, 'كان فيه معلّم', dt=0.1, flip=True, poses=[(None, 'point'), ('قرابة اثنعش', 'shrug')], **jack)

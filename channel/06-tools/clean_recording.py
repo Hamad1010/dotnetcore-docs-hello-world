@@ -46,7 +46,8 @@ A word said wrong is replaced by the same word said right elsewhere in the recor
 A word cut off mid-way ("وقب-", "سو--") is dropped, unless it was a whole word said fast: {"keep": "بتحمي-"}.
 A sound the speech-to-text didn't write down as a word (a half word inside the next word's time, "رج-- رجل" heard as
 one «رجل»), cut by its time in the recording, in seconds: {"drop": [770.21, 770.98]}. Find the times on the
-loudness of work/raw.wav (10 ms steps): cut in a quiet stretch, and leave a natural pause.
+loudness of work/raw.wav (10 ms steps): cut in a quiet stretch, and leave a natural pause. A breath left beside a cut is
+made silent the same way, its time kept as a pause: {"mute": [1137.28, 1137.70]}.
 
 6. Checks: each finished scene is transcribed again; the report lists any script word that can't be heard any more
    (a clipped word, a cut too far) next to the words the owner said differently from the script.
@@ -321,7 +322,7 @@ def plan_cuts(group, narration, x, cuts=(), heard=(), like=None):
     # {"keep": "بتحمي-"}: a whole word said fast that the speech-to-text took for a cut-off one (EP004).
     held = {norm(c['keep']) for c in cuts if isinstance(c, dict) and 'keep' in c}
     drops = [c['drop'] for c in cuts if isinstance(c, dict) and 'drop' in c and group[0]['start'] <= c['drop'][0] <= group[-1]['end']]
-    cuts = [c for c in cuts if not (isinstance(c, dict) and ('keep' in c or 'drop' in c))]
+    cuts = [c for c in cuts if not (isinstance(c, dict) and ('keep' in c or 'drop' in c or 'mute' in c))]
     for w in [w for w in keep if re.search(r'[-–—]+$', w['text'].rstrip('،,.؟?!:')) and norm(w['text']) not in held]:
         removed.append(('false start', w['start'], w['text']))
         keep.remove(w)
@@ -938,6 +939,7 @@ def main():
                 removed.append(('kept: sounds like speech', a, f'{b - a:.2f}s, speech {sp:.2f}'))
                 continue
             quiet.append((a, b))
+        quiet += [tuple(c['mute']) for c in cuts.get(scene['id'], []) if isinstance(c, dict) and 'mute' in c]
         last = items[-1]['end']  # the words after it: the next scene's, or this scene's own when its last ones were cut
         after = min((w['start'] for w in words if w['start'] >= last - 0.01), default=None)
         if after is not None and after - 0.07 < spans[-1][1]:  # the room after the last word reaches the next scene's first

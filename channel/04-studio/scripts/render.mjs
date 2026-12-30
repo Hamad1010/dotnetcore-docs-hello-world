@@ -18,6 +18,8 @@
 //                                              → out/<EP>-first30s.mp4
 //   (an episode of drawn pages is rendered page by page into out/parts/, and a page that didn't change since the
 //   last render is taken from there: after a fix, only its page is rendered again)
+//   node scripts/render.mjs EP006 --pages=hook,door2   only the pictures of these pages, into out/parts/: the full render
+//                                              then takes them from there
 //   node scripts/render.mjs EP003 --from=461 --until=521   a window from second 461 to 521 → out/<EP>-461s-521s.mp4
 //   node scripts/render.mjs EP003 --remaster   the sound again, mastered onto the picture of the existing out/<EP>.mp4
 //                                              (after a change to the mix or the mastering; the picture isn't redrawn)
@@ -52,6 +54,8 @@ const untilArg = args.find((a) => a.startsWith('--until='));
 const untilSeconds = untilArg ? Number(untilArg.split('=')[1]) : null;
 const fromArg = args.find((a) => a.startsWith('--from='));
 const fromSeconds = fromArg ? Number(fromArg.split('=')[1]) : 0;
+const pagesArg = args.find((a) => a.startsWith('--pages='));
+const onlyPages = pagesArg ? pagesArg.split('=')[1].split(',') : null;
 const outDir = path.join(episodes, episodeId, 'out');
 fs.mkdirSync(outDir, {recursive: true});
 
@@ -218,14 +222,14 @@ const cuts = [first];
 for (const sc of plan.scenes) if (sc.from > first && sc.from - cuts[cuts.length - 1] >= 180 * plan.fps && total - sc.from >= 60 * plan.fps) cuts.push(sc.from);
 cuts.push(total);
 const wavs = [];
-for (let k = 0; k + 1 < cuts.length; k++) {
+for (let k = 0; k + 1 < cuts.length && !onlyPages; k++) {
   wavs.push(`sound-${k + 1}.wav`);
   await renderMedia({...hear, outputLocation: path.join(work, wavs[k]), frameRange: [cuts[k], cuts[k + 1] - 1]});
 }
-fs.writeFileSync(path.join(work, 'sound.txt'), wavs.map((w) => `file '${w}'`).join('\n') + '\n');
+if (!onlyPages) fs.writeFileSync(path.join(work, 'sound.txt'), wavs.map((w) => `file '${w}'`).join('\n') + '\n');
 const sound = path.join(work, 'sound.wav');
-ffmpeg(['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(work, 'sound.txt'), '-c', 'copy', sound]);
-console.log(`✓ sound (${wavs.length} parts)`);
+if (!onlyPages) ffmpeg(['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(work, 'sound.txt'), '-c', 'copy', sound]);
+if (!onlyPages) console.log(`✓ sound (${wavs.length} parts)`);
 
 if (remaster) {
   master(output, output, sound);
@@ -280,8 +284,8 @@ if (paged) {
     return {from, frames: sp.frames, id: scenes[i].id, file: path.join(work, `page-${scenes[i].id}-${name}.mp4`)};
   });
   for (const f of fs.readdirSync(work)) if (f.startsWith('page-') && !parts.some((p) => path.basename(p.file) === f)) fs.rmSync(path.join(work, f));
-  const todo = parts.filter((p) => !fs.existsSync(p.file));
-  if (todo.length < parts.length) console.log(`  ${parts.length - todo.length} of ${parts.length} pages are as they were; to render: ${todo.map((p) => p.id).join(', ') || 'none'}`);
+  const todo = parts.filter((p) => !fs.existsSync(p.file) && (!onlyPages || onlyPages.includes(p.id)));
+  if (todo.length < parts.length && !onlyPages) console.log(`  ${parts.length - todo.length} of ${parts.length} pages are as they were; to render: ${todo.map((p) => p.id).join(', ') || 'none'}`);
   const frames = todo.reduce((a, p) => a + p.frames, 0);
   for (const p of todo) {
     const tmp = p.file.replace('page-', 'new-');
@@ -290,6 +294,7 @@ if (paged) {
     before += p.frames;
     console.log(`  ✓ ${p.id}`);
   }
+  if (onlyPages) process.exit(0);
   fs.writeFileSync(path.join(work, 'pages.txt'), parts.map((p) => `file '${path.basename(p.file)}'`).join('\n') + '\n');
   ffmpeg(['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(work, 'pages.txt'), '-c', 'copy', picture]);
 } else {
