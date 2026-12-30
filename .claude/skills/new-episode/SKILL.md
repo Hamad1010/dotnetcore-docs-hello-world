@@ -145,6 +145,9 @@ Fix any overflow/wrapping by shortening text (not by shrinking fonts).
 - The video lost in a reset: the owner's recording again, `clean_recording.py EP00N <recording> --same-edit` (every pause
   as in the approved edit; the report says «kept: the approved edit» for each scene), then a full render. Always send the
   owner the video the day it is rendered and ask them to save it: nothing else keeps it.
+  **The copy to send and upload** (the app refuses a file over 400 MiB; EP006 came out at 493 with `veryfast -crf 20`):
+  `ffmpeg -i EP00N.mp4 -c:v libx264 -preset faster -crf 22.5 -pix_fmt yuv420p -c:a copy -movflags +faststart EP00N-upload.mp4`
+  (run it alone: about 9 minutes for a 16-minute sketchbook episode). Check its frames, sync and loudness before sending it.
 
 ## 7. Bookkeeping
 - `lessons.csv`: `status` → `draft` (sent for approval) / `scripted` (episode.json built) / `voiced` / `rendered`,

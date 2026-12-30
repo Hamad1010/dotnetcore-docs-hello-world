@@ -26,6 +26,8 @@ Recording Booth, and the studio links your voice and renders the video, thumbnai
    description 1, the pinned comment, and `03-episodes/EP005/subtitles.ar.srt` (its own captions; they don't fit the older file).
 5. **EP006's upload** comes after that, with `03-episodes/EP006/publish.md`. In the video you say the guide is paid and its link is
    in the description: put the guide on sale first (`01-plan/17-gumroad-store.md`), or use the «قريبًا» line of §1.
+   **Before the guide goes on sale,** send me `season2-guides.zip`: the EP006 guide was written from the old script, so it may
+   still say Gardner spent one night in jail (it was ten days) and use the 2015 study alone (the video shows the 2023 one beside it).
 6. **Read EP007–EP010** in the Recording Booth (draft v3.1) and say what to change; then record EP007.
 7. **EP002 is live (31 Oct 2026):** send its link, and the first-week numbers of EP001 and EP002 (views, CTR, average view
    duration, and the retention export for `/yt-retention`).

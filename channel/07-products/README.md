@@ -14,6 +14,12 @@ One PDF guide per season-2 episode, sold on Gumroad (plan [16](../01-plan/16-dig
 The owner keeps the sources and PDFs (the zip `out/season2-guides.zip`). In a new session, put the sources back in
 `guides/` before building.
 
+**Check each guide against its episode's `sources.md` once the episode is recorded, before it goes on sale.** The five guides
+were written on 10–11 Nov 2026 from the first scripts, and facts were corrected since. Known so far: EP006, Gardner's ten days in
+jail (not one night), and the 2015 study on asking for advice needs the 2023 one beside it; EP007, no year for door 1's
+meeting and both universities of the interview study named; EP008, the limit of very precise numbers with experts (2016);
+EP010, Warren Buffett died on 1 December 2026.
+
 ## Building
 
 From `channel/`, after `npm install` in `04-studio/` (the fonts come from there):
