@@ -12,13 +12,17 @@
 //                                              or sync/timings.json when the audio folder is gone)
 //   node scripts/render.mjs EP001 --shorts     vertical Shorts listed in episode.json "shorts" → out/short-N.mp4
 //   node scripts/render.mjs EP001 --short=2    only Short number 2
-//   node scripts/render.mjs EP001 --audio      only the soundtrack → out/<EP>.wav (fast: to compare backgrounds)
+//   node scripts/render.mjs EP001 --audio      only the soundtrack → out/<EP>.wav (fast: to compare backgrounds);
+//                                              with --from= and --until= only that window of it
 //   node scripts/render.mjs EP003 --until=30   only the first 30 seconds (a new look's test, CLAUDE.md rule 9)
 //                                              → out/<EP>-first30s.mp4
+//   (an episode of drawn pages is rendered page by page into out/parts/, and a page that didn't change since the
+//   last render is taken from there: after a fix, only its page is rendered again)
 //   node scripts/render.mjs EP003 --from=461 --until=521   a window from second 461 to 521 → out/<EP>-461s-521s.mp4
 //   node scripts/render.mjs EP003 --remaster   the sound again, mastered onto the picture of the existing out/<EP>.mp4
 //                                              (after a change to the mix or the mastering; the picture isn't redrawn)
 //   --background=<name>                        a file in _assets/music/ (no .mp3), or none: overrides channel.json
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -172,10 +176,21 @@ if (shortsOnly) {
 
 const comp = await selectComposition({serveUrl, id: 'Episode', inputProps, browserExecutable});
 const {episode, plan} = comp.props.data;
+// the sound's own pass doesn't draw the pages (Episode.tsx, soundOnly)
+const hear = {
+  composition: {...comp, props: {...comp.props, soundOnly: true}},
+  inputProps: {...inputProps, soundOnly: true},
+  serveUrl,
+  codec: 'wav',
+  browserExecutable,
+  concurrency: Math.max(1, os.cpus().length),
+};
 
 if (audioOnly) {
-  const wav = path.join(outDir, `${episodeId}${bgArg ? `-${bgArg.split('=')[1]}` : ''}.wav`);
-  await renderMedia({composition: comp, serveUrl, codec: 'wav', outputLocation: wav, inputProps, browserExecutable, onProgress: progress('audio')});
+  const span = untilSeconds ? `-${fromSeconds}s-${untilSeconds}s` : '';
+  const wav = path.join(outDir, `${episodeId}${bgArg ? `-${bgArg.split('=')[1]}` : ''}${span}.wav`);
+  const frameRange = untilSeconds ? [Math.round(fromSeconds * plan.fps), Math.min(comp.durationInFrames, Math.round(untilSeconds * plan.fps)) - 1] : null;
+  await renderMedia({...hear, frameRange, outputLocation: wav, onProgress: progress('audio')});
   console.log(`✓ ${path.relative(process.cwd(), wav)}`);
   process.exit(0);
 }
@@ -196,7 +211,6 @@ if (remaster && !fs.existsSync(output)) {
   process.exit(1);
 }
 const work = path.join(outDir, 'parts');
-fs.rmSync(work, {recursive: true, force: true});
 fs.mkdirSync(work, {recursive: true});
 const total = untilSeconds ? Math.min(comp.durationInFrames, Math.round(untilSeconds * plan.fps)) : comp.durationInFrames;
 const first = Math.min(total - 1, Math.round(fromSeconds * plan.fps));
@@ -206,7 +220,7 @@ cuts.push(total);
 const wavs = [];
 for (let k = 0; k + 1 < cuts.length; k++) {
   wavs.push(`sound-${k + 1}.wav`);
-  await renderMedia({composition: comp, serveUrl, codec: 'wav', outputLocation: path.join(work, wavs[k]), inputProps, browserExecutable, frameRange: [cuts[k], cuts[k + 1] - 1]});
+  await renderMedia({...hear, outputLocation: path.join(work, wavs[k]), frameRange: [cuts[k], cuts[k + 1] - 1]});
 }
 fs.writeFileSync(path.join(work, 'sound.txt'), wavs.map((w) => `file '${w}'`).join('\n') + '\n');
 const sound = path.join(work, 'sound.wav');
@@ -215,7 +229,7 @@ console.log(`✓ sound (${wavs.length} parts)`);
 
 if (remaster) {
   master(output, output, sound);
-  fs.rmSync(work, {recursive: true, force: true});
+  for (const f of fs.readdirSync(work)) f.startsWith('page-') || fs.rmSync(path.join(work, f));
   console.log(`✓ ${path.relative(process.cwd(), output)}  (new sound, the same picture)`);
   process.exit(0);
 }
@@ -223,30 +237,66 @@ if (remaster) {
 const picture = path.join(work, 'picture.mp4');
 const started = Date.now();
 let last = -1;
-await renderMedia({
-  composition: comp,
-  serveUrl,
-  codec: 'h264',
-  crf: preview ? 26 : 18,
-  muted: true,
-  frameRange: [first, total - 1],
-  scale: preview ? 2 / 3 : 1,
-  outputLocation: picture,
-  inputProps,
-  browserExecutable,
-  concurrency: Math.max(1, os.cpus().length),
-  imageFormat: 'jpeg',
-  jpegQuality: preview ? 80 : 92,
-  onProgress: ({progress}) => {
-    const pct = Math.floor(progress * 100);
-    if (pct >= last + 5) {
-      last = pct;
-      const sec = (Date.now() - started) / 1000;
-      process.stdout.write(`  ${pct}% (${Math.round(sec)}s)\n`);
-    }
-  },
-});
+let before = 0; // frames of the parts already done
+const draw = (from, to, file, frames) =>
+  renderMedia({
+    composition: comp,
+    serveUrl,
+    codec: 'h264',
+    // veryfast: a quarter faster than medium for these pages, the same size and look (30 Dec 2026: 13.9 against 10.8 frames a second)
+    x264Preset: 'veryfast',
+    crf: preview ? 26 : 17,
+    muted: true,
+    frameRange: [from, to],
+    scale: preview ? 2 / 3 : 1,
+    outputLocation: file,
+    inputProps,
+    browserExecutable,
+    concurrency: Math.max(1, os.cpus().length),
+    imageFormat: 'jpeg',
+    jpegQuality: preview ? 80 : 92,
+    onProgress: ({progress}) => {
+      const pct = Math.floor(((before + progress * (to - from + 1)) / frames) * 100);
+      if (pct >= last + 5) {
+        last = pct;
+        process.stdout.write(`  ${pct}% (${Math.round((Date.now() - started) / 1000)}s)\n`);
+      }
+    },
+  });
+// Drawn pages: one file a page, named after everything the page shows (its scene, timing and drawing, the studio's code
+// and the paper), so a page that didn't change is taken as it is. A page's frames depend on nothing outside it.
+const paged = !untilSeconds && episode.scenes.every((s) => s.type === 'sketch');
+if (paged) {
+  const files = (dir) => fs.readdirSync(dir, {withFileTypes: true}).flatMap((d) => (d.isDirectory() ? files(path.join(dir, d.name)) : [path.join(dir, d.name)])).sort();
+  const common = crypto.createHash('sha1');
+  for (const f of [...files(path.join(studio, 'src')), ...files(path.join(episodes, '_assets/sketch')), path.join(episodes, 'channel.json')]) common.update(f).update(fs.readFileSync(f));
+  const {scenes, ...top} = episode;
+  common.update(JSON.stringify([preview, top.id, top.title, top.number, top.tag, top.look, top.motion]));
+  const base = common.digest('hex');
+  const parts = plan.scenes.map((sp, i) => {
+    const {from, ...timing} = sp;
+    const page = fs.readFileSync(path.join(episodes, episodeId, 'sketch', `${scenes[i].id}.json`));
+    const name = crypto.createHash('sha1').update(base).update(JSON.stringify([{...scenes[i], chapter: null}, timing, i === 0, i === scenes.length - 1])).update(page).digest('hex').slice(0, 12);
+    return {from, frames: sp.frames, id: scenes[i].id, file: path.join(work, `page-${scenes[i].id}-${name}.mp4`)};
+  });
+  for (const f of fs.readdirSync(work)) if (f.startsWith('page-') && !parts.some((p) => path.basename(p.file) === f)) fs.rmSync(path.join(work, f));
+  const todo = parts.filter((p) => !fs.existsSync(p.file));
+  if (todo.length < parts.length) console.log(`  ${parts.length - todo.length} of ${parts.length} pages are as they were; to render: ${todo.map((p) => p.id).join(', ') || 'none'}`);
+  const frames = todo.reduce((a, p) => a + p.frames, 0);
+  for (const p of todo) {
+    const tmp = p.file.replace('page-', 'new-');
+    await draw(p.from, p.from + p.frames - 1, tmp, frames);
+    fs.renameSync(tmp, p.file); // a page is there only when it is whole
+    before += p.frames;
+    console.log(`  ✓ ${p.id}`);
+  }
+  fs.writeFileSync(path.join(work, 'pages.txt'), parts.map((p) => `file '${path.basename(p.file)}'`).join('\n') + '\n');
+  ffmpeg(['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(work, 'pages.txt'), '-c', 'copy', picture]);
+} else {
+  await draw(first, total - 1, picture, total - first);
+}
 const mins = ((total - first) / plan.fps / 60).toFixed(2);
 master(picture, output, sound);
-fs.rmSync(work, {recursive: true, force: true});
+if (paged) for (const f of fs.readdirSync(work)) f.startsWith('page-') || fs.rmSync(path.join(work, f)); // the pages stay for the next render
+else fs.rmSync(work, {recursive: true, force: true});
 console.log(`✓ ${path.relative(process.cwd(), output)}  (${mins} min video, picture rendered in ${Math.round((Date.now() - started) / 1000)}s)`);

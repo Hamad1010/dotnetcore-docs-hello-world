@@ -15,11 +15,12 @@ import {SketchPage} from './components/SketchPage';
 import {BrushWipe, WIPE_FRAMES, WIPE_LEAD} from './components/Motion';
 
 export type EpisodeData = {episode: Episode; plan: Plan; brand: Brand; music: string | null; sfx: string | null};
-export type EpisodeProps = {episodeId: string; showCaptions?: boolean; background?: string; data?: EpisodeData};
+/** `soundOnly`: the soundtrack's own pass (render.mjs) — a drawn page places its sounds without being drawn, which is most of the time. */
+export type EpisodeProps = {episodeId: string; showCaptions?: boolean; background?: string; soundOnly?: boolean; data?: EpisodeData};
 
 const HOME = {lat: 24.71, lon: 46.68}; // the globe always starts from Riyadh
 
-export const EpisodeVideo: React.FC<EpisodeProps> = ({episodeId, showCaptions, data}) => {
+export const EpisodeVideo: React.FC<EpisodeProps> = ({episodeId, showCaptions, soundOnly, data}) => {
   const frame = useCurrentFrame();
   if (!data) return <AbsoluteFill style={{background: C.bg}} />;
   const {episode, plan, brand, music, sfx} = data;
@@ -77,7 +78,7 @@ export const EpisodeVideo: React.FC<EpisodeProps> = ({episodeId, showCaptions, d
         let el: React.ReactNode = null;
         switch (scene.type) {
           case 'sketch':
-            el = <SketchPage sceneId={scene.id} plan={sp} narration={scene.narration} episode={episode} brand={brand} folder={`${episodeId}/sketch`} enter={i === 0 ? 'none' : scene.enter ?? 'slide'} exit={i === episode.scenes.length - 1 ? 'none' : scene.exit ?? 'slide'} />;
+            el = <SketchPage sceneId={scene.id} plan={sp} narration={scene.narration} episode={episode} brand={brand} folder={`${episodeId}/sketch`} enter={i === 0 ? 'none' : scene.enter ?? 'slide'} exit={i === episode.scenes.length - 1 ? 'none' : scene.exit ?? 'slide'} soundOnly={soundOnly} />;
             break;
           case 'hook':
             el = <Hook scene={scene} {...common} />;
@@ -138,7 +139,8 @@ export const EpisodeVideo: React.FC<EpisodeProps> = ({episodeId, showCaptions, d
             ) : null,
           )
         : null}
-      {music ? <Html5Audio src={staticFile(music)} loop volume={musicVolume} /> : null}
+      {/* "extend": the volume follows the episode's frames; the default starts the curve again with every repeat of the file */}
+      {music ? <Html5Audio src={staticFile(music)} loop loopVolumeCurveBehavior="extend" volume={musicVolume} /> : null}
     </AbsoluteFill>
     </SfxOn.Provider>
   );

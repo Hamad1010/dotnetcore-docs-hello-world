@@ -382,13 +382,14 @@ const CornerNote: React.FC<{note: NonNullable<SketchData['note']>; c: Clock}> = 
 
 const BIG = 30000;
 type Way = 'slide' | 'light' | 'none';
-export const SketchPage: React.FC<{sceneId: string; plan: ScenePlan; narration: string; episode: Episode; brand: Brand; folder: string; enter: Way; exit: Way}> = ({sceneId, plan, narration, episode, brand, folder, enter, exit}) => {
+export const SketchPage: React.FC<{sceneId: string; plan: ScenePlan; narration: string; episode: Episode; brand: Brand; folder: string; enter: Way; exit: Way; soundOnly?: boolean}> = ({sceneId, plan, narration, episode, brand, folder, enter, exit, soundOnly}) => {
   const f = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
   const data = useSketch(`${folder}/${sceneId}.json`);
   if (!data) return <AbsoluteFill style={{background: PAPER}} />;
   // a cue the narration doesn't have would silently land somewhere else: it stops the render instead (check_cues.py too)
   const c: Clock = {f, fps, at: (o) => (o.cue ? cueAt(plan, narration, o.cue, 0.5) : plan.speechStart) + (o.dt ?? 0) * fps};
+  if (soundOnly) return <Sounds data={data} c={c} />;
   const v = camera(c, data.shots);
   // from page to page the sheet slides along in one move (the pages follow each other to the left, as Arabic is read), or
   // the camera goes through a door's light
