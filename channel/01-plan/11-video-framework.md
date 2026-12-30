@@ -1,6 +1,6 @@
 # 11 · Video framework: how every long video is built
 
-**Current version: v7** (17 Nov 2026): season 2 (EP006 on) is built as in §2b and told as in §3.19–§3.21 (the delivery of
+**Current version: v7.2** (29 Dec 2026): season 2 (EP006 on) is built as in §2b and told as in §3.19–§3.21 (the delivery of
 the owner's favourite creators, the owner's own words kept; no presenter: §3.20 is parked), in the `sketchbook` look (§6); its
 publish kit has 30 titles and 3 thumbnail prompts (§3.13). Season 1 (EP001–EP005) keeps v5.5.
 This file is the only place where the structure of a long video is defined.
@@ -361,6 +361,17 @@ cleaning does the rest.
   soft). It can't bring back what was never recorded: the real fix is the recorder's best setting (iPhone: Settings →
   Apps → Voice Memos → Audio Quality → Lossless; Samsung Voice Recorder: Settings → Recording quality → High) and
   sending the original file, never through WhatsApp.
+- **The premium voice (v7.2, the owner's request of 29 Dec 2026: "real clear, like in a premium podcast"; the default from
+  EP006):** `06-tools/premium_voice.py`. Two faults were found by measuring the raw files. The recorder writes peaks up to
+  3 dB over full scale, and the cleaner opened them as 16-bit samples, which cut them flat (half of all seconds in the
+  trial): that was the harshness, now gone because the file is opened in floating point. And no recording so far holds
+  anything above about 8.5 kHz. The chain: DeepFilterNet 3 for noise and room (open source, on this machine: the voice is
+  never uploaded; `setup_voice_tools.sh` builds it), every recording brought to one tone (warm at 100–250 Hz, clear at 2–6
+  kHz), the air above 8 kHz rebuilt from the voice's own hiss, a de-esser, an even level. At equal loudness Microsoft's
+  speech-quality score is 3.35, against 3.34 for the raw file and 3.20 for the podcast preset; the tone is 1.5 dB from the
+  target instead of 12. `--voice=podcast` keeps EP004–EP005's sound.
+- **What still limits it is the recorder:** a 20-second test in its best setting, with noise reduction off, shows at once
+  whether the top is there (`python3 06-tools/premium_voice.py <file> <out.wav>` says «the recording has its own air»).
 
 ### 3.18 Dialogues (new in v5.1)
 When the episode's skill happens in a conversation (asking people, offering, pricing, answering a customer, negotiating),
@@ -409,6 +420,38 @@ source; a new fact, number or name is checked like any other (rule 1), and one t
 `audio/cuts.json` with his agreement. Drafts mark two or three ⟪مساحتك⟫ places where a story of his fits; he may skip
 them or talk anywhere else.
 
+### 3.22 How the owner explains (new in v7.2: measured, not guessed)
+The owner recorded a trial of EP006 on 29 Dec 2026 and said it plainly: they follow the script's map and explain more, in
+their own way, because that is how a feeling reaches the viewer. So the script now comes to them already in that voice.
+Measured on the trial (232 words of script, 256 said, 77% of them the script's), in what they add and what they change:
+
+| What they do | The script said | They said |
+|---|---|---|
+| Bring the viewers along, in the plural when they remember together | «في الملف اللي فات…» | «طيب… في الملف اللي فات، إذا تتذكرون…» · «زي ما قلت لكم» |
+| Tell a story in the past, with «كان» and «صار» | «يبيع… بيصير بلا بيت» | «كان يبيع… صار ما عنده بيت» |
+| Say the spoken word, not the written one | «رجل» · «بلا بيت» · «البيع ضعيف» | «رجّال» · «ما عنده بيت» · «المبيعات كانت ضعيفة» |
+| Land a contrast by naming twice | «كريس… راح له.» | «كريس لا… كريس راح له.» |
+| Give the sentence its people | «ما طلب فلوس… ولا طلب شغل» | «ما طلب له فلوس… ولا طلب شغل منه» |
+| Sweep up a list | «ما عندك علاقات… ولا فلوس» | «لا علاقات… ولا فلوس… ولا شي» · «أو حتى كاتب» |
+| Close a sentence with weight | «ما تكفي آخر الشهر» | «ما تكفي آخر الشهر أصلًا» |
+| Park a detail and say so | (nothing) | «راح نشوف تفاصيلها بعدين» |
+| Warm it | «نرجع لكريس.» · «يلا… نفتح الباب» | «نرجع لكريس خوينا.» · «يلا بسم الله… نفتح الباب» |
+| Explain a word with a second one | (nothing) | «… يعني …» |
+
+- **Their breath is 5–6 words long; the drafts used to stop them every 3.** A comma inside a breath, «…» only where they
+  would really stop. (Reading speed in the trial: about 155 words a minute while speaking.)
+- **The feeling, named:** once per story, one line that puts the viewer in the person's place («حط نفسك مكانه…», «تخيل
+  نفسك داخل مقابلة عمرك بهالشكل»). It asks the viewer to imagine; it never claims a feeling no source reports.
+- **«وسّعها بكلامك»:** under each part, not read, two to four true facts from `sources.md` they may use when they explain
+  more. This is where the extra talk gets its material, so nothing has to be made up on the spot.
+- **«انتبه»:** under each part, what is easy to say wrong. The trial's three slips are why: «دبابات… دراجات نارية» for
+  the Wright brothers' bicycles (now «سياكل», the word they'd use), «وش يشتغلون» for «ليش يشتغلون», «الماب الثالث».
+  Words that trip the tongue («سر السؤال», two س in a row) get a slow mark or another word.
+- **One script, one file.** The owner recorded the trial from an older `script.md`. After a new draft, `script.md` is
+  rebuilt or removed the same day, so there is never a second version to read from.
+- **After every recording,** compare it with its script the same way (`06-tools/how_said.py EP00N`), add what is new to
+  this table, and carry it into the scripts not recorded yet.
+
 ## 4. From draft to video
 
 1. Claude runs `/yt-script` (five hooks for part 1, scored) and writes `03-episodes/EP00N/script-draft.md` (this
@@ -435,6 +478,8 @@ them or talk anywhere else.
 - [ ] The self-check says how to count and ends with 3 bands.
 - [ ] Opening loop paid off by telling it, with no «وعدتك» line (v5.4); a callback (from EP002 on); no puzzle and no puzzle
   answer (v5.2); the teaser matches the tracker.
+- [ ] In the owner's own way of explaining (§3.22): past tense with «كان / صار», breaths of 5–6 words, a named feeling per
+  story, «وسّعها بكلامك» and «انتبه» under each part, all from `sources.md` (v7.2).
 - [ ] The `humanizer` pass done: it reads like talking to a friend, and no fact, number or quote changed (v5.4).
 - [ ] The hook: five options scored with `/yt-script`; the owner sees the top two.
 - [ ] The publish kit: 3 titles (through `/yt-package`), 2 descriptions (§3.13); no thumbnails or Shorts (v5.3).
@@ -468,9 +513,14 @@ them or talk anywhere else.
 | end card | `stage` with no narration (built): the next `file` from second 0 (`at: 0`), moved up to leave room for YouTube's end-screen elements; `dark: true` after a dark teaser |
 | every scene | `moments` on the narrator's words, each with its sound (§3.14) |
 | the episode | from EP005 (v5.5): `"look": "aquarelle"`, `"motion": "rich"`, `"map": "mountain"` (EP004 keeps `"watercolor"`); the sounds and the background level come from `channel.json` |
-| the episode, v7 | from EP006: `"look": "sketchbook"` (`04-studio/src/components/Sketchbook.tsx`: cream paper with a faint dot grid; graphite lines with a little wobble and grain; watercolour washes under the line, shifted off it, with pooled edges; stick people with round heads and no faces; sketchnote banners, fat arrows and numbered boxes; coral for the explaining marks and one yellow marker for the thing that matters; hand lettering in Marhey and Aref Ruqaa, English names in Caveat). Being built: the moment kinds are drawn again in this look before EP006's 30-second test (rule 9). The Lemo-Opuscar library (the `lemo-opuscar` plugin) is the reference: its code is MIT, its written guides CC BY-NC, so we read and follow them and never commit them or a copy of them |
+| the episode, v7 | from EP006: `"look": "sketchbook"`, `"sfx": "sketch"`, and every scene is `"type": "sketch"`: one page that draws itself (`04-studio/src/components/SketchPage.tsx`). What is drawn, where, and on which word is in the episode's `storyboard.py`, written with `06-tools/sketch/` (`artist.py`: graphite and watercolour; `drawings.py`: the library of drawings; `sounds.py`: pencil, brush, paper). Lines first, colour after, a little off the line; stick people act the story; coral explains, and one yellow marker follows the episode's thread (EP006: the question). The camera travels over the page; pages slide along to the left, or the camera goes through a door's light. `check_cues.py` checks every word a drawing waits for, `npm run layout` the lettering. No presenter, no photo of a woman; a public-domain photo may be taped to the page |
 
 ## 7. Changelog
+
+- **v7.2 · 29 Dec 2026.** From the owner's trial recording of EP006: scripts come in the owner's own way of explaining,
+  measured on the trial (§3.22), with true facts to expand on and slips to avoid under each part; `how_said.py` compares
+  every recording with its script. The `sketchbook` look is built: one page that draws itself, from a storyboard (§6). The
+  premium voice replaces the podcast voice from EP006 (§3.17).
 
 - **v7.1 · 18 Nov 2026.** The owner turned the presenter down for now (§3.20 parked; the live demonstration is drawn on
   the page instead, §3.19). EP007–EP010 rewritten in v7; EP003–EP005 get the v7 publish kit (§3.13) since none is

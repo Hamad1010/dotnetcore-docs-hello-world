@@ -11,6 +11,7 @@ import {Sfx, SfxOn} from './components/Sfx';
 import {cueAt} from './scenes/common';
 import {applyLook} from './look';
 import {WashTextures} from './components/Watercolor';
+import {SketchPage} from './components/SketchPage';
 import {BrushWipe, WIPE_FRAMES, WIPE_LEAD} from './components/Motion';
 
 export type EpisodeData = {episode: Episode; plan: Plan; brand: Brand; music: string | null; sfx: string | null};
@@ -75,6 +76,9 @@ export const EpisodeVideo: React.FC<EpisodeProps> = ({episodeId, showCaptions, d
         const common = {plan: sp, episode, brand, storyIndex, storyCount, accent, prevPos, showCaptions: caps};
         let el: React.ReactNode = null;
         switch (scene.type) {
+          case 'sketch':
+            el = <SketchPage sceneId={scene.id} plan={sp} narration={scene.narration} episode={episode} brand={brand} folder={`${episodeId}/sketch`} enter={i === 0 ? 'none' : scene.enter ?? 'slide'} exit={i === episode.scenes.length - 1 ? 'none' : scene.exit ?? 'slide'} />;
+            break;
           case 'hook':
             el = <Hook scene={scene} {...common} />;
             break;
@@ -120,7 +124,7 @@ export const EpisodeVideo: React.FC<EpisodeProps> = ({episodeId, showCaptions, d
                 <Html5Audio src={staticFile(`${episodeId}/audio/${sp.audio}`)} />
               </Sequence>
             ) : null}
-            {i > 0 && !isQuiet(i) ? <Sfx at={0} name="whoosh" /> : null}
+            {i > 0 && !isQuiet(i) && scene.type !== 'sketch' ? <Sfx at={0} name="whoosh" /> : null}
           </Sequence>
         );
       })}

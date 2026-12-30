@@ -15,6 +15,7 @@ import path from 'path';
 import {createRequire} from 'module';
 import {fileURLToPath} from 'url';
 import {bundle} from '@remotion/bundler';
+import {drawPages} from './storyboard.mjs';
 import {selectComposition} from '@remotion/renderer';
 
 const studio = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -57,6 +58,7 @@ if (!fs.existsSync(audioTimings) && fs.existsSync(syncTimings)) {
   fs.copyFileSync(syncTimings, audioTimings);
   process.on('exit', () => fs.rmSync(audioTimings, {force: true}));
 }
+drawPages(episodes, episodeId);
 const bundled = await bundle({entryPoint: path.join(studio, 'src/index.ts'), publicDir: episodes, symlinkPublicDir: true});
 process.on('exit', () => fs.rmSync(bundled, {recursive: true, force: true}));
 // captions are drawn on the picture only while an episode has no voice: the finished video doesn't show them
@@ -92,7 +94,9 @@ const probe = ({width, height}) => {
     range.selectNodeContents(node);
     const lines = [...range.getClientRects()].filter((r) => r.width > 3 && r.height > 3);
     if (!lines.length) continue;
-    all.push({text, lines, opacity, clip: clip && clip.getBoundingClientRect(), parent: node.parentElement});
+    // on a sketchbook page the camera moves on, so older words may leave the screen; a word must be whole while it is new
+    const page = node.parentElement.closest('[data-sketch]');
+    all.push({text, lines, opacity, old: page && page.dataset.sketch === 'old', clip: clip && clip.getBoundingClientRect(), parent: node.parentElement});
   }
   const texts = all.filter((t) => t.opacity >= 0.6); // the ones a viewer reads; a fading one only counts as a change
   const found = [];
@@ -118,7 +122,7 @@ const probe = ({width, height}) => {
   for (const [i, a] of texts.entries()) {
     for (const la of a.lines) {
       const p = box(la);
-      if (p.l < 10 || p.r > width - 10 || p.t < 4 || p.b > height - 4) {
+      if (!a.old && (p.l < 10 || p.r > width - 10 || p.t < 4 || p.b > height - 4)) {
         const off = Math.round(Math.max(10 - p.l, p.r - (width - 10), 4 - p.t, p.b - (height - 4)));
         if (p.r > 0 && p.l < width && p.b > 0 && p.t < height) found.push(['edge', a.text, '', off]);
       }

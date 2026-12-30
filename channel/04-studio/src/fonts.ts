@@ -12,6 +12,10 @@ import '@fontsource/marhey/400.css';
 import '@fontsource/marhey/600.css';
 import '@fontsource/aref-ruqaa/400.css';
 import '@fontsource/aref-ruqaa/700.css';
+import '@fontsource/playpen-sans-arabic/400.css';
+import '@fontsource/playpen-sans-arabic/600.css';
+import '@fontsource/playpen-sans-arabic/700.css';
+import '@fontsource/marhey/700.css';
 import '@fontsource/caveat/500.css';
 import '@fontsource/caveat/700.css';
 import {continueRender, delayRender} from 'remotion';
@@ -30,7 +34,8 @@ export const ensureFonts = () => {
     ...['400', '500', '600', '700'].map((w) => document.fonts.load(`${w} 48px "Readex Pro"`, sample)),
     document.fonts.load('48px "Amiri Quran"', scripture),
     document.fonts.load('48px "Amiri"', scripture),
-    ...['400', '600'].map((w) => document.fonts.load(`${w} 48px "Marhey"`, sample)),
+    ...['400', '600', '700'].map((w) => document.fonts.load(`${w} 48px "Marhey"`, sample)),
+    ...['400', '600', '700'].map((w) => document.fonts.load(`${w} 48px "Playpen Sans Arabic"`, sample)),
     ...['400', '700'].map((w) => document.fonts.load(`${w} 48px "Aref Ruqaa"`, sample)),
     ...['500', '700'].map((w) => document.fonts.load(`${w} 48px "Caveat"`, sample)),
   ])

@@ -6,6 +6,8 @@
     … --reuse-stt     a re-run after a change to the sound only: scenes of the same length keep their transcripts (no cost)
     … --same-edit     the same recording sent again after a reset: every pause as in the approved edit (sync/timings.json),
                       so the captions, chapters and visuals made for it still fit (EP005, 28 Dec 2026)
+    … --voice=premium the clear podcast voice of premium_voice.py: the default from EP006 (29 Dec 2026)
+    … --voice=podcast the audio-cleanup skill's podcast preset: EP004–EP005's voice, and their default
     … --voice=studio  the v5 studio sound (EP001–EP003) instead of the podcast voice
     … --voice=clear   the clearer voice (proposed for EP005, 10 Nov 2026): less boom, the missing top put back
 
@@ -65,6 +67,9 @@ from concurrent.futures import ThreadPoolExecutor
 from difflib import SequenceMatcher
 
 import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from premium_voice import decode, premium  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SR = 48000
@@ -459,6 +464,14 @@ def clear_voice(source, denoise, work, studio_x):
     return np.pad(y, (0, max(0, len(studio_x) - len(y))))[:len(studio_x)]
 
 
+def premium_voice(recording, work, studio_x):
+    """The clear podcast voice (premium_voice.py), lined up with the studio chain like the others."""
+    y = premium(recording, work, os.path.join(work, 'premium.wav'))
+    lag = lag_behind(studio_x, y)
+    y = np.concatenate([y[lag:], np.zeros(lag, np.float32)]) if lag > 0 else np.concatenate([np.zeros(-lag, np.float32), y[:len(y) + lag]])
+    return np.pad(y, (0, max(0, len(studio_x) - len(y))))[:len(studio_x)]
+
+
 def podcast_voice(source, denoise, work, studio_x):
     """The podcast voice: the high-passed, RNNoise-cleaned voice through the audio-cleanup skill's podcast preset, then
     the gate; shifted back by the skill chain's delay so it lines up with the studio chain sample for sample."""
@@ -812,7 +825,10 @@ def main():
     scenes = [s for s in scenes if s.get('narration')]
 
     raw = os.path.join(work, 'raw.wav')
-    ffmpeg('-i', recording, '-ac', '1', '-ar', str(SR), '-c:a', 'pcm_s16le', raw)
+    # a phone's mp3 holds peaks up to 3 dB over full scale: opened as 16-bit samples they are cut flat, and the voice turns
+    # harsh (EP004-EP005 lost them this way), so the level comes down first when it has to
+    peak = float(np.abs(decode(recording)).max())
+    ffmpeg('-i', recording, '-af', f'volume={min(1.0, 0.97 / peak):.4f}', '-ac', '1', '-ar', str(SR), '-c:a', 'pcm_s16le', raw)
     stt_cache = os.path.join(work, 'stt.json')
     if os.path.exists(stt_cache) and json.load(open(stt_cache)).get('source') == os.path.abspath(recording):
         words = json.load(open(stt_cache))['words']
@@ -838,7 +854,9 @@ def main():
     x0 = read_wav(raw)  # the unprocessed voice: what the voicing and the speech check listen to
     # what the viewer hears: the podcast voice (default), the clearer voice (--voice=clear) or the studio chain itself
     # (--voice=studio, EP001–EP003)
-    heard_voice = (x if '--voice=studio' in sys.argv else clear_voice(source, denoise, work, x) if '--voice=clear' in sys.argv
+    number = int((re.findall(r'\d+', episode_id) or ['0'])[0])
+    voice = next((a.split('=')[1] for a in sys.argv if a.startswith('--voice=')), 'premium' if number >= 6 else 'podcast')
+    heard_voice = (premium_voice(recording, work, x) if voice == 'premium' else x if voice == 'studio' else clear_voice(source, denoise, work, x) if voice == 'clear'
                    else podcast_voice(source, denoise, work, x))
 
     timings, report = {}, []
@@ -879,9 +897,10 @@ def main():
                 removed.append(('kept: sounds like speech', a, f'{b - a:.2f}s, speech {sp:.2f}'))
                 continue
             quiet.append((a, b))
-        after = min((w['start'] for w in words if w['start'] >= group[-1]['end'] - 0.01 and w not in group), default=None)
+        last = items[-1]['end']  # the words after it: the next scene's, or this scene's own when its last ones were cut
+        after = min((w['start'] for w in words if w['start'] >= last - 0.01), default=None)
         if after is not None and after - 0.07 < spans[-1][1]:  # the room after the last word reaches the next scene's first
-            quiet.append((max(group[-1]['end'], after - 0.07), spans[-1][1] + 0.05))
+            quiet.append((max(last, after - 0.07), spans[-1][1] + 0.05))
         breaths[scene['id']] = sum(1 for a, b in quiet if np.max(np.abs(x[int(a * SR):int(b * SR)]), initial=0) > 0.01)
         write_wav(os.path.join(work, f"{scene['id']}.wav"), assemble(heard_voice, spans, quiet))
         parts.append((scene, group, removed))

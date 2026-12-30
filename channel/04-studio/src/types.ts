@@ -303,7 +303,17 @@ export type JourneyScene = Base & {
   moments?: Moment[];
 };
 
+/** Framework v7, the «sketchbook» look: one page that draws itself (components/SketchPage.tsx). What is drawn, where, and on
+ * which word is in the episode's storyboard.py, which writes 03-episodes/<EP>/sketch/<scene id>.json (06-tools/sketch). */
+export type SketchScene = Base & {
+  type: 'sketch';
+  /** how this page comes after the last one: the sheet slides along (default), or out of a door's light */
+  enter?: 'slide' | 'light' | 'none';
+  exit?: 'slide' | 'light' | 'none';
+};
+
 export type Scene =
+  | SketchScene
   | HookScene
   | TitleScene
   | LessonScene
@@ -337,7 +347,7 @@ export type Episode = {
    * and motes (components/Motion.tsx; the owner's request after EP003) */
   motion?: 'plain' | 'rich';
   /** the look: "material" (default) or "watercolor", between watercolor and anime (an experiment from EP003) */
-  look?: 'material' | 'watercolor' | 'aquarelle';
+  look?: 'material' | 'watercolor' | 'aquarelle' | 'sketchbook';
   /** the sound effects for this episode only, overriding channel.json: "foley" (paper, cards, books and coins, from
    * EP004) or "synth" (the synthesized set EP001–EP003 were made with) */
   sfx?: SfxSet;
@@ -359,4 +369,4 @@ export type Brand = {
   sfx?: SfxSet;
 };
 
-export type SfxSet = 'synth' | 'foley';
+export type SfxSet = 'synth' | 'foley' | 'sketch';

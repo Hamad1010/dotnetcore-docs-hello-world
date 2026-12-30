@@ -1,7 +1,8 @@
 // Sound effects: each one marks something that appears, moves, lands or counts on screen. Levels sit well under the
 // voice. Two sets with the same names and jobs: "foley" (03-episodes/_assets/sfx-foley/, cards, paper, books, wood and
 // coins from Kenney's CC0 packs, 06-tools/sfx_foley.py; the channel's set from EP004) and "synth" (_assets/sfx/, made by
-// scripts/music.mjs; EP001–EP003). channel.json "sfx" picks the set, an episode.json "sfx" keeps its own.
+// scripts/music.mjs; EP001–EP003). channel.json "sfx" picks the set, an episode.json "sfx" keeps its own. A third,
+// "sketch" (_assets/sfx-sketch/, 06-tools/sketch/sounds.py), goes with the «sketchbook» look: the foley set and a pencil.
 import React from 'react';
 import {Html5Audio, Sequence, staticFile, useVideoConfig} from 'remotion';
 
@@ -25,7 +26,19 @@ export type SfxName =
   | 'thud'
   | 'question'
   | 'buzz'
-  | 'click';
+  | 'click'
+  // the «sketchbook» set only (06-tools/sketch/sounds.py): a pencil, lettering, a brush, the sheet, steps, a door
+  | 'pencil1'
+  | 'pencil2'
+  | 'pencil3'
+  | 'write1'
+  | 'write2'
+  | 'brush1'
+  | 'brush2'
+  | 'slide'
+  | 'step'
+  | 'door'
+  | 'shut';
 
 // seconds each lasts, the longer of the two sets
 const SECONDS: Record<SfxName, number> = {
@@ -49,6 +62,17 @@ const SECONDS: Record<SfxName, number> = {
   question: 0.42,
   buzz: 0.58,
   click: 0.1,
+  pencil1: 0.3,
+  pencil2: 0.66,
+  pencil3: 1.4,
+  write1: 0.54,
+  write2: 1.04,
+  brush1: 0.54,
+  brush2: 1.04,
+  slide: 0.66,
+  step: 0.9,
+  door: 0.66,
+  shut: 0.46,
 };
 
 // Default level of each sound under a voice at -16 LUFS.
@@ -73,6 +97,17 @@ const LEVEL: Record<SfxName, number> = {
   question: 0.2,
   buzz: 0.4,
   click: 0.45,
+  pencil1: 0.2,
+  pencil2: 0.2,
+  pencil3: 0.2,
+  write1: 0.15,
+  write2: 0.15,
+  brush1: 0.2,
+  brush2: 0.2,
+  slide: 0.24,
+  step: 0.26,
+  door: 0.34,
+  shut: 0.5,
 };
 
 /** The folder of the episode's sound effects in 03-episodes (null: none, or a quiet scene); Episode.tsx provides it. */

@@ -40,8 +40,8 @@ export const applyLook = (name: LookName = 'material', motion: MotionName = 'pla
   LOOK.motion = motion;
   if (LOOK.name === name) return;
   LOOK.name = name;
-  const w = name === 'watercolor' || name === 'aquarelle';
-  const aq = name === 'aquarelle';
+  const w = name !== 'material';
+  const aq = name === 'aquarelle' || name === 'sketchbook';
   Object.assign(C, w ? WATERCOLOR : MATERIAL);
   Object.assign(DARK, w ? WATERCOLOR_DARK : MATERIAL_DARK);
   const accents: [string, string][] = [

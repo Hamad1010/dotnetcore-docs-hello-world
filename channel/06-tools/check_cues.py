@@ -36,8 +36,44 @@ def find(text, cue):
     return i
 
 
-def check(episode):
+def check_page(folder, scene, text):
+    """A «sketchbook» page (06-tools/sketch): every word in its storyboard, for a drawing, a pose, a move or the camera."""
+    path = os.path.join(folder, 'sketch', f"{scene['id']}.json")
+    if not os.path.exists(path):
+        return [f"{scene['id']}: its page is not drawn yet (python3 storyboard.py)"], 0
+    page, problems, count = json.load(open(path, encoding='utf-8')), [], 0
+
+    def walk(v, where):
+        nonlocal count
+        if isinstance(v, dict):
+            for k, x in v.items():
+                if k in ('cue', 'until', 'washCue', 'end') and isinstance(x, str):
+                    count += 1
+                    if find(text, x) < 0:
+                        problems.append(f"{scene['id']}: «{x}» is not in the narration ({where})")
+                elif isinstance(x, (dict, list)):
+                    walk(x, where)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x, where)
+
+    for i, it in enumerate(page['items']):
+        walk(it, it.get('text') or it.get('name') or it['k'])
+        if it.get('until') and it.get('cue') and 0 <= find(text, it['until']) < find(text, it['cue']):
+            problems.append(f"{scene['id']}: «{it['until']}» (until) comes before «{it['cue']}» ({it.get('text') or it.get('name')})")
+    walk(page['shots'], 'the camera')
+    last = -1
+    for q in page['shots']:
+        i = find(text, q['cue']) if q.get('cue') else 0
+        if 0 <= i < last:
+            problems.append(f"{scene['id']}: the camera's stop at «{q['cue']}» comes before the one listed above it")
+        last = max(last, i)
+    return problems, count
+
+
+def check(episode, folder=None):
     problems = []
+    check.pages = 0
     for s in episode['scenes']:
         text = spoken(s.get('narration', ''))
 
@@ -51,6 +87,11 @@ def check(episode):
                 problems.append(f"{s['id']}: «{cue}» comes before its moment's cue ({where})")
             return i
 
+        if s['type'] == 'sketch':
+            bad, n = check_page(folder, s, text)
+            problems += bad
+            check.pages += n
+            continue
         for k in ('darkCue', 'loopCue', 'puzzleCue', 'glowCue', 'glowEndCue', 'focusCue', 'phoneCue', 'timelineCue', 'fileCue', 'roadmapCue'):
             chk(s.get(k), k)
         if s['type'] == 'journey' and s.get('from', s.get('at', 0)) == s.get('at', 0):
@@ -96,8 +137,8 @@ def main():
         raise SystemExit(__doc__)
     path = os.path.join(CHANNEL, '03-episodes', sys.argv[1], 'episode.json')
     episode = json.load(open(path, encoding='utf-8'))
-    problems = check(episode)
-    moments = sum(len(s.get('moments') or []) for s in episode['scenes'])
+    problems = check(episode, os.path.dirname(path))
+    moments = sum(len(s.get('moments') or []) for s in episode['scenes']) + check.pages
     if problems:
         print('\n'.join(problems))
         print(f'{len(problems)} problem(s) in {moments} moments')

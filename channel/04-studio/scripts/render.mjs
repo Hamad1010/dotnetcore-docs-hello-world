@@ -25,6 +25,7 @@ import path from 'node:path';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {bundle} from '@remotion/bundler';
+import {drawPages} from './storyboard.mjs';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import {toChapters, toSrt} from '../src/lib/plan.js';
 
@@ -63,6 +64,7 @@ if (captionsOnly && !fs.existsSync(audioTimings) && fs.existsSync(syncTimings)) 
   console.log('timings from sync/timings.json');
 }
 console.log('Bundling…');
+drawPages(episodes, episodeId);
 const serveUrl = await bundle({entryPoint: path.join(studio, 'src/index.ts'), publicDir: episodes, symlinkPublicDir: true});
 // the bundle links 03-episodes instead of copying it (a copy was 1–2 GB, and a crash left it in /tmp): delete the
 // small rest however the script ends (removing the bundle removes the link, never the episodes)

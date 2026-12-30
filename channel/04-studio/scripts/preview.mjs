@@ -8,6 +8,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {bundle} from '@remotion/bundler';
+import {drawPages} from './storyboard.mjs';
 import {renderStill, selectComposition} from '@remotion/renderer';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -20,6 +21,7 @@ const outDir = path.join(episodes, episodeId, 'out', 'preview');
 fs.mkdirSync(outDir, {recursive: true});
 
 const browserExecutable = process.env.REMOTION_BROWSER || null;
+drawPages(episodes, episodeId);
 const serveUrl = await bundle({entryPoint: path.join(studio, 'src/index.ts'), publicDir: episodes, symlinkPublicDir: true});
 // the bundle is a ~1 GB temporary copy of the studio: delete it however the script ends
 process.on('exit', () => fs.rmSync(serveUrl, {recursive: true, force: true}));
