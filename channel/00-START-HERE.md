@@ -12,7 +12,8 @@ Recording Booth, and the studio links your voice and renders the video, thumbnai
 
 ## Your next actions
 
-1. **EP006's trial video** (sent on 30 Dec 2026): watch it and say if you approve the notebook look and the new voice.
+1. **Watch EP006**, the whole episode in the notebook look with your voice (`EP006-upload.mp4`, 16:41, sent on 30 Dec 2026):
+   approve it, or say what to change.
 2. **Upload EP003** (rendered 28 Oct in the new look) with `03-episodes/EP003/publish.md`: the file I sent,
    `EP003-upload.mp4` (355 MB), pairing A of §0 (a title and a thumbnail from prompt 1), description 1; cards at 3:03 (EP002)
    and 5:01 (the playlist); altered content: No. Captions: the `subtitles.ar.srt` I sent with the video if you kept it;
@@ -20,13 +21,13 @@ Recording Booth, and the studio links your voice and renders the video, thumbnai
 3. **Upload EP004** (re-rendered 18 Nov from the recording you sent again, with the year counter fixed) with
    `03-episodes/EP004/publish.md`: `EP004-upload.mp4`, pairing A of §0 (title + thumbnail from prompt 1), description 1;
    upload `03-episodes/EP004/subtitles.ar.srt` (the file I sent); cards at 3:13 and 5:10; altered content: No.
-4. **Upload EP005 (approved)** after EP004 with `03-episodes/EP005/publish.md`: `EP005-upload.mp4` (rendered again on
-   28 Dec 2026), pairing A of §2, description 1, the pinned comment, and `03-episodes/EP005/subtitles.ar.srt` (the exact
-   captions).
-5. **Record EP006 in full** from the Recording Booth (it has the new script, v3, in your own way of explaining): a 20-second
-   test first, in the recorder's best setting (`01-plan/10-voice-guide.md` §5). **EP007–EP010** are in the Booth too, as
-   drafts to read: say what to change.
-6. **EP002 is live (31 Oct 2026):** send its link, and the first-week numbers of EP001 and EP002 (views, CTR, average view
+4. **Upload EP005** after EP004 with `03-episodes/EP005/publish.md`: the **corrected copy of 30 Dec 2026**,
+   `EP005-upload-corrected.mp4` (12:49; 22 seconds with a study that did not hold up are cut from Trap 1), pairing A of §2,
+   description 1, the pinned comment, and `03-episodes/EP005/subtitles.ar.srt` (its own captions; they don't fit the older file).
+5. **EP006's upload** comes after that, with `03-episodes/EP006/publish.md`. In the video you say the guide is paid and its link is
+   in the description: put the guide on sale first (`01-plan/17-gumroad-store.md`), or use the «قريبًا» line of §1.
+6. **Read EP007–EP010** in the Recording Booth (draft v3.1) and say what to change; then record EP007.
+7. **EP002 is live (31 Oct 2026):** send its link, and the first-week numbers of EP001 and EP002 (views, CTR, average view
    duration, and the retention export for `/yt-retention`).
 
 Then follow the week-by-week coaching plan: [`01-plan/08-coaching-roadmap.md`](01-plan/08-coaching-roadmap.md).

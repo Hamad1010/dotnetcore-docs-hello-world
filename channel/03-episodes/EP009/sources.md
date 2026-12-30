@@ -41,8 +41,9 @@ opened once before publishing.
   [Inc42](https://inc42.com/buzz/reid-hoffman) · [Academy of Achievement](https://achievement.org/achiever/reid-hoffman/) ·
   [Wired archive](https://wirednews.pages.dev/story/reid-hoffman-network-philosopher).
 - Thiel invested $500,000 for 10.2% in August 2004, the first outside investor; most sources put his total proceeds at about
-  $1 billion: [CNBC](https://www.cnbc.com/id/47386291) · Wikipedia "Peter Thiel" (check).
-  «شون باركر… اللي كان يساعد في إدارتها»: he was Facebook's president in 2004 (check).
+  $1 billion (about $640 million at the IPO in May 2012 and $396 million that August; "just over $1 billion"):
+  [CNN Money](https://money.cnn.com/2012/08/20/technology/facebook-peter-thiel/) · [Bloomberg](https://www.bloomberg.com/news/articles/2012-08-23/facebook-director-s-quick-1-billion-share-sale-lacks-precedent) · Wikipedia "Peter Thiel".
+  «شون باركر… اللي كان يساعد في إدارتها»: he was Facebook's president in 2004 and brought Thiel in: Wikipedia "Sean Parker".
 - **Evidence:** Nielsen, Trust in Advertising 2021: more than 40,000 online respondents in Latin America, North America, Europe,
   the Middle East and Africa, and Asia-Pacific; 88% trust recommendations from people they know, the most of any channel:
   [Nielsen](https://www.nielsen.com/insights/2021/beyond-martech-building-trust-with-consumers-and-engaging-where-sentiment-is-high/) ·
@@ -54,7 +55,7 @@ opened once before publishing.
   premiered in September 2002, created with Winfrey's Harpo Productions, which co-produced it until 2010 (accounts differ on
   Harpo's exact role): [CNN Money (Fortune)](https://money.cnn.com/galleries/2010/news/1009/gallery.oprah_spinoffs.fortune/index.html) ·
   [Next TV](https://nexttv.com/news/dr-phil-mcgraw-145078) · [Time](https://content.time.com/time/specials/packages/article/0,28804,1944527_1944528_1944538,00.html) ·
-  [Britannica](https://www.britannica.com/print/article/1016703) (check). Her line on the 1996 episode
+  [Britannica](https://www.britannica.com/print/article/1016703) · [Biography](https://www.biography.com/movies-tv/dr-phil-mcgraw). Her line on the 1996 episode
   was that the news "stopped" her "cold from eating another burger"; the jury found for her in February 1998; McGraw was the
   trial consultant: [CBS News](https://www.cbsnews.com/news/oprah-two-cattlemen-zero) ·
   [Texas Tribune](https://www.texastribune.org/2018/01/10/time-oprah-winfrey-beefed-texas-cattle-industry).

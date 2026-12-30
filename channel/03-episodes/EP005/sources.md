@@ -93,7 +93,8 @@ links marked "check" should be opened once before publishing. Riyal conversions 
 ## 10 · وقفة
 - **The verse:** al-Ma'idah 5:2 «وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ ۖ وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ»:
   [Quran.com](https://quran.com/5/2). The explanation follows Ibn Kathir: help each other do good and leave what is wrong, and do
-  not help each other in sin and aggression: [Tafsir Ibn Kathir, 5:2](https://quran.ksu.edu.sa/tafseer/katheer/sura5-aya2.html) (check).
+  not help each other in sin and aggression: [Tafsir Ibn Kathir, 5:2](https://quran.ksu.edu.sa/tafseer/katheer/sura5-aya2.html) (confirmed
+  30 Dec 2026: «يأمر تعالى عباده المؤمنين بالمعاونة على فعل الخيرات… وينهاهم عن التناصر على الباطل. والتعاون على المآثم والمحارم»).
 - **The hadith:** Sahih al-Bukhari 481 (Abu Musa al-Ash'ari): «إِنَّ الْمُؤْمِنَ لِلْمُؤْمِنِ كَالْبُنْيَانِ يَشُدُّ بَعْضُهُ
   بَعْضًا» وَشَبَّكَ أَصَابِعَهُ: [Sunnah.com](https://sunnah.com/bukhari:481) · [Dorar](https://dorar.net/hadith/sharh/22403);
   also Muslim 2585.

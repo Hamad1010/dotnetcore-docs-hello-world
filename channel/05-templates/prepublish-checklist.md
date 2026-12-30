@@ -3,6 +3,8 @@
 ## Content
 - [ ] `sources.md` complete; every on-screen number checked
 - [ ] Watched the preview frames (`out/preview/`) or the full video once at 1.25× speed
+- [ ] Every living person and company in the video looked up again today (a death, a new job, a court decision): the video stays if
+      it speaks of the past, and the description says what changed (Warren Buffett died between EP004's recording and its upload)
 - [ ] Hook shows the thumbnail's promise in the first 5 seconds
 - [ ] Length ≥ 5:00 · captions correct · no mispronounced names (re-voice that scene: `npm run voice -- EP00N --only=s3`)
 

@@ -21,7 +21,12 @@ opened once before publishing.
   [GuruFocus, "When I was 25" (Forbes Life)](https://www.gurufocus.com/news/170034/warren-buffett-when-i-was-twentyfive) ·
   [Financial History](https://fhmagazine.org/financial-history-139-fall-2021/0883599001635940960/p27) ·
   [Dividend Growth Investor](https://dividendgrowthinvestor.com/2020/08/warren-buffett-americas-youngest-early.html).
-  «كان طالب ماجستير»: Buffett's MS in economics from Columbia, 1951 (check). 1951 → 1954 = 3 → «بعد 3 سنين».
+  «كان طالب ماجستير»: Buffett's MS in economics from Columbia, 1951:
+  [Encyclopedia of the Great Plains](https://plainshumanities.unl.edu/encyclopedia/doc/egp.ind.009.html) ·
+  [Columbia](https://c250.columbia.edu/c250_celebrates/remarkable_columbians/warren_edward_buffett.html). 1951 → 1954 = 3 → «بعد 3 سنين».
+- Warren Buffett died on 1 December 2026, at 96:
+  [Berkshire Hathaway's announcement](https://www.businesswire.com/news/home/20261201817704/en/Berkshire-Hathaway-Announces-the-Passing-of-Warren-E.-Buffett-its-Chairman-Emeritus) ·
+  [CNBC](https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html).
 - **Evidence:** Flynn and Lake [Bohns], *JPSP* 2008 (see EP006's sources): people underestimated by as much as 50% how often
   others agree. «لو توقعت إن 2 من 10…»: if the estimate is half the real rate, 2 in 10 becomes 4 in 10, the upper bound
   («ممكن… قريبة من 4»).

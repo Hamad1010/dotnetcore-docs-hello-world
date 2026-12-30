@@ -58,13 +58,14 @@ Web search only; links still marked "check" should be opened once before publish
 - Ford was an engineer with the Edison Illuminating Company in Detroit; his first car (the Quadricycle) ran on
   4 June 1896, built in the shed behind his house on Bagley Avenue
   ([The Henry Ford](https://www.thehenryford.org/collections/explore/sets/detail/henry-fords-first-car));
-  on 11 August 1896, at the convention of the Association of Edison Illuminating Companies, Oriental Hotel, Manhattan Beach,
+  in August 1896 (the day is not in the sources found, so nothing names it), at the convention of the Association of Edison Illuminating Companies, Oriental Hotel, Manhattan Beach,
   he met Edison at the banquet; Edison encouraged him to keep at it; Ford's own account (*Edison as I Know Him*) has the sketch
   and «Young man, that's the thing; you have it. Keep at it.»; Ford left the Edison company in 1899 and founded Ford Motor
   Company in 1903; a lifelong friendship:
   [The Henry Ford, the friendship](https://www.thehenryford.org/collections-and-research/digital-collections/expert-sets/101111/) ·
   [The Henry Ford, the hotel](https://www.thehenryford.org/collections/explore/artifact/166230) ·
-  [Fortnightly](https://www.fortnightly.com/node/24356) · [Edison as I Know Him](https://www.scribd.com/doc/127738506/Edison-as-I-Know-Him) (check).
+  [Fortnightly](https://www.fortnightly.com/node/24356) · [Edison as I Know Him](https://www.scribd.com/doc/127738506/Edison-as-I-Know-Him)
+  (30 Dec 2026: the hotel, the banquet and "Young man, that's the thing; you have it. Keep at it." confirmed by the first three).
   Ford's age: born 30 July 1863 → 33 in August 1896.
 - **Evidence:** Fiske, Cuddy and Glick, "Universal dimensions of social cognition: warmth and competence", *Trends in Cognitive
   Sciences* 11, 77–83, 2007: two universal dimensions, with warmth judged first (the "primacy of warmth"):

@@ -24,14 +24,19 @@ the links marked "check" before publishing. Riyal conversions use 3.75.
   No court record found, so we tell it as she and Buffett did and leave out who sued and the $1,400.
 - **Buffett's credentials.** On 28 August 2024 Berkshire Hathaway became the first US company outside tech worth $1 trillion:
   [NBC News](https://www.nbcnews.com/business/business-news/buffetts-berkshire-hathaway-hits-1-trillion-market-value-first-us-comp-rcna168601).
-- **The deal (1983).** Buffett walked in on his birthday, 30 August 1983, with a purchase proposal "just over a page"; she accepted
+- **The deal (1983).** Buffett walked in on his birthday, 30 August 1983, with a purchase proposal of 1¼ pages (the script: «طوله صفحة… وشوي»); she accepted
   it without changing a word, with no investment bankers or lawyers; "Though the company's financial statements were unaudited, I
   had no worries. Mrs. B simply told me what was what, and her word was good enough for me" (his 2013 letter):
   [Furniture Today](https://www.furnituretoday.com/business-news/warren-buffett-brags-about-nebraska-furniture-mart) ·
   [Home News Now](https://homenewsnow.com/?p=2145) ·
   [Washington Times / AP](https://m.washingtontimes.com/news/2014/mar/1/buffett-speaks-highlights-from-his-annual-letter/) ·
-  the letter itself: [berkshirehathaway.com](https://www.berkshirehathaway.com/letters/2013ltr.pdf) (check).
+  the letter itself: [berkshirehathaway.com](https://www.berkshirehathaway.com/letters/2013ltr.pdf) · [its copy](https://buffett-letters.com/en/02-letters/berkshire/2013-Shareholder-Letter)
+  (read through a search on 30 Dec 2026: the birthday, the 1¼ pages, "without changing a word", unaudited, 89 then and 103).
   Age: Aug 1983 − Dec 1893 = 89 → «عمرها 89 سنة». 2013 − 1983 = 30 → «بعد 30 سنة». 1983 − 1937 = 46 → «46 سنة».
+- **Since the recording (checked 30 Dec 2026):** Warren Buffett died on 1 December 2026, at 96:
+  [Berkshire Hathaway's announcement](https://www.businesswire.com/news/home/20261201817704/en/Berkshire-Hathaway-Announces-the-Passing-of-Warren-E.-Buffett-its-Chairman-Emeritus) ·
+  [CNBC](https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html).
+  The video speaks of him in the past and gives him no current title, so it stays; the description says it.
 - **The two questions.** He asked whether she owned the building and whether she owed any money; yes and no, and that was all he
   needed. He also said the purchase was made without any audit of the books or the inventory, "absolutely unheard of" in business:
   [Benzinga](https://benzinga.com/z/41629447) · [AOL](https://www.aol.com/articles/warren-buffett-bought-nebraska-furniture-233107796.html) ·
@@ -44,7 +49,7 @@ the links marked "check" before publishing. Riyal conversions use 3.75.
   sales floor seven days a week: [the 1983 letter (copy)](https://www.scribd.com/document/607532415/Chairman-s-Letter-1983) ·
   [Fortune classics, 1983](https://fortune.com/article/letters-from-chairman-buffett-fortune-classics-1983) ·
   [AOL](https://www.aol.com/news/warren-buffett-said-89-old-135144152.html) ·
-  the original: [berkshirehathaway.com](https://www.berkshirehathaway.com/letters/1983.html) (check).
+  the original: [berkshirehathaway.com](https://www.berkshirehathaway.com/letters/1983.html) (found 30 Dec 2026; the wording read in the copies).
 - **103.** She worked until she was 103: Wikipedia (Rose Blumkin) · BizNews above.
 - **Her motto**, "sell cheap, tell the truth, don't cheat nobody" (the wording varies a little):
   [Dallas News](https://dallasnews.com/business/retail/2015/04/09/blame-it-on-mrs-b) · Focus on the Family above.
@@ -108,7 +113,8 @@ the links marked "check" before publishing. Riyal conversions use 3.75.
 - **The verse.** Al-Isra 17:34, «وَأَوْفُوا بِالْعَهْدِ ۖ إِنَّ الْعَهْدَ كَانَ مَسْئُولًا»: [Quran.com](https://quran.com/17/34).
   Our explanation follows al-Tabari: keep the contracts you make with people, «والبيوع… والإجارات، وغير ذلك من العقود», and
   «إن الله جلّ ثناؤه سائلٌ ناقضَ العهد عن نقضه إياه»:
-  [Tafsir al-Tabari, 17:34](https://quran.ksu.edu.sa/tafseer/tabary/sura17-aya34.html) (check).
+  [Tafsir al-Tabari, 17:34](https://quran.ksu.edu.sa/tafseer/tabary/sura17-aya34.html) (confirmed 30 Dec 2026: contracts between
+  people, sales and leases among them, and God asks whoever breaks a covenant about it; Ibn Kathir says the same of contracts).
 - **The hadith.** Sahih al-Bukhari 2079: «الْبَيِّعَانِ بِالْخِيَارِ مَا لَمْ يَتَفَرَّقَا… فَإِنْ صَدَقَا وَبَيَّنَا بُورِكَ لَهُمَا فِي
   بَيْعِهِمَا، وَإِنْ كَتَمَا وَكَذَبَا مُحِقَتْ بَرَكَةُ بَيْعِهِمَا»: [Sunnah.com](https://sunnah.com/bukhari:2079). We quote its second
   half, which stands on its own, and say «رواه البخاري». «صدقا» (in the description and the price) and «بيّنا» (showed any
@@ -118,7 +124,7 @@ the links marked "check" before publishing. Riyal conversions use 3.75.
 
 ## 11 · Teaser (EP005)
 - **1955.** Abdul Latif Jameel, the Jeddah company, was appointed Toyota's distributor in Saudi Arabia in 1955 and placed an
-  initial order of four vehicles: [Abdul Latif Jameel](https://alj.com/en/?p=40232) (check) ·
+  initial order of four vehicles: [Abdul Latif Jameel, our story](https://alj.com/en/about/story) · [sixty years](https://alj.com/en/?p=40232) ·
   [GulfTalent company profile](https://www.gulftalent.com/companies/abdul-latif-jameel-automotive-company-ltd). Sources differ on
   whether the order or the appointment came first, so the script only says «نفس السنة». The Land Cruiser (BJ series) was among
   the first: [Arab News Japan](https://www.arabnews.jp/en/business/article_29519). Jeddah: [Wikipedia](https://en.wikipedia.org/wiki/Abdul_Latif_Jameel).

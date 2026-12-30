@@ -46,7 +46,9 @@ opened once before publishing.
   [DocuSign, the clause](https://www.docusign.co.uk/blog/clever-clause-made-microsoft/) ·
   [The Register](https://www.theregister.com/2011/07/27/ms_dos_turns_30/?page=2) ·
   [History of Information](https://historyofinformation.com/detail.php?entryid=126).
-  The IBM PC: August 1981; IBM-compatible clones followed (check).
+  The IBM PC: 12 August 1981; compatible machines followed, the Compaq Portable first (announced November 1982), with MS-DOS
+  licensed from Microsoft: [Computer History Museum](https://www.computerhistory.org/revolution/personal-computers/17/302) ·
+  [Tom's Hardware](https://www.tomshardware.com/desktops/pc-building/this-week-in-1982-compaq-announced-the-first-true-ibm-pc-clone-it-was-a-portable-too-as-long-as-you-were-comfortable-lugging-28-pounds).
 
 ## Door 4 · [مثال توضيحي] Reem, an events coordinator in Jeddah
 - An illustration, labelled on screen; Reem is a watercolor avatar.
@@ -80,7 +82,9 @@ opened once before publishing.
 
 ## Part 13 · وقفة
 - **The verse:** Hud 11:85 (Shu'ayb to his people) «وَلَا تَبْخَسُوا النَّاسَ أَشْيَاءَهُمْ» (also al-A'raf 7:85, ash-Shu'ara 26:183):
-  [Quran.com](https://quran.com/11/85). Meaning as in Ibn Kathir: do not reduce people's due in measure, weight or price (check).
+  [Quran.com](https://quran.com/11/85). Meaning as in Ibn Kathir: do not reduce people's due in measure, weight or price
+  (confirmed 30 Dec 2026: [Ibn Kathir, 11:85](https://e-quran.com/pages/tafseer/katheer/11/85.html), «نهاهم أولا عن نقص المكيال
+  والميزان إذا أعطوا الناس»; al-Tabari has «people's due» in measure, weight and other things).
 - **The hadith:** Sahih al-Bukhari 2076 (Jabir): «رَحِمَ اللَّهُ رَجُلًا سَمْحًا إِذَا بَاعَ، وَإِذَا اشْتَرَى، وَإِذَا اقْتَضَى»:
   [Sunnah.com](https://sunnah.com/bukhari:2076).
 
