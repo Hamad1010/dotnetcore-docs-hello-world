@@ -79,7 +79,7 @@ Each episode mixes the five audiences, so every viewer hears a story that is the
 
 | # | Category | The conversation | Opening story (real) | Psychology and evidence to verify |
 |---|---|---|---|---|
-| S2E1 | **السؤال** | asking the right question, and asking for advice | Chris Gardner's two questions to the man in the red Ferrari (promised in EP005's teaser) | asking for advice raises how competent you look (Brooks, Gino and Schweitzer, 2015); follow-up questions raise liking (Huang et al., 2017) |
+| S2E1 | **السؤال** | asking the right question, and asking for advice | Chris Gardner's two questions to the man in the red Ferrari (promised in EP005's teaser) | asking for advice doesn't make you look weak (Brooks, Gino and Schweitzer, 2015: you look more able; Heursen, Friess and Chugunova, 2023: no better, no worse); follow-up questions raise liking (Huang et al., 2017) |
 | S2E2 | **الانطباع** | the first minutes with someone above you | to choose from documented first-meeting stories | faces are judged in about a tenth of a second (Willis and Todorov, 2006); the liking gap (Boothby et al., 2018) |
 | S2E3 | **التفاوض** | the conversation that makes a deal | to choose (a documented negotiation) | the first number anchors the deal (Galinsky and Mussweiler, 2001); naming emotions calms them (Lieberman et al., 2007); a reason with a request («لأن…», Langer, 1978) |
 | S2E4 | **الوصل** | introducing people and becoming the bridge | to choose (a documented connector) | people who bridge separate groups have better ideas and are paid more (Burt, 2004); reciprocity |

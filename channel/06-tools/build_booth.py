@@ -62,7 +62,7 @@ def spoken(line):
 def draft(ep):
     text = open(os.path.join(CHANNEL, '03-episodes', ep, 'script-draft.md'), encoding='utf-8').read()
     head = re.match(r'# (EP\d+) · (.+)', text)
-    version = re.search(r'Draft (v\d+)', text).group(1)
+    version = re.search(r'Draft (v\d+(?:\.\d+)?)', text).group(1)
     parts = []
     for n, block in enumerate(re.split(r'^## ', text, flags=re.M)[1:], 1):
         title, _, body = block.partition('\n')
@@ -118,7 +118,7 @@ def episode(ep, force):
     _, title, kicker = re.match(r'(الملف \d+): (.+?) · (.+)', d['title']).groups()
     scenes = [{'id': p['id'], 'type': 'sketch', 'chapter': p['title'], **({'quiet': True} if p['id'] == 'faith' else {}),
                'narration': spoken(' '.join(read(p)))} for p in d['parts']]
-    json.dump({'id': ep, 'lesson': row['lesson'], 'season': int(row['season']), 'status': 'scripted', 'framework': 'v7.2',
+    json.dump({'id': ep, 'lesson': row['lesson'], 'season': int(row['season']), 'status': 'scripted', 'framework': 'v7.3',
                'note': f"From script-draft.md {d['version']} (06-tools/build_booth.py --json). The pages are drawn after the recording, on the owner's own words (storyboard.py, as in EP006-trial).",
                'title': title, 'kicker': kicker, 'look': 'sketchbook', 'sfx': 'sketch', 'scenes': scenes},
               open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)

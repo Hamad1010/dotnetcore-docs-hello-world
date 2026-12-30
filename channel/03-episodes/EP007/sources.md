@@ -15,7 +15,9 @@ Web search only; links still marked "check" should be opened once before publish
   from Schiffman, *Sensation and Perception*, 2001), so a tenth of a second is about the shortest blink.
 - «عشرة أضعاف» = $40 ÷ $4.
 
-## Door 1 · Jack Ma's six minutes with Masayoshi Son (2000)
+## Door 1 · Jack Ma's six minutes with Masayoshi Son
+- **No year for the meeting (30 Dec 2026):** the investment is dated January 2000, the meeting October 1999 or 2000, depending on
+  the source, so the script says «قبل أكثر من 25 سنة» and, after 1999, «وبعدها بشهور» (EP006's teaser lost its year the same day).
 - Jack Ma failed the university entrance exam twice and got in on the third try
   ([Entrepreneur](https://entrepreneur.com/leadership/how-jack-ma-overcame-his-7-biggest-failures/275969)); taught English from 1988 to 1993 at what is now
   Hangzhou Dianzi University for about $12 a month; applied for many jobs, including KFC, where 23 of 24 applicants were hired
@@ -81,7 +83,9 @@ Web search only; links still marked "check" should be opened once before publish
   living room; it was shortened to Airbnb in 2009:
   [Fast Company](https://www.fastcompany.com/1792024/starred-email-launched-airbnb) · [Newsweek](https://www.newsweek.com/an-80-idea-changed-travel-forever-12283773).
   The boxes were themed on the 2008 US election; the script and the screen leave the theme out (no politics, CLAUDE.md rule 6).
-- **Evidence:** Barrick, Swider and Stewart, "Initial Evaluations in the Interview", *Journal of Applied Psychology* 95(6),
+- **Evidence:** Barrick and Swider (Texas A&M) and Stewart (Iowa) → «جامعتين في أمريكا، في تكساس وأيوا» (v3 said Iowa alone; and
+  «مقابلات توظيف», without «حقيقية»: the first interviews may have been practice ones, this session could not open the paper),
+  "Initial Evaluations in the Interview", *Journal of Applied Psychology* 95(6),
   1163–1172, 2010: impressions in the rapport-building minutes of structured interviews related to the end-of-interview ratings
   (r = .42) and to internship offers (r = .22), and included early judgments of competence beyond liking:
   [PubMed](https://pubmed.ncbi.nlm.nih.gov/20718533/) · [University of Iowa](https://iro.uiowa.edu/esploro/outputs/journalArticle/Initial-Evaluations-in-the-Interview-Relationships/9984380442802771) ·

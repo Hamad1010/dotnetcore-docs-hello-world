@@ -36,6 +36,11 @@ Follow `CLAUDE.md` (repo root) rules exactly, and the **current version** of the
 - Check `channel/02-lessons/story-bank.csv`: don't reuse a story used in the last 20 episodes (a 1–2 sentence
   callback is fine).
 - Note every disagreement between sources; use the safer wording.
+- **Every study: what came after it (framework v7.3 §5):** search its name with "replication" and with "retraction", and see
+  whether its authors' data is in question elsewhere (the Many Co-Authors project reviews Francesca Gino's papers). It did not hold up → drop it. It is
+  disputed → tell it with the study that disagrees, or drop it. Write what you found in `sources.md`.
+- **Every detail a film made famous** (a night, a day, a sum): check it in the news of the time. The film about Chris Gardner
+  shows one night in jail; the AP says ten days, and the script had copied the film.
 
 ## 2b. The YouTube agent, from the script to the publish (the owner's rule, Nov 2026)
 The `youtube-agent` plugin (project settings; its skills are `/yt-*`; read each SKILL.md before using it) runs at
@@ -84,7 +89,8 @@ framework: our facts, our dialect, our structure win where they differ.
 - **In the owner's own way of explaining (v7.2 §3.22, the owner's request of 29 Dec 2026):** past tense with «كان / صار», breaths
   of 5–6 words (a comma inside a breath, «…» only at a real stop), their words («رجّال», «ما عنده بيت»), one named feeling per
   story. Under each part, not read: `> **وسّعها:**` two to four true facts from `sources.md` to explain with, and
-  `> **انتبه:**` what is easy to say wrong. The same sentence shape at most twice an episode.
+  `> **انتبه:**` what is easy to say wrong. The same sentence shape at most twice an episode. From EP006's recording (v7.3): «نفع»
+  for "it worked", a short question before an explanation, and a hard foreign name said once, with its syllables under «انتبه».
 - Run `python3 06-tools/draft_length.py EP00N` (it warns below the framework's minimum) and the framework checklist (§5).
 - Send the draft to the owner and **wait for approval**. When the format or the look changes, the owner records
   part A (the first ~2 minutes) first and you render only that for approval.
@@ -112,6 +118,7 @@ cd channel/04-studio && (test -d node_modules || npm install)
 export REMOTION_BROWSER=${REMOTION_BROWSER:-$(find /opt/pw-browsers \( -name headless_shell -o -name chrome-headless-shell \) -type f 2>/dev/null | head -1)}
 npm run preview -- EP00N      # then LOOK at 3–4 frames: the hook cards, the comparison, a stats scene
 npm run layout -- EP00N       # text on top of text, cut by its card or off the screen (20 s): must say ✓ before every full render
+node scripts/render.mjs EP00N --pages=hook,door2   # sketch episodes: only these pages' pictures; the full render uses them again
 ```
 Fix any overflow/wrapping by shortening text (not by shrinking fonts).
 

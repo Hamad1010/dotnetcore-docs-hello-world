@@ -1,6 +1,6 @@
 # 11 · Video framework: how every long video is built
 
-**Current version: v7.2** (29 Dec 2026): season 2 (EP006 on) is built as in §2b and told as in §3.19–§3.21 (the delivery of
+**Current version: v7.3** (30 Dec 2026): season 2 (EP006 on) is built as in §2b and told as in §3.19–§3.21 (the delivery of
 the owner's favourite creators, the owner's own words kept; no presenter: §3.20 is parked), in the `sketchbook` look (§6); its
 publish kit has 30 titles and 3 thumbnail prompts (§3.13). Season 1 (EP001–EP005) keeps v5.5.
 This file is the only place where the structure of a long video is defined.
@@ -373,6 +373,11 @@ cleaning does the rest.
 - **What still limits it is the recorder:** a 20-second test in its best setting, with noise reduction off, shows at once
   whether the top is there (`python3 06-tools/premium_voice.py <file> <out.wav>` says «the recording has its own air»).
 
+- **Cuts made by hand (v7.3):** when a fact has to leave the recording, `audio/cuts.json` takes it out by its words
+  (`{"find", "cut"}`), by its times (`{"drop": [from, to]}`), or silences a breath and keeps its time (`{"mute": [from, to]}`).
+  Every join is looked at (a sound picture around the cut) and heard before the render: no trace of the word that left, no
+  pause that sounds like an edit.
+
 ### 3.18 Dialogues (new in v5.1)
 When the episode's skill happens in a conversation (asking people, offering, pricing, answering a customer, negotiating),
 show it as a short dialogue of 2–6 lines: two voices, Saudi names and places, what is said, and what changes because of it.
@@ -412,13 +417,13 @@ episode has a presenter, and drafts carry no presenter notes. The drawings stay 
 `npm run presenters`) only in case the owner asks for them again; don't propose them.
 
 ### 3.21 The owner's own words (new in v7)
-The script is the backbone; the owner talks more than it when he records, and that is welcome. The cleaner keeps his
+The script is the backbone; the owner talks more than it when they record, and that is welcome. The cleaner keeps their
 extra words in the audio; `06-tools/adopt_extras.py EP00N --write` then adds every passage of 3+ words to its scene's
 narration (so it is captioned and timed), `clean_recording.py EP00N --marks` gives its words their marks, and each
-passage gets its own moment, designed like any other (§3.14). Every added passage is read first: his own stories need no
+passage gets its own moment, designed like any other (§3.14). Every added passage is read first: their own stories need no
 source; a new fact, number or name is checked like any other (rule 1), and one that can't be checked is cut in
-`audio/cuts.json` with his agreement. Drafts mark two or three ⟪مساحتك⟫ places where a story of his fits; he may skip
-them or talk anywhere else.
+`audio/cuts.json` with their agreement. Drafts mark two or three ⟪مساحتك⟫ places where a story of theirs fits; they may skip
+them or talk anywhere else (in EP006 they skipped every one: a part must read well without its slot).
 
 ### 3.22 How the owner explains (new in v7.2: measured, not guessed)
 The owner recorded a trial of EP006 on 29 Dec 2026 and said it plainly: they follow the script's map and explain more, in
@@ -450,6 +455,22 @@ Measured on the trial (232 words of script, 256 said, 77% of them the script's),
 - **One script, one file.** The owner recorded the trial from an older `script.md`. From EP006 there is no `script.md`: the
   Booth and `episode.json` are filled from `script-draft.md` by `06-tools/build_booth.py`, so there is never a second version
   to read from. The Booth holds the next episode to record and the drafts after it.
+- **What the full recording of EP006 added (v7.3, 30 Dec 2026):** 2,242 words of script, 2,519 said, 82% of them the script's,
+  6.0 words a breath, 168 words a minute while speaking.
+
+  | What they do | The script said | They said |
+  |---|---|---|
+  | Their word for "it worked" | «طيب، ليش اشتغل؟» · «ليش يشتغلون؟» | «طيب ليش نفع هالسؤال؟» · «ليش ينفعون؟» |
+  | Ask themselves a short question, then explain | «… عندها مشكلة.» · «وش هم؟» | «… عندها مشكلة. إيش هذي المشكلة؟» · «وش هم السؤالين؟» |
+  | Say the reaction out loud, after a number | «يترك قرابة 20 عشان يتكلم عن نفسه.» | «… إنت متخيل؟» · «لهالدرجة وصل الموضوع» · «تخيلوا» |
+  | Finish the contrast as a sentence | «كريس لا…» · «براندون لأ.» | «كريس ما سوّى زي كذا.» |
+  | Round off a line | «حاضر» · «سؤال واحد» · «لما نوصلها» | «حاضر، أبشر» · «سؤال واحد بس» · «لما نوصلها إن شاء الله» |
+
+  Drafts carry these where they fit, a few times an episode, never in every line: the owner adds the rest while talking.
+- **Foreign names cost the most retakes** (Smithsonian took four tries; Stanton, Gardner and Wharton two each). So a hard name is
+  said once, its syllables written under «انتبه» («ما-سا-يو-شي سون»), then the short one («سون»); a name the story can do
+  without stays on the screen only; a country is easier than a university («جامعة ألمانية»). «دراجات» came easier than «سياكل».
+- **After a slip they say the whole sentence again.** That is the best way to do it: the cleaner keeps the last one.
 - **After every recording,** compare it with its script the same way (`06-tools/how_said.py EP00N`; it matches words exactly, so
   its share is lower than the 77% above, 66% on the trial, and its pace leaves the pauses out, 177 words a minute), add what is new to
   this table, and carry it into the scripts not recorded yet.
@@ -497,7 +518,10 @@ Measured on the trial (232 words of script, 256 said, 77% of them the script's),
 - [ ] Nothing from private sources (`CLAUDE.md` rule 2).
 
 - [ ] Season 2 (v6): every story in the six beats; at least half real; every «وش لو…؟» fair; every study checked
-  (authors, year, where, how many people) and on an evidence card; the five audiences each have a story; the guide line
+  (authors, year, where, how many people) and on an evidence card; **and checked for what came after it (v7.3):** did
+  others repeat it, was it corrected or retracted, is the data of its authors in question elsewhere (search the study's name with
+  "replication" and "retraction"; the Many Co-Authors project reviews Francesca Gino's papers)? A study that did not hold up is
+  dropped; a disputed one is told with the study that disagrees beside it, or not at all; `sources.md` says what was found; the five audiences each have a story; the guide line
   honest (§2b).
 
 ## 6. Parts → video scenes (for the studio)
@@ -517,7 +541,18 @@ Measured on the trial (232 words of script, 256 said, 77% of them the script's),
 | the episode | from EP005 (v5.5): `"look": "aquarelle"`, `"motion": "rich"`, `"map": "mountain"` (EP004 keeps `"watercolor"`); the sounds and the background level come from `channel.json` |
 | the episode, v7 | from EP006: `"look": "sketchbook"`, `"sfx": "sketch"`, and every scene is `"type": "sketch"`: one page that draws itself (`04-studio/src/components/SketchPage.tsx`). What is drawn, where, and on which word is in the episode's `storyboard.py`, written with `06-tools/sketch/` (`artist.py`: graphite and watercolour; `drawings.py`: the library of drawings; `sounds.py`: pencil, brush, paper). Lines first, colour after, a little off the line; stick people act the story; coral explains, and one yellow marker follows the episode's thread (EP006: the question). The camera travels over the page; pages slide along to the left, or the camera goes through a door's light. `check_cues.py` checks every word a drawing waits for, `npm run layout` the lettering. No presenter, no photo of a woman; a public-domain photo may be taped to the page |
 
+**Pages are rendered one by one (v7.3).** An episode made of `sketch` scenes renders the sound once and every page to its own file
+(`out/parts/page-<scene>-….mp4`), then joins and masters them. A page nothing touched is used again, so a change in one page
+costs only that page; `node scripts/render.mjs EP00N --pages=hook,door2` renders just the pictures of those pages while others are
+still being drawn. A change in the studio's code, `channel.json` or `_assets/sketch` makes every page new.
+
 ## 7. Changelog
+
+- **v7.3 · 30 Dec 2026.** From the owner's full recording of EP006: more of their own way of explaining in §3.22 («نفع», the
+  short question before an explanation, the reaction after a number, hard names said once), carried into EP007–EP010. Every
+  study is now checked for what came after it (§5): EP006's 2015 study gets the 2023 one beside it, and EP005's networking study
+  was found not to hold up. A fact that has to leave a recording is cut out of it and every join is checked (§3.17). Pages are
+  rendered one by one (§6).
 
 - **v7.2 · 29 Dec 2026.** From the owner's trial recording of EP006: scripts come in the owner's own way of explaining,
   measured on the trial (§3.22), with true facts to expand on and slips to avoid under each part; `how_said.py` compares

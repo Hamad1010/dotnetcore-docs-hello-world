@@ -1,10 +1,11 @@
 # EP009 · الملف 09: سر الجسر · كن الجسر
 
-> **Draft v3 (29 Dec 2026): the one to record.** Written the way you explain, measured on EP006's trial (framework v7.2,
-> §3.22): longer breaths, «كان / صار», your words, a feeling in every story. The stories, numbers and sources are v2's,
-> all in [sources.md](sources.md). Three things are now more exact than v2: the two students were in Cheriton's department
-> (not his own), Hoffman's introduction is told instead of quoted (no source has his words), and no line says an
-> introduction always pays back.
+> **Draft v3.1 (30 Dec 2026): the one to record.** Written the way you explain, measured on your EP006 recording (framework
+> v7.3, §3.22). New since v3, all small: «نفع» where v3 had «اشتغل», a short
+> question before an explanation, and hard names said once (their syllables are under «انتبه»).
+> Three things to keep exact: the two students were in Cheriton's department (not his own), Hoffman's introduction is told
+> and not quoted (no source has his words), and no line says an introduction always pays back. Every story, number and
+> source: [sources.md](sources.md).
 > **Read it as a map:** say it your way and explain more. Your extra words are kept, captioned and drawn.
 > **Under each part, not read:** **وسّعها** = true facts you may use when you explain more. **انتبه** = what is easy to say wrong.
 > **Your space ⟪مساحتك⟫:** three places for a story of your own; tell it or skip it. **Nickname:** «يا صاحبي» (twice).
@@ -67,7 +68,7 @@
 في 1998 في جامعة ستانفورد، كان فيه أستاذ علوم حاسب اسمه ديفيد شيريتون.
 وكان في قسمه طالبين دكتوراه، لاري بيج وسيرجي برين… تتذكرونهم من الملف السابع؟ اللي كانوا يتجادلون طول الجولة.
 كانوا مسوين محرك بحث جديد، بس ما عندهم فلوس، ولا شركة.
-وشيريتون كان يعرف رجّال اسمه آندي بيكتولشايم، من مؤسسين شركة «صن مايكروسيستمز» للكمبيوترات.
+وشيريتون كان يعرف رجّال اسمه آندي بيكتولشايم، من مؤسسين شركة كمبيوترات كبيرة وقتها، اسمها «صن».
 وقبلها بثلاث سنين أسسوا هم الاثنين شركة صغيرة، وباعوها بعد سنة تقريبًا لشركة «سيسكو»، بقرابة 220 مليون دولار!
 يعني شيريتون عنده علاقة مع واحد عنده فلوس، وعينه على التقنية.
 ⟪the «وش لو…؟» fork⟫
@@ -88,7 +89,7 @@
 وكانوا متقدمين على غيرهم في الرواتب، والتقييمات، والترقيات.
 
 > **وسّعها:** شركتهم الأولى اسمها «جرانيت سيستمز»، تأسست في 1995 وانباعت في سبتمبر 1996 · لقاء الدرج كان في أغسطس 1998، وجوجل تسجلت بعده بشهر تقريبًا.
-> **انتبه:** لا تقول كم استثمر شيريتون (المصادر تختلف). وقل «طالبين من قسمه».
+> **انتبه:** الأسماء مرة وحدة على مهلك: ديفيد شيري-تون، وآندي بيك-تول-شايم، وبعدها «آندي» بس. ولا تقول كم استثمر شيريتون (المصادر تختلف). وقل «طالبين من قسمه».
 
 ## 4 · الباب الثاني: أغلى قرار
 
@@ -156,7 +157,7 @@
 واتصل على الكهربائي:
 ⟪بصوت حمد، على الجوال⟫
 «عندي زبون محترم في حي قريب منك، وعنده مشكلة في اللوحة… يناسبك؟»
-وافق، وحمد أرسل رسالة فيها الاثنين، بسطرين بس.
+قال له: «أبشر». وحمد أرسل رسالة فيها الاثنين، بسطرين بس.
 وبعد شهر الكهربائي هو اللي اتصل على حمد: «عندي زبون يبي سباك».
 وصار كل واحد يجيب للثاني شغل.
 يا حمد… ليش تتعب نفسك في شغل مو شغلك؟
@@ -209,7 +210,7 @@
 وقل ليش لازم يتعارفون، بجملة وحدة.
 وبعدها اطلع من النص، وخلهم يكملون.
 وشكل الرسالة بوريكم إياه بعد شوي.
-ومتى ما يشتغل أبد؟ لما تعرّف بدون ما تستأذن، أو تعرّف على شخص ما تثق فيه.
+ومتى ما ينفع أبد؟ لما تعرّف بدون ما تستأذن، أو تعرّف على شخص ما تثق فيه.
 لأنك في كل تعريف تحط اسمك أنت في النص.
 وما أقول لك إن كل تعريف بيرجع لك بشي. فيه تعريفات ما يرجع منها شي أبد، وتبقى سويت خير في اثنين.
 

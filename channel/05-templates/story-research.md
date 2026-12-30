@@ -6,6 +6,8 @@ A story qualifies only if **all** boxes are ticked.
 - [ ] **Teaches this lesson:** in one sentence, how does the story prove the lesson? (If it needs two sentences, pick another story.)
 - [ ] **Has numbers:** a year + at least one striking figure (money, time, distance, people, percentage).
 - [ ] **Numbers match the source exactly.** If sources disagree → use the safer wording ("about…", "more than…") or drop the number. Note it under "Disputed" in `sources.md`.
+- [ ] **Studies still stand:** searched the study's name with "replication" and "retraction" (and Many Co-Authors for Francesca Gino's papers). Did not hold up → drop it; disputed → show the other study beside it.
+- [ ] **Not from the film:** a detail made famous by a film (a night, a day, a sum) is checked in the news of the time.
 - [ ] **Quotes:** exact only if the source quotes it; otherwise paraphrase ("قال إنه ما يستاهل يفوز كذا").
 - [ ] **Diversity:** adds a new country/continent/topic to the episode's mix.
 - [ ] **Safe:** no politics, no sectarian angle, no mocking any culture, no private individuals, no graphic details.

@@ -23,7 +23,8 @@ Read [`channel/00-START-HERE.md`](channel/00-START-HERE.md) first. It is the map
 
 ## Non-negotiable rules
 
-1. **Every story and number is real and verified.** Each needs ≥1 reputable source in `sources.md` (news outlet, official site, paper, Wikipedia + its primary citation). Numbers must match the source. If a fact is disputed, use the safer wording ("أقل من خمس سنين") or drop it. Never invent people, quotes or numbers. A "near-real" example must be labeled on screen as an illustration (مثال توضيحي).
+1. **Every story and number is real and verified.** Each needs ≥1 reputable source in `sources.md` (news outlet, official site, paper, Wikipedia + its primary citation). Numbers must match the source. If a fact is disputed, use the safer wording ("أقل من خمس سنين") or drop it. A study is also checked for what came after it (repeats, corrections, retractions; framework v7.3 §5), and a detail a
+film made famous is checked in the news of the time. Never invent people, quotes or numbers. A "near-real" example must be labeled on screen as an illustration (مثال توضيحي).
 2. **Private sources stay private.** The trainers' transcripts and everything derived from them (lesson extracts, course lists, lesson maps) live only in git-ignored `channel/02-lessons/sources/` and on the owner's computer. Never commit, upload, quote or publish them. Never name the trainers or their attendees in anything public. The lesson ideas are a syllabus: our titles, order, stories, examples, exercises and wording are original. Never copy sentences, examples or numbered lists from them. No course names, ids or refs in committed files.
 3. **Language and delivery:** simple Saudi white dialect a 12-year-old understands, written for the owner to say *to people in front of them* with conviction (إبهار): short punchy sentences, real questions, pauses (…), concrete numbers. No academic words without an instant simple explanation. Numbers in narration use `{display|spoken}` (e.g. `{2009|ألفين وتسعة}`) so captions show digits and the voice reads words. How to tell it (step by step, with questions to the viewer, touchable numbers): the video framework, rule 5.
    Talk like you're talking to a friend: every draft goes through the `humanizer` skill (`.claude/skills/humanizer`)
@@ -32,9 +33,9 @@ Read [`channel/00-START-HERE.md`](channel/00-START-HERE.md) first. It is the map
    creators the owner loves (framework v7 §3.19: a friend's name for the viewer, the viewer's own feeling first, the
    honest detour, acted lines, plain verdicts, a live demonstration, a short thank-you), never copying their content;
    and what the owner says beyond the script is kept, captioned and drawn (§3.21, `06-tools/adopt_extras.py`).
-   **The script comes in the owner's own way of explaining** (the owner's request, 29 Dec 2026; measured on the EP006 trial,
-   framework v7.2 §3.22): past tense with «كان / صار», breaths of 5–6 words, their words, a named feeling in every story, and
-   under each part true facts to expand on («وسّعها») and what is easy to say wrong («انتبه»). Every new recording is compared
+   **The script comes in the owner's own way of explaining** (the owner's request, 29 Dec 2026; measured on the EP006 trial and
+   recording, framework v7.3 §3.22): past tense with «كان / صار», breaths of 5–6 words, their words, a named feeling in every story, and
+   under each part true facts to expand on («وسّعها») and what is easy to say wrong («انتبه», with the syllables of a hard foreign name, said once). Every new recording is compared
    with its script (`06-tools/how_said.py`) and what is new goes into the scripts not recorded yet.
 4. **One lesson per video, always tied to business.** Every point ends in a business result. Include at least one "small move, big impact" detail (a word, a habit, a gesture people overlook). Where it fits, use the owner's favourite angles: leverage (10x, 25x), scaling and alignment with other people and things, comparing people or things to find golden opportunities, connections that pay off years later, and the 1% a day that compounds.
 5. **Format: the video framework.** Every long video follows the current version of [`channel/01-plan/11-video-framework.md`](channel/01-plan/11-video-framework.md): the parts and their order, how to tell the story, touchable numbers, opening and closing loops, quotes with credentials, risks and mitigations. It is the only place the structure is defined (versioned, with a changelog): read it before writing a script, and change the structure only there. **Length** is set there too (at least 8:00 since v3: YouTube allows mid-roll ads from 8 minutes). The lesson order can change as well: lesson ids stay, episode numbers follow publication order (framework §0). Stories depend on the topic (no fixed count); vary countries and industries, and include an Arab/Gulf example when a verified one exists.
@@ -45,7 +46,9 @@ Read [`channel/00-START-HERE.md`](channel/00-START-HERE.md) first. It is the map
    **From EP006 the look is `sketchbook`** (the owner's blend of four styles of the `lemo-opuscar` plugin, 17 Nov 2026:
    Watercolor Brush, Tablet Sketch Explainer, Stick-figure Explainer, Sketchnote): one notebook page per part that draws
    itself on the owner's words (`src/components/SketchPage.tsx`), from the episode's `storyboard.py`, written with
-   `06-tools/sketch/`; `03-episodes/EP006-trial/` is the example (sent for approval on 30 Dec 2026). **No
+   `06-tools/sketch/` (`artist.py` draws and paints, `drawings.py` and `library.py` hold the drawings, `parts.py` lays out a page in
+   cells); `03-episodes/EP006/storyboard.py` is the full example (the look went ahead on 30 Dec 2026: "proceed the full
+   rendering"). **No
    presenter on screen:** the owner turned the idea down on 18 Nov 2026 (framework v7 §3.20 is parked; don't propose it
    again unless they ask). The plugin's code is MIT but its written guides are CC BY-NC:
    read and follow them, never commit them or a copy (the repo is public). A foreign name or place shows on screen in Arabic and
@@ -83,11 +86,14 @@ python3 ../06-tools/clean_recording.py EP00N <recording>  # cuts, cleans, levels
 python3 ../06-tools/how_said.py EP00N                     # what they said against what was written (framework §3.22)
 python3 ../06-tools/adopt_extras.py EP00N --write         # what the owner said beyond the script → the narration
 python3 ../06-tools/clean_recording.py EP00N --marks      # marks for those words too
+#    a fact that must leave the recording: audio/cuts.json ({"find","cut"}, {"drop":[a,b]}, {"mute":[a,b]}), then listen to every join
 # 3) draw the pages on the owner's words: 03-episodes/EP00N/storyboard.py (06-tools/sketch/, example: EP006-trial)
 python3 ../06-tools/check_cues.py EP00N    # every moment's word is in the narration (run again after any script change)
 npm run preview -- EP00N                   # still frames in out/preview/ → look at them
 npm run layout -- EP00N                    # text on top of text, cut by its card or off the screen (20 s; before every render)
 npm run render -- EP00N                    # mp4 + subtitles.ar.srt + chapters.txt
+node scripts/render.mjs EP00N --pages=hook,door2   # sketch episodes: only these pages' pictures (out/parts/); the full render
+#    renders the pages that changed, uses the others again, and joins them. Changing src/, channel.json or _assets/sketch renews them all
 npm run render -- EP00N --captions         # only the captions and chapters (works from sync/ after a reset)
 npm run render -- EP00N --from=420 --until=480   # a 60-second window, to test a change (rule 9)
 ```

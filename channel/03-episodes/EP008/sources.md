@@ -32,6 +32,12 @@ opened once before publishing.
   [Columbia Business School](https://business.columbia.edu/press-release/cbs-press-releases/new-research-shows-asking-precise-not-round-number-during) ·
   [PON Harvard](https://www.pon.harvard.edu/daily/dealmaking-daily/forming-first-offers-take-precision-account-nb/?amp).
   The 4,850 / 5,000 pair is our example, not the study's numbers.
+- **Do they hold up? (checked 30 Dec 2026):** the first-offer effect was found again in a meta-analysis of simulated negotiations:
+  Orr and Guthrie, *Ohio State Journal on Dispute Resolution* 21, 597 ([Vanderbilt](https://ir.vanderbilt.edu/handle/1803/7415)). The
+  precise number has a limit, now in «وسّعها»: in five experiments with 1,320 experts and amateurs, more precision kept helping
+  with amateurs, but too much of it backfired with experts, unless it came with a convincing reason: Loschelder, Friese,
+  Schaerer and Galinsky, "The Too-Much-Precision Effect", *Psychological Science* 27(12), 1573–1587, 2016
+  ([APS](https://www.psychologicalscience.org/news/releases/384961-42-for-a-house-when-precise-bids-work-and-when-they-backfire.html)).
 
 ## Door 3 · Microsoft, IBM and the one clause (1980–1981)
 - IBM needed an operating system for its first PC; Microsoft licensed 86-DOS from Seattle Computer Products ($25,000, December
