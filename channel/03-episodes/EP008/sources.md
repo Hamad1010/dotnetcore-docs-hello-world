@@ -1,6 +1,7 @@
 # EP008 · الملف 08: سر الصفقة · Sources
 
-Checked 10 Nov 2026 for the v6 draft. Web search only; links marked "check" should be opened once before publishing.
+Checked 10 Nov 2026 for the v6 draft, and again on 30 Dec 2026 for v3. Web search only; links still marked "check" should be
+opened once before publishing.
 
 ## Door 1 · George Lucas and the Star Wars rights
 - After *American Graffiti* (1973) Lucas could ask Fox for a higher fee; instead of a raise of about $500,000 he took sequel and
@@ -11,7 +12,9 @@ Checked 10 Nov 2026 for the v6 draft. Web search only; links marked "check" shou
   [No Film School](https://nofilmschool.com/george-lucas-star-wars-rights-gamble) ·
   [SlashFilm](https://www.slashfilm.com/2181632/star-wars-business-decision-toy-rights-changed-hollywood/).
   Merchandise: «تُقدّر بأكثر من 20 مليار دولار» is consumer sales over the decades, not Lucas's income (as the sources warn).
-  Disney bought Lucasfilm in 2012 for $4.05 billion → «بأكثر من 4 مليار دولار» (check: Disney's press release, 30 Oct 2012).
+  Disney bought Lucasfilm in 2012 for $4.05 billion → «بأكثر من 4 مليار دولار»:
+  [Disney's press release, 30 Oct 2012](https://thewaltdisneycompany.com/?p=1653). Lucas's line to the studio is a paraphrase
+  («ما معناه»), not a quote.
 - **Evidence:** Thompson and Hrebec (Northwestern), "Lose-lose agreements in interdependent decision making", *Psychological
   Bulletin* 120(3), 369–409, 1996: a meta-analysis of 32 experiments; negotiators often fail to see compatible interests and
   settle on outcomes worse for both:
@@ -49,7 +52,9 @@ Checked 10 Nov 2026 for the v6 draft. Web search only; links marked "check" shou
   [on the replications](https://statmodeling.stat.columbia.edu/2024/03/06/mindlessness-in-the-interpretation-of-a-study-on-mindlessness/).
 
 ## Door 5 · J. K. Rowling's agent and the split rights
-- Rowling taught English in Portugal before returning to Scotland as a single mother on a small income (check); her agent,
+- Rowling taught English in Portugal and moved to Edinburgh in 1993 with her baby daughter; her first book was turned down by
+  a dozen publishers ([her own FAQ](https://www.jkrowling.com/faqs/) ·
+  [Biography](https://www.biography.com/authors-writers/jk-rowling-harry-potter-author-rags-to-riches-billionaire)); her agent,
   Christopher Little, sold the UK rights of the first Harry Potter book to Bloomsbury for £2,500 (1996), and the US rights were
   auctioned separately and won by Scholastic in 1997 for about $105,000 («بأكثر من 100 ألف دولار»):
   [NPR](https://www.npr.org/2007/07/14/11935611/potter-publisher-predicted-literary-magic) ·

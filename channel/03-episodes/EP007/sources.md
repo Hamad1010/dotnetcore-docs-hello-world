@@ -1,6 +1,7 @@
 # EP007 · الملف 07: سر الانطباع · Sources
 
-Checked 10 Nov 2026 for the v6 draft. Web search only; links marked "check" should be opened once before publishing.
+Checked 10 Nov 2026 for the v6 draft, and again on 30 Dec 2026 for v3 (the «وسّعها» notes and the items that said "check").
+Web search only; links still marked "check" should be opened once before publishing.
 
 ## Part 2 · The "7-38-55" rule (added 18 Nov 2026, draft v2)
 - The rule ("7% words, 38% tone of voice, 55% body language") comes from two 1967 studies by Albert Mehrabian (with
@@ -15,13 +16,21 @@ Checked 10 Nov 2026 for the v6 draft. Web search only; links marked "check" shou
 - «عشرة أضعاف» = $40 ÷ $4.
 
 ## Door 1 · Jack Ma's six minutes with Masayoshi Son (2000)
-- Jack Ma failed the university entrance exam twice before passing (check); taught English from 1988 to 1993 at what is now
+- Jack Ma failed the university entrance exam twice and got in on the third try
+  ([Entrepreneur](https://entrepreneur.com/leadership/how-jack-ma-overcame-his-7-biggest-failures/275969)); taught English from 1988 to 1993 at what is now
   Hangzhou Dianzi University for about $12 a month; applied for many jobs, including KFC, where 23 of 24 applicants were hired
   and he was not (his own account to Charlie Rose); founded Alibaba in 1999 in his apartment with friends:
   [Business Insider](https://www.businessinsider.in/thelife/the-unbelievable-and-inspiring-life-story-of-alibaba-founder-jack-ma-the-richest-man-in-china/slidelist/57430193.cms/The) ·
   [Entrepreneur](https://www.entrepreneur.com/slideshow/300854) · [Gulf News](https://www.pressreader.com/uae/gulf-news/20180910/281595241422996).
-- The meeting: in Ma's 2008 speech it lasted six minutes; after about five minutes Son extended it; Son offered more (reported
-  as $40 or $50 million) and Ma declined it as too large; they settled on $20 million. Years later SoftBank's stake was worth
+- The meeting: in Ma's 2008 speech it lasted six minutes; after five minutes of listening Son extended it and ended up
+  investing ([CNBC / Reuters](https://www.cnbc.com/2014/08/27/mega-ipo-to-rekindle-the-bromance-behind-alibabas-rise.html)). Ma's own
+  words: "After five or six minutes, he began to like me and I began to like him", and that he was not even wearing a suit
+  ([Open magazine](https://openthemagazine.com/business/from-jack-ma-to-robot-ma-masayoshi-sons-next-mammoth-bet-is-humanoid); also in
+  Duncan Clark, *Alibaba: The House That Jack Ma Built*) → «ارتاح لي… وارتحت له». Son's own words: five minutes listening to Ma
+  and five minutes convincing him to accept his money
+  ([Asiae](https://www.asiae.co.kr/en/article/2022090208310122331)). No source has Son interrupting with "I want to invest", so v3 no
+  longer says it (corrected 30 Dec 2026). Son first offered $50 million and Ma declined it as too large
+  ([Reuters, 2019](https://news.yahoo.com/softbanks-son-sticks-gut-led-092330204.html)); they settled on $20 million. Years later SoftBank's stake was worth
   tens of billions (≈$135 billion at one point, per Reuters):
   [Business Standard / Reuters](https://www.business-standard.com/article/reuters/mega-ipo-to-rekindle-the-bromance-behind-alibaba-s-rise-114082800064_1.html) ·
   [TechNode](https://technode.com/2015/01/23/alibabas-biggest-stockholder-invested-company-1999/) ·
@@ -44,7 +53,9 @@ Checked 10 Nov 2026 for the v6 draft. Web search only; links marked "check" shou
   Nalini Ambady and Robert Rosenthal → «باحثين من جامعة هارفارد».
 
 ## Door 3 · Henry Ford's dinner with Thomas Edison (1896)
-- Ford was an engineer with the Edison Illuminating Company in Detroit; his first car (the Quadricycle) ran in 1896 (check);
+- Ford was an engineer with the Edison Illuminating Company in Detroit; his first car (the Quadricycle) ran on
+  4 June 1896, built in the shed behind his house on Bagley Avenue
+  ([The Henry Ford](https://www.thehenryford.org/collections/explore/sets/detail/henry-fords-first-car));
   on 11 August 1896, at the convention of the Association of Edison Illuminating Companies, Oriental Hotel, Manhattan Beach,
   he met Edison at the banquet; Edison encouraged him to keep at it; Ford's own account (*Edison as I Know Him*) has the sketch
   and «Young man, that's the thing; you have it. Keep at it.»; Ford left the Edison company in 1899 and founded Ford Motor
@@ -66,6 +77,9 @@ Checked 10 Nov 2026 for the v6 draft. Web search only; links marked "check" shou
   [CNBC](https://www.cnbc.com/2023/04/18/airbnb-ceo-says-he-wooed-first-investors-with-boxes-of-cereal.html) ·
   [Fortune](https://dc.fortune.com/2023/04/19/airbnb-ceo-cereal-box-investors-changed-everything-billion-dollar-company) ·
   [Business Insider](https://www.businessinsider.in/how-a-box-of-cereal-and-acting-like-a-cockroach-helped-airbnb-become-a-billion-dollar-business/articleshow/21270791.cms).
+  **The name** (for «وسّعها»): in September 2007 Joe Gebbia e-mailed Brian Chesky the idea of "airbed & breakfast" for their
+  living room; it was shortened to Airbnb in 2009:
+  [Fast Company](https://www.fastcompany.com/1792024/starred-email-launched-airbnb) · [Newsweek](https://www.newsweek.com/an-80-idea-changed-travel-forever-12283773).
   The boxes were themed on the 2008 US election; the script and the screen leave the theme out (no politics, CLAUDE.md rule 6).
 - **Evidence:** Barrick, Swider and Stewart, "Initial Evaluations in the Interview", *Journal of Applied Psychology* 95(6),
   1163–1172, 2010: impressions in the rapport-building minutes of structured interviews related to the end-of-interview ratings
@@ -79,7 +93,8 @@ Checked 10 Nov 2026 for the v6 draft. Web search only; links marked "check" shou
   [Computer History Museum](https://www.computerhistory.org/revolution/the-web/20/390) ·
   [Fox Business](https://www.foxbusiness.com/technology/how-google-was-founded) ·
   [BetaNews](https://betanews.com/article/flashback-friday-how-two-stanford-university-whiz-kids-accidentally-built-google/).
-  «طالب دكتوراه»: Brin was a PhD student (check).
+  «طالب دكتوراه»: Brin and Page were both PhD candidates at Stanford
+  ([Inc.](https://www.inc.com/walter-isaacson/how-google-got-its-start.html)).
 - **Evidence:** Boothby, Cooney, Sandstrom and Clark, "The Liking Gap in Conversations", *Psychological Science*, 2018 (as in
   EP005): [ScienceDaily](https://sciencedaily.com/releases/2018/09/180910160629.htm); and Todorov's caution (door 1).
 
@@ -89,7 +104,8 @@ Checked 10 Nov 2026 for the v6 draft. Web search only; links marked "check" shou
 ## Part 12 · وقفة
 - **The verse:** al-Baqarah 2:83 «وَقُولُوا لِلنَّاسِ حُسْنًا»: [Quran.com](https://quran.com/2/83).
 - **The hadith:** Sahih Muslim 2626 (Abu Dharr): «لَا تَحْقِرَنَّ مِنَ الْمَعْرُوفِ شَيْئًا، وَلَوْ أَنْ تَلْقَى أَخَاكَ بِوَجْهٍ طَلْقٍ»:
-  [Sunnah.com](https://sunnah.com/muslim:2626) (check the wording).
+  [Sunnah.com](https://sunnah.com/muslim:2626) · wording checked against
+  [Dorar](https://dorar.net/hadith/sharh/17590).
 
 ## Part 13 · Teaser of EP008
 - George Lucas gave up a raise of about $500,000 on his directing fee for Star Wars in exchange for sequel and merchandising

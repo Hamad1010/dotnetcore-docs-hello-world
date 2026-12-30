@@ -121,7 +121,7 @@ def hook():
 def bridge():
     p = Page('bridge', 2)
     p.shot(None, 130, -20, 1.14, 0.5)
-    p.draw(D.folder(440, 300), 130, -220, cue='قبل', d=0.7, wash_d=0.6)
+    p.draw(D.folder(440, 300), 130, -220, cue='قبل', dt=-0.85, d=0.75, wash_d=0.6)
     p.text('الملف 05', 350, -84, 76, cue='الملف الخامس', d=0.4, halo=False)
     p.text('سر الشراكة', 350, 14, 54, cue='الخامس', d=0.4, font='note', w=600, halo=False)
     p.shot('مين', -230, 30, 0.96, -0.5, d=0.95)
@@ -176,6 +176,7 @@ def bridge():
     p.draw(D.ring(330, 260), -7586, -94, cue='السؤال. والكلام', dt=0.35, d=0.45, z=4)
 
     p.shot('والكلام', -10280, -120, 1.12, -0.6, d=1.0)
+    p.draw(D.bubble(660, 400, 'left'), -10610, -366, cue='والكلام', dt=0.2, d=0.6, wash_d=0.5, until='معلّم')
     p.text('لك', -10280, -150, 230, cue='لك… إذا', dt=-0.05, d=0.25, c=CORAL, until='معلّم')
     p.draw(D.ticks(180, 9, -170, -10, 46), -10280, -120, cue='لك… إذا', dt=0.15, d=0.3, until='معلّم')
     p.shot('معلّم', -10284, 130, 1.18, 0.3, d=1.1)
@@ -220,7 +221,7 @@ def corridor():
     w, h, top, floor = 236, 440, -140, 300
     p.shot(None, 1130, 90, 1.35, -0.5)
     p.shot('بيكون', 60, 10, 0.80, 0.3, d=1.7)
-    p.draw(D.wall(2560, 640), -1190, floor, d=1.2, wash_d=1.2, wash_dt=-0.4, z=0, frm=(0.95, 0.5))
+    p.draw(D.wall(2560, 640), -1190, floor, dt=-0.4, d=1.2, wash_d=1.2, wash_dt=-0.3, z=0, frm=(0.95, 0.5))
     for i, x in enumerate((640, 20, -640)):
         p.draw(D.lamp(56), x, -340, cue='ممر', dt=0.15 * i, d=0.4, wash_d=0.6, z=1)
     p.person(1190, 326, 330, dt=0.1, c=YELLOW, flip=True, until='الأول', until_dt=0.25, poses=[(None, 'look'), ('يلا', 'stand', -150, 0.15), ('نفتح', 'point', -150), ('الباب الأول', 'stand', -330, 0.1)], z=6)

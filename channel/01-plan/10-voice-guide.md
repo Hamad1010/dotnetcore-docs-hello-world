@@ -63,7 +63,9 @@ to fit how you speak.
 **Easiest way:** open the **Recording Booth** on your phone (<https://claude.ai/artifact/6ygwHYvcEr24DeRoZysEgt>,
 private to you). It shows one part at a time in big letters, with a 3-second quiet countdown between parts. Record
 everything in one go with your phone's voice app (breaks are fine: start a new recording from where you stopped)
-and send the file(s) in the chat. Claude updates the Booth with each new episode's text.
+and send the file(s) in the chat. Claude fills the Booth from the script drafts (`06-tools/build_booth.py`), so it always has
+the newest text: the next episode to record first, then the drafts to read. Above a part it shows what is easy to say wrong,
+under it true facts you can use when you explain more, and a dashed box where a story of your own fits.
 
 The manual way, one file per part, still works:
 
@@ -79,8 +81,11 @@ now corrects that; these habits make it sound even better:
 - **Same place, same distance, the whole episode,** so the voice sounds the same from the first word to the last.
 - **Soft room:** a closet, or a bedroom with curtains, a carpet and a bed. Never a bathroom, kitchen or empty room.
   Turn off the AC, fans and anything that hums for those 20 minutes.
-- **Best quality:** iPhone: Settings → Apps → Voice Memos → Audio Quality → **Lossless**. Android: the recorder's
-  highest quality.
+- **Best quality:** iPhone: Settings → Apps → Voice Memos → Audio Quality → **Lossless**. Android or computer: **WAV, 48 kHz**,
+  the recorder's highest quality, with its noise reduction **off**. Send the original file, never through WhatsApp.
+- **A 20-second test first.** Every recording so far (EP004, EP005, the EP006 trial) holds nothing above about 8.5 kHz: the
+  recorder drops the top, which is the crispness of a premium podcast. Send 20 seconds in the new setting, and Claude tells you
+  whether the top is there before you read a whole episode.
 - **Start with 5 seconds of silence** (don't move or talk): the room's own sound, so the cleaning knows what to remove.
 - **Speak a little closer and softer rather than loud and far,** as if to one person across a small table.
 - For a noisy or echoing room there is a stronger option: ElevenLabs' Voice Isolator before the cleaning
@@ -90,10 +95,10 @@ now corrects that; these habits make it sound even better:
   word said elsewhere in your recording, so a slip doesn't always mean recording again.
 
 **How to read:**
-- Open the episode's `script.md`. Each scene heading (like `0:25 · s1`) is one scene = **one file**.
+- Open the episode's `script-draft.md`. Each part (like `## 3 · …`) is one scene = **one file**.
 - Read like you're telling a friend a story: smile a little, slow down before numbers, pause after questions.
 - Made a mistake? Pause 2 seconds and repeat the sentence. Claude cuts the silence; just tell it which line.
-- Name files after the scene id: `hook.m4a`, `title.m4a`, `lesson.m4a`, `s1.m4a` … `outro.m4a`.
+- Name files after the part's number: `1.m4a`, `2.m4a` …
 
 **Then:** upload the files in the chat (or put them in `03-episodes/EP00N/audio/` on your computer) and Claude
 runs `npm run voice -- EP00N --provider=recorded`. It trims silences, sets loudness to the YouTube standard

@@ -7,7 +7,7 @@
 > introduction always pays back.
 > **Read it as a map:** say it your way and explain more. Your extra words are kept, captioned and drawn.
 > **Under each part, not read:** **وسّعها** = true facts you may use when you explain more. **انتبه** = what is easy to say wrong.
-> **Your space ⟪مساحتك⟫:** three places for a story of your own; tell it or skip it. **Nickname:** «يا صاحبي» (3 times).
+> **Your space ⟪مساحتك⟫:** three places for a story of your own; tell it or skip it. **Nickname:** «يا صاحبي» (twice).
 > **The corridor:** 5 doors. 1 الأستاذ ديفيد شيريتون ودرج بيته (real) · 2 ريد هوفمان والتعريف اللي جاب أول مستثمر لفيسبوك (real) ·
 > 3 أوبرا وفيل ماكجرو (real) · 4 [مثال توضيحي] حمد، فني سباكة في بريدة · 5 [مثال توضيحي] سارة، كاتبة في الخبر.
 > **Small move, big impact:** ask each side before you introduce them, then a two-line introduction.
@@ -22,7 +22,7 @@
 
 ## 1 · الباب الأول
 
-> Booth part 1 «الباب الأول»
+> Booth part 1 «البداية»
 
 طيب… في الملف اللي فات، إذا تتذكرون، وقفنا عند أستاذ جامعة، ما أسس الشركة ولا اخترع فكرتها.
 عرّف طالبين من قسمه على رجّال واحد، على درج بيته.
@@ -164,7 +164,7 @@
 وهذي اسمها التعريف بموافقة الطرفين، يعني تستأذن الاثنين قبل ما تعرّفهم. وصارت قاعدة عند كثير من المستثمرين من سنين.
 ⟪the evidence card⟫
 في 2011 باحثين من جامعة فرانكفورت وجامعة بنسلفانيا درسوا عملاء جوا بتوصية من عملاء ثانيين، وقارنوهم بالباقي.
-والنتيجة؟ اللي جا بتوصية كان أربح للشركة، وبقى معها أكثر.
+ولقوا إن اللي جا بتوصية كان أربح للشركة، وبقى معها أكثر.
 يعني الزبون اللي يجيك بتوصية غالبًا زبون أفضل.
 وتتذكرون الملف الخامس؟ الدراسة اللي كانت على 20 مليون مستخدم في لينكدإن، في 2022.
 لقت إن أكثر اللي جابوا وظايف مو الأقربين ولا الغرباء… المعارف المتوسطين، يعني تعرفهم بس مو قريبين منك.

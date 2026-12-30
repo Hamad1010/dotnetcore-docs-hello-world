@@ -1,6 +1,7 @@
 # EP010 · الملف 10: سر الطلب · Sources
 
-Checked 10 Nov 2026 for the v6 draft. Web search only; links marked "check" should be opened once before publishing.
+Checked 10 Nov 2026 for the v6 draft, and again on 30 Dec 2026 for v3. Web search only; links still marked "check" should be
+opened once before publishing.
 
 ## Part 2 · The follow-up statistics (added 18 Nov 2026, draft v2)
 - "80% of sales are made after the fifth follow-up" and "44% of salespeople give up after one" are credited to a
@@ -45,11 +46,14 @@ Checked 10 Nov 2026 for the v6 draft. Web search only; links marked "check" shou
 ## Door 3 · Chicken Soup for the Soul
 - Jack Canfield and Mark Victor Hansen's book was turned down by 144 publishers (their own count; some sources say 140 or
   "more than 130"); Health Communications published it in 1993; it reached the bestseller lists about 16 months later (around
-  September 1994); the series has more than 200 books:
+  September 1994 → «بعدها بسنة وشوي»); the series has more than 200 books:
   [Chicken Soup for the Soul](https://www.chickensoup.com/press-release/chicken-soup-for-the-soul-30th-anniversary-edition) ·
   [Literary Hub](https://lithub.com/the-most-rejected-books-of-all-time/) ·
   [HowStuffWorks](https://entertainment.howstuffworks.com/arts/literature/14-best-selling-books-repeatedly-rejected-by-publishers.htm) ·
   [Indy Tale](https://issuu.com/indtalemagazine/docs/may_2023_mag/s/23553202).
+  **The title** (for «وسّعها»): it came to Canfield while he was thinking of his grandmother, who said her soup would cure
+  anything: [Deseret News](https://www.deseret.com/2021/9/7/22660760/jack-canfield-dishes-up-bliss-chicken-soup-for-the-soul-leadership-secrets-to-success) ·
+  [VOA](https://www.voanews.com/a/a-13-2008-04-14-voa18/345278.html).
   Left out (disputed): the deal terms and total sales.
 
 ## Door 4 · Jia Jiang's 100 days of rejection (2012)
@@ -64,7 +68,8 @@ Checked 10 Nov 2026 for the v6 draft. Web search only; links marked "check" shou
 
 ## Door 5 · Soichiro Honda's piston rings
 - In the 1930s Honda's Tokai Seiki made piston rings for the young Toyota Motor Company; of the first fifty, only three passed
-  inspection (one source); he studied and improved the process (he attended technical school to learn metallurgy: check);
+  inspection (one source); he studied metallurgy at an industrial institute in
+  Hamamatsu ([Bike India](https://www.pressreader.com/india/bike-india/20180510/282978220632612)) and improved the process;
   about two years later Toyota placed a large order; after the war he sold what was left to Toyota for ¥450,000 and founded the
   Honda Technical Research Institute (October 1946), then Honda Motor (September 1948):
   [Association for Asian Studies](https://www.asianstudies.org/eaa/honda-soichiro-and-the-rise-of-japans-postwar-motor-vehicle-industry/) ·

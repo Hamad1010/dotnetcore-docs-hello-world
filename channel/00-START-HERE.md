@@ -12,9 +12,7 @@ Recording Booth, and the studio links your voice and renders the video, thumbnai
 
 ## Your next actions
 
-1. **Upload EP002** with `03-episodes/EP002/publish.md` (updated 28 Oct: no puzzle in the descriptions or the pinned comment;
-   the video itself still asks it, as you chose): title 1 + thumbnail 1 + description 1; upload `out/subtitles.ar.srt`;
-   cards at 1:23 (EP001) and 3:44 (the playlist); altered content: No.
+1. **EP006's trial video** (sent on 30 Dec 2026): watch it and say if you approve the notebook look and the new voice.
 2. **Upload EP003** (rendered 28 Oct in the new look) with `03-episodes/EP003/publish.md`: the file I sent,
    `EP003-upload.mp4` (355 MB), pairing A of §0 (a title and a thumbnail from prompt 1), description 1; cards at 3:03 (EP002)
    and 5:01 (the playlist); altered content: No. Captions: the `subtitles.ar.srt` I sent with the video if you kept it;
@@ -25,9 +23,11 @@ Recording Booth, and the studio links your voice and renders the video, thumbnai
 4. **Upload EP005 (approved)** after EP004 with `03-episodes/EP005/publish.md`: `EP005-upload.mp4` (rendered again on
    28 Dec 2026), pairing A of §2, description 1, the pinned comment, and `03-episodes/EP005/subtitles.ar.srt` (the exact
    captions).
-5. **EP006:** read script draft v2, then record it in the Booth: talk beyond the script as much as you like (framework v7
-   §3.21). **EP007–EP010:** read drafts v2, written in the same style.
-6. **Send EP001's first-week numbers** (views, CTR, average view duration, and the retention export for `/yt-retention`).
+5. **Record EP006 in full** from the Recording Booth (it has the new script, v3, in your own way of explaining): a 20-second
+   test first, in the recorder's best setting (`01-plan/10-voice-guide.md` §5). **EP007–EP010** are in the Booth too, as
+   drafts to read: say what to change.
+6. **EP002 is live (31 Oct 2026):** send its link, and the first-week numbers of EP001 and EP002 (views, CTR, average view
+   duration, and the retention export for `/yt-retention`).
 
 Then follow the week-by-week coaching plan: [`01-plan/08-coaching-roadmap.md`](01-plan/08-coaching-roadmap.md).
 

@@ -1,6 +1,7 @@
 # EP009 · الملف 09: سر الجسر · Sources
 
-Checked 10 Nov 2026 for the v6 draft. Web search only; links marked "check" should be opened once before publishing.
+Checked 10 Nov 2026 for the v6 draft, and again on 30 Dec 2026 for v3. Web search only; links still marked "check" should be
+opened once before publishing.
 
 ## Part 2 · "Six degrees" (added 18 Nov 2026, draft v2)
 - Stanley Milgram's small-world experiments (1960s, published 1967) asked people in the Midwest to get a letter to a target
@@ -21,7 +22,8 @@ Checked 10 Nov 2026 for the v6 draft. Web search only; links marked "check" shou
   $200,000 or $250,000, so the script gives none); he is among the richest university professors ($10 billion, per Benzinga):
   [Inc. (Walter Isaacson)](https://www.inc.com/walter-isaacson/how-google-got-its-start.html) ·
   [Benzinga](https://www.benzinga.com/news/23/05/32475257/the-professor-who-made-10-billion-by-cutting-google-its-first-startup-check) ·
-  Wikipedia "Andy Bechtolsheim" and "David Cheriton" (check).
+  Wikipedia "Andy Bechtolsheim" and "David Cheriton". «طالبين من قسمه»: Page and Brin were PhD students in Stanford's computer
+  science department, where Cheriton teaches; no source calls them his own students.
 - Cheriton and Bechtolsheim founded Granite Systems in 1995 and sold it to Cisco in September 1996 for about $220 million in
   stock: [Cisco newsroom](https://newsroom.cisco.com/c/r/newsroom/en/us/a/y1996/m09/cisco-systems-to-acquire-granite-systems.html).
   «قبلها بثلاث سنين… وباعوها بعد سنة تقريبًا»: 1995 → 1998 = 3; 1995 → 1996 ≈ 1.
@@ -34,7 +36,8 @@ Checked 10 Nov 2026 for the v6 draft. Web search only; links marked "check" shou
 ## Door 2 · Reid Hoffman's "most expensive decision" (2004)
 - Sean Parker asked Hoffman to lead Facebook's first round; Hoffman declined because of a conflict with his role at LinkedIn,
   set up the meeting between Mark Zuckerberg and Peter Thiel (per David Kirkpatrick's *The Facebook Effect*), and invested
-  alongside; he called not leading it "the most expensive decision" of his business career:
+  alongside; he called not leading it "the most expensive decision" of his business career (no source has the words he used to
+  introduce the two, so v3 tells it and puts no line in his mouth):
   [Inc42](https://inc42.com/buzz/reid-hoffman) · [Academy of Achievement](https://achievement.org/achiever/reid-hoffman/) ·
   [Wired archive](https://wirednews.pages.dev/story/reid-hoffman-network-philosopher).
 - Thiel invested $500,000 for 10.2% in August 2004, the first outside investor; most sources put his total proceeds at about
@@ -51,7 +54,11 @@ Checked 10 Nov 2026 for the v6 draft. Web search only; links marked "check" shou
   premiered in September 2002, created with Winfrey's Harpo Productions, which co-produced it until 2010 (accounts differ on
   Harpo's exact role): [CNN Money (Fortune)](https://money.cnn.com/galleries/2010/news/1009/gallery.oprah_spinoffs.fortune/index.html) ·
   [Next TV](https://nexttv.com/news/dr-phil-mcgraw-145078) · [Time](https://content.time.com/time/specials/packages/article/0,28804,1944527_1944528_1944538,00.html) ·
-  [Britannica](https://www.britannica.com/print/article/1016703) (check). Her "burger" line is from the 1996 episode (check).
+  [Britannica](https://www.britannica.com/print/article/1016703) (check). Her line on the 1996 episode
+  was that the news "stopped" her "cold from eating another burger"; the jury found for her in February 1998; McGraw was the
+  trial consultant: [CBS News](https://www.cbsnews.com/news/oprah-two-cattlemen-zero) ·
+  [Texas Tribune](https://www.texastribune.org/2018/01/10/time-oprah-winfrey-beefed-texas-cattle-industry).
+  «هاربو… أوبرا بالمقلوب»: [Wikipedia, Harpo Productions](https://en.wikipedia.org/wiki/Harpo_Productions).
 - **Evidence:** Uzzi (Northwestern) and Spiro, "Collaboration and Creativity: The Small World Problem", *American Journal of
   Sociology*, 2005: 2,092 people in 474 Broadway musicals, 1945–1989; performance (artistic and financial) rose with a mix of
   repeat collaborators and newcomers, up to a threshold, then fell:

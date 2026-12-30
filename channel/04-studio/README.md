@@ -6,7 +6,7 @@ Turns `../03-episodes/<EP>/episode.json` into a finished video. You edit **text*
 |---|---|
 | `npm install` | First time only |
 | `npm run music` | Generates our own background music + transition whoosh (first time only) |
-| `npm run script -- EP001` | Writes the readable `script.md` with timings |
+| `npm run script -- EP001` | Writes the readable `script.md` with timings (EP001–EP005; from EP006 the Booth is filled from the draft: `06-tools/build_booth.py`) |
 | `npm run voice -- EP001 --provider=…` | Narration per scene → `audio/*.mp3` + `audio/timings.json` (providers: `elevenlabs`, `google`, `polly`, `edge`, `recorded`) |
 | `npm run preview -- EP001` | A few still frames → `out/preview/` (fast visual check) |
 | `npm run render -- EP001 [--preview]` | MP4 + thumbnail + `subtitles.ar.srt` + `chapters.txt` → `out/` |
@@ -32,6 +32,9 @@ Turns `../03-episodes/<EP>/episode.json` into a finished video. You edit **text*
   mask from `06-tools/watercolor_textures.py`) lifted by a soft shadow, washi tape on the cards that name someone, pigment
   blooming behind the big reveals (`PaintBloom`), painted avatars and badges (`blot()`), a sepia pencil line instead of
   the ink (`ink()` follows the look), soft clouds, no sparkles, focus lines, squash or shake.
+- `sketchbook` (from EP006): every scene is a `sketch` scene, one notebook page that draws itself. The episode's
+  `storyboard.py` (written with `../06-tools/sketch/`) says what is drawn, where and on which word; `scripts/storyboard.mjs`
+  draws the pages again whenever it changes; `src/components/SketchPage.tsx` plays them. Example: `EP006-trial`.
 - Bilingual names: `en` on `profile`, `globe` and `photo` moments, `whoEn` on `quote`, shows a foreign name's English form
   under the Arabic one. The `photo` moment (`MomentKinds.tsx` → `PhotoCard`) lays a public-domain or CC0 photo
   (`src`, a file in `03-episodes`) on the page as a watercolor print, with `caption`, `en`, `credit` and `subject`

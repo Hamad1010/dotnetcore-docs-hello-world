@@ -75,6 +75,15 @@ def slide(sec=0.62):
     return (band(n, 350, 2600) * t ** 0.7 + 0.5 * band(n, 1800, 5600) * t ** 1.6) * np.clip(1 - t, 0, 1) ** 1.6 * 4
 
 
+def under_voice(y, db=-11, at=2300, q=0.62):
+    """Noise lives where consonants do (1-4 kHz): take it out of there, so a stroke never blurs a word."""
+    a, w = 10 ** (db / 40), 2 * np.pi * at / SR
+    k = np.sin(w) / (2 * q)
+    b = np.array([1 + k * a, -2 * np.cos(w), 1 - k * a])
+    c = np.array([1 + k / a, -2 * np.cos(w), 1 - k / a])
+    return signal.lfilter(b / c[0], c / c[0], y)
+
+
 def knock(n, freqs, decays, amps):
     t = np.arange(n) / SR
     return sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t / d) for f, d, a in zip(freqs, decays, amps))
@@ -113,7 +122,10 @@ if __name__ == '__main__':
             shutil.copy(os.path.join(ASSETS, 'sfx-foley', f), OUT)
     for name, y in SET.items():
         loud = np.sqrt(np.sort(signal.convolve(y ** 2, np.ones(2400) / 2400, 'same'))[-2400:].mean())
-        y = np.clip(y / loud * 10 ** (-20 / 20), -0.89, 0.89)
+        y = y / loud * 10 ** (-20 / 20)
+        if name not in ('step', 'shut'):
+            y = under_voice(y)
+        y = np.clip(y, -0.89, 0.89)
         p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '160k', os.path.join(OUT, f'{name}.mp3')], stdin=subprocess.PIPE)
         p.communicate(y.astype('<f4').tobytes())
         print(f'{name}: {len(y) / SR:.2f} s')

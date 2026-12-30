@@ -6,7 +6,7 @@
 > bestseller lists a little over a year after it came out.
 > **Read it as a map:** say it your way and explain more. Your extra words are kept, captioned and drawn.
 > **Under each part, not read:** **وسّعها** = true facts you may use when you explain more. **انتبه** = what is easy to say wrong.
-> **Your space ⟪مساحتك⟫:** three places for a story of your own; tell it or skip it. **Nickname:** «يا صاحبي» (3 times).
+> **Your space ⟪مساحتك⟫:** three places for a story of your own; tell it or skip it. **Nickname:** «يا صاحبي» (twice).
 > **The corridor:** 6 doors. 1 وارن بافيت وأستاذه بنجامين جراهام (real) · 2 هوارد شولتز و«ستاربكس» (real) · 3 مؤلفي «شوربة
 > الدجاج للروح» و144 رفض (real) · 4 جيا جيانغ ومئة يوم من الرفض (real) · 5 سويتشيرو هوندا وحلقات المكابس (real) · 6 [مثال توضيحي] تركي،
 > منسّق مشاريع في الرياض.
@@ -22,7 +22,7 @@
 
 ## 1 · الباب الأول
 
-> Booth part 1 «الباب الأول»
+> Booth part 1 «البداية»
 
 أغلبنا يوقف عند أول «لا».
 وإذا تتذكرون من الملف اللي فات… في 1951 كان فيه طالب في جامعة كولومبيا، عرض على أستاذه إنه يشتغل عنده ببلاش.
@@ -136,7 +136,7 @@
 144 «لا»… و«نعم» وحدة من الشخص الصح كانت كافية.
 والدار الصغيرة اللي قالت «نعم»، صار عندها من أشهر سلاسل الكتب في العالم.
 
-> **وسّعها:** «شوربة الدجاج» عند الأمريكان هي الأكلة اللي تسويها لك أمك لما تتعب، ومن هنا جا الاسم.
+> **وسّعها:** الاسم جا لكانفيلد من كلام جدته، كانت تقول إن شوربتها تداوي أي شي. يعني الكتاب مثل الشوربة، بس للروح.
 > **انتبه:** الرقم 144 من حسابهم هم. لا تذكر كم نسخة باعوا ولا شروط العقد.
 
 ## 6 · الباب الرابع: مئة يوم

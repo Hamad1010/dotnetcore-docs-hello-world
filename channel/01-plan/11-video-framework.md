@@ -447,9 +447,11 @@ Measured on the trial (232 words of script, 256 said, 77% of them the script's),
 - **«انتبه»:** under each part, what is easy to say wrong. The trial's three slips are why: «دبابات… دراجات نارية» for
   the Wright brothers' bicycles (now «سياكل», the word they'd use), «وش يشتغلون» for «ليش يشتغلون», «الماب الثالث».
   Words that trip the tongue («سر السؤال», two س in a row) get a slow mark or another word.
-- **One script, one file.** The owner recorded the trial from an older `script.md`. After a new draft, `script.md` is
-  rebuilt or removed the same day, so there is never a second version to read from.
-- **After every recording,** compare it with its script the same way (`06-tools/how_said.py EP00N`), add what is new to
+- **One script, one file.** The owner recorded the trial from an older `script.md`. From EP006 there is no `script.md`: the
+  Booth and `episode.json` are filled from `script-draft.md` by `06-tools/build_booth.py`, so there is never a second version
+  to read from. The Booth holds the next episode to record and the drafts after it.
+- **After every recording,** compare it with its script the same way (`06-tools/how_said.py EP00N`; it matches words exactly, so
+  its share is lower than the 77% above, 66% on the trial, and its pace leaves the pauses out, 177 words a minute), add what is new to
   this table, and carry it into the scripts not recorded yet.
 
 ## 4. From draft to video
@@ -460,8 +462,8 @@ Measured on the trial (232 words of script, 256 said, 77% of them the script's),
    Draft header: title, case file, `Framework vN`, the journey (start → stations → destination), where the opening
    loop is paid off, the small move, the map's shape, the teaser, and where part A ends.
 2. The owner reads the draft and approves it or says what to change.
-3. After approval the draft is frozen. Claude builds `episode.json` from it (numbers become `{display|spoken}`),
-   `npm run script` prints `script.md`, and the Recording Booth gets the text: one numbered sentence per line, each
+3. After approval the draft is frozen. `06-tools/build_booth.py` fills the Recording Booth from it and, with `--json`, writes
+   `episode.json` (numbers become `{display|spoken}`); EP001–EP005 also had a printed `script.md`. The Booth shows the text: one numbered sentence per line, each
    ending at a red stop, so the owner knows where a sentence ends and retakes only that sentence (v5.1). From then on, `episode.json` is the
    source: later changes go there. After the recording is synced, Claude adds the scenes' `moments` (§3.14),
    checks that every cue lands on its word, and looks at stills taken on those words before rendering.

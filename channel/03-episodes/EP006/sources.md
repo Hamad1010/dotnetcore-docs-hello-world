@@ -1,7 +1,8 @@
 # EP006 · الملف 06: سر السؤال · Sources
 
-Checked 10 Nov 2026 for the v6 draft. Web search only (this session cannot open Wikipedia pages directly); links marked
-"check" should be opened once before publishing.
+Checked 10 Nov 2026 for the v6 draft, and again on 30 Dec 2026 for v3 (the «وسّعها» notes and the items that said "check").
+Web search only (this session cannot open most pages directly); links still marked "check" should be opened once before
+publishing.
 
 ## Part 2 · The "55 minutes" saying (added 17 Nov 2026, draft v2)
 - "If I had an hour to solve a problem… I would spend 55 minutes…" is widely credited to Albert Einstein; Quote Investigator
@@ -44,7 +45,9 @@ Checked 10 Nov 2026 for the v6 draft. Web search only (this session cannot open 
   told the host he was "a most interesting conversationalist":
   [LitCharts](https://www.litcharts.com/lit/how-to-win-friends-and-influence-people/part-2-chapter-4) ·
   [text](https://syt-honey.github.io/How-to-Win-Friends-and-Influence-People/book/part7/chapter7-1.html) (check).
-  «في فصول مسائية في نيويورك»: Carnegie taught public speaking in evening classes before the book (check).
+  «في فصول مسائية في نيويورك»: from 1912 Carnegie taught an evening public-speaking course at a YMCA in Manhattan, 24 years
+  before the book: [Encyclopedia.com](https://encyclopedia.com/books/politics-and-business-magazines/dale-carnegie-training-inc) ·
+  [Dale Carnegie, heritage](https://www.dalecarnegie.com/en/approach/heritage).
 - **Evidence:** Huang, Yeomans, Brooks, Minson and Gino (Harvard), "It Doesn't Hurt to Ask: Question-Asking Increases
   Liking", *Journal of Personality and Social Psychology* 113(3), 430–452, 2017: 430 participants in chats; those told to ask
   at least nine questions (against at most four) were liked more; follow-up questions especially; too many or too personal
@@ -72,7 +75,9 @@ Checked 10 Nov 2026 for the v6 draft. Web search only (this session cannot open 
   [Smithsonian Archives](https://siarchives.si.edu/node/34346) ·
   [Library of Congress](https://www.loc.gov/collections/wilbur-and-orville-wright-papers/articles-and-essays/the-belief-that-flight-is-possible-to-man/) ·
   [The Henry Ford, the letter](https://www.thehenryford.org/collections/explore/artifact/107323).
-  First powered flight, 17 December 1903, 12 seconds; the Wright Company, 1909 (check).
+  First powered flight, 17 December 1903, 12 seconds; the Wright Company was incorporated on 22 November 1909 and built
+  aeroplanes: [Wikipedia, Wright Company](https://en.wikipedia.org/wiki/Wright_Company) ·
+  [WYSO](https://www.wyso.org/commentary/2012-11-22/the-creation-of-the-wright-company).
 - **Photo (door 5):** the first flight, 17 December 1903, taken by John T. Daniels; public domain (Library of Congress),
   via Wikimedia Commons, [File:First flight2.jpg](https://commons.wikimedia.org/wiki/File:First_flight2.jpg) → `first-flight.jpg`
   (960 px). It shows men only (CLAUDE.md rule 7).
@@ -83,7 +88,9 @@ Checked 10 Nov 2026 for the v6 draft. Web search only (this session cannot open 
 
 ## Part 12 · وقفة
 - **The verse:** an-Nahl 16:43 «فَاسْأَلُوا أَهْلَ الذِّكْرِ إِن كُنتُمْ لَا تَعْلَمُونَ» (also al-Anbiya 21:7):
-  [Quran.com](https://quran.com/16/43). «الآية عامة… في كل شي تحتاج تعرفه»: as-Sa'di's tafsir on the verse (check).
+  [Quran.com](https://quran.com/16/43). «ذكر أهل التفسير إن لفظ الآية عام»: as-Sa'di («أمر من لا يعلم بالرجوع إليهم في جميع الحوادث»):
+  [KSU, as-Sa'di](https://quran.ksu.edu.sa/tafseer/saadi/sura16-aya43.html); and *Ma'ariful Qur'an* ("its words are general and are
+  inclusive of all other matters of concern"): [Quran.com](https://quran.com/an-nahl/43/tafsirs/en-tafsir-maarif-ul-quran).
 - **The hadith:** Sahih al-Bukhari 50 (Abu Hurayrah): «هَذَا جِبْرِيلُ جَاءَ يُعَلِّمُ النَّاسَ دِينَهُمْ», after Jibril came as a man and
   asked questions; also Muslim 8 (Umar): [Sunnah.com](https://sunnah.com/bukhari:50) · [Sunnah.com, Muslim 8](https://sunnah.com/muslim:8).
 

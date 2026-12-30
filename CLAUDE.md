@@ -32,6 +32,10 @@ Read [`channel/00-START-HERE.md`](channel/00-START-HERE.md) first. It is the map
    creators the owner loves (framework v7 §3.19: a friend's name for the viewer, the viewer's own feeling first, the
    honest detour, acted lines, plain verdicts, a live demonstration, a short thank-you), never copying their content;
    and what the owner says beyond the script is kept, captioned and drawn (§3.21, `06-tools/adopt_extras.py`).
+   **The script comes in the owner's own way of explaining** (the owner's request, 29 Dec 2026; measured on the EP006 trial,
+   framework v7.2 §3.22): past tense with «كان / صار», breaths of 5–6 words, their words, a named feeling in every story, and
+   under each part true facts to expand on («وسّعها») and what is easy to say wrong («انتبه»). Every new recording is compared
+   with its script (`06-tools/how_said.py`) and what is new goes into the scripts not recorded yet.
 4. **One lesson per video, always tied to business.** Every point ends in a business result. Include at least one "small move, big impact" detail (a word, a habit, a gesture people overlook). Where it fits, use the owner's favourite angles: leverage (10x, 25x), scaling and alignment with other people and things, comparing people or things to find golden opportunities, connections that pay off years later, and the 1% a day that compounds.
 5. **Format: the video framework.** Every long video follows the current version of [`channel/01-plan/11-video-framework.md`](channel/01-plan/11-video-framework.md): the parts and their order, how to tell the story, touchable numbers, opening and closing loops, quotes with credentials, risks and mitigations. It is the only place the structure is defined (versioned, with a changelog): read it before writing a script, and change the structure only there. **Length** is set there too (at least 8:00 since v3: YouTube allows mid-roll ads from 8 minutes). The lesson order can change as well: lesson ids stay, episode numbers follow publication order (framework §0). Stories depend on the topic (no fixed count); vary countries and industries, and include an Arab/Gulf example when a verified one exists.
 6. **No cringe, no fluff, no hype.** Never ask viewers to subscribe or like (the owner will say when). No guaranteed-income or get-rich promises, no investment, trading or stock tips: numbers are examples, never promises (YouTube policy and Saudi financial-promotion rules). No politics or sectarian topics. Stress/mental-health points get a gentle "if it's heavy, talk to a specialist" line.
@@ -39,7 +43,9 @@ Read [`channel/00-START-HERE.md`](channel/00-START-HERE.md) first. It is the map
    sits at the top right of every video. From EP005 the look is `aquarelle`: watercolor with minimal anime (torn paper,
    paint blooms, no ink lines; approved by the owner, 10 Nov 2026). Season 2's map is a corridor of doors (framework v6).
    **From EP006 the look is `sketchbook`** (the owner's blend of four styles of the `lemo-opuscar` plugin, 17 Nov 2026:
-   Watercolor Brush, Tablet Sketch Explainer, Stick-figure Explainer, Sketchnote; `src/components/Sketchbook.tsx`). **No
+   Watercolor Brush, Tablet Sketch Explainer, Stick-figure Explainer, Sketchnote): one notebook page per part that draws
+   itself on the owner's words (`src/components/SketchPage.tsx`), from the episode's `storyboard.py`, written with
+   `06-tools/sketch/`; `03-episodes/EP006-trial/` is the example (sent for approval on 30 Dec 2026). **No
    presenter on screen:** the owner turned the idea down on 18 Nov 2026 (framework v7 §3.20 is parked; don't propose it
    again unless they ask). The plugin's code is MIT but its written guides are CC BY-NC:
    read and follow them, never commit them or a copy (the repo is public). A foreign name or place shows on screen in Arabic and
@@ -48,7 +54,9 @@ Read [`channel/00-START-HERE.md`](channel/00-START-HERE.md) first. It is the map
    packs, `06-tools/sfx_foley.py`; EP001–EP003 keep the synthesized set); nothing sits still for more than ~4 seconds
    (framework §3.14).
 8. **Voice:** the owner records their own voice for published videos (no AI voice). Claude writes the script → the owner records it in the Recording Booth → Claude cleans it (retakes, stutters, long pauses, noise, EQ, loudness) and syncs it word by word (`python3 channel/06-tools/clean_recording.py EP00N <recording>`; it splits the parts at the Booth's pauses, or by the script when the owner reads straight through). From EP004 the voice sounds like a podcast: the cleaner runs the `audio-cleanup` skill's podcast preset (`.claude/skills/audio-cleanup`) on it (the owner's request, Nov 2026; `--voice=studio` is EP001–EP003's sound; `--voice=clear`, less boom and the missing top
-   put back, was compared on 10 Nov 2026 and the owner kept the podcast voice). **Background:** soft hums with no instruments, never sad, under the voice so it isn't alone, and a bit noticeable (the owner's "Detective Backgrounds" hums, or ones made with `06-tools/ambient_bed.py` / `humming_bed.py`, screened with `06-tools/listen_check.py`). `channel.json` → `"background"` (a file in `03-episodes/_assets/music/`, at -18 LUFS) and `"backgroundLevel"` (dB under the voice: 15 from EP004, 5 dB louder than EP002–EP003's 20, at the owner's request).
+   put back, was compared on 10 Nov 2026 and the owner kept the podcast voice). **From EP006 the default is the premium voice**
+   (`06-tools/premium_voice.py`; `06-tools/setup_voice_tools.sh` on a new machine): the owner asked for "real clear, like in a
+   premium podcast" on 29 Dec 2026 (framework §3.17). **Background:** soft hums with no instruments, never sad, under the voice so it isn't alone, and a bit noticeable (the owner's "Detective Backgrounds" hums, or ones made with `06-tools/ambient_bed.py` / `humming_bed.py`, screened with `06-tools/listen_check.py`). `channel.json` → `"background"` (a file in `03-episodes/_assets/music/`, at -18 LUFS) and `"backgroundLevel"` (dB under the voice: 15 from EP004, 5 dB louder than EP002–EP003's 20, at the owner's request).
 9. **Test before you build long:** when the format or style changes, render the first 30 seconds for the owner's approval before making the full episode.
 10. **Keep the tracker true:** update `channel/02-lessons/lessons.csv` (`status`, `episode`, dates, results) whenever an episode changes state.
 11. **Cost discipline:** no paid API calls unless the owner configured a key. Preview with `npm run preview` before a full render.
@@ -66,16 +74,19 @@ npm install                                # first time only
 # 0) /yt-script (five hooks, scored), then write channel/03-episodes/EP00N/script-draft.md + sources.md (video framework),
 #    then the humanizer pass → the owner approves
 python3 ../06-tools/draft_length.py EP00N    # length of each part
-# 1) after approval: build channel/03-episodes/EP00N/episode.json from the draft (scenes: framework §6, src/types.ts)
-npm run script -- EP00N                    # readable script.md for the owner to record
-python3 ../06-tools/check_cues.py EP00N    # every moment's word is in the narration (run again after any script change)
-npm run preview -- EP00N                   # still frames in out/preview/ → look at them
-npm run layout -- EP00N                    # text on top of text, cut by its card or off the screen (20 s; before every render)
+# 1) the Booth, filled from the drafts (one script, one file: from EP006 there is no script.md), the episode to record first
+python3 ../06-tools/build_booth.py EP00N EP00M …          # → EP00N/out/booth.html, put over the owner's private Booth
+python3 ../06-tools/build_booth.py --json EP00N           # → episode.json, one scene per part, numbers as {display|spoken}
 #    and the publish kit's 30 titles + 3 thumbnail prompts (05-templates/titles-and-thumbnails.md)
 # 2) owner records in the Booth and sends the file (one file for all parts is fine)
 python3 ../06-tools/clean_recording.py EP00N <recording>  # cuts, cleans, levels and syncs it word by word (keeps sync/)
+python3 ../06-tools/how_said.py EP00N                     # what they said against what was written (framework §3.22)
 python3 ../06-tools/adopt_extras.py EP00N --write         # what the owner said beyond the script → the narration
-python3 ../06-tools/clean_recording.py EP00N --marks      # marks for those words too; then design their moments
+python3 ../06-tools/clean_recording.py EP00N --marks      # marks for those words too
+# 3) draw the pages on the owner's words: 03-episodes/EP00N/storyboard.py (06-tools/sketch/, example: EP006-trial)
+python3 ../06-tools/check_cues.py EP00N    # every moment's word is in the narration (run again after any script change)
+npm run preview -- EP00N                   # still frames in out/preview/ → look at them
+npm run layout -- EP00N                    # text on top of text, cut by its card or off the screen (20 s; before every render)
 npm run render -- EP00N                    # mp4 + subtitles.ar.srt + chapters.txt
 npm run render -- EP00N --captions         # only the captions and chapters (works from sync/ after a reset)
 npm run render -- EP00N --from=420 --until=480   # a 60-second window, to test a change (rule 9)

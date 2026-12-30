@@ -81,13 +81,19 @@ framework: our facts, our dialect, our structure win where they differ.
   (`.claude/skills/humanizer`) over the narration: cut slogans, «مو كذا… كذا» contrasts that add nothing, closing lines that
   repeat the story, inflated words. Wording only: every fact, number, quote and story stays, and so do the owner's phrases.
   A loop is paid off by telling it: never «اللي وعدتك فيها»، «زي ما وعدتكم» or «مثل ما قلت لكم».
+- **In the owner's own way of explaining (v7.2 §3.22, the owner's request of 29 Dec 2026):** past tense with «كان / صار», breaths
+  of 5–6 words (a comma inside a breath, «…» only at a real stop), their words («رجّال», «ما عنده بيت»), one named feeling per
+  story. Under each part, not read: `> **وسّعها:**` two to four true facts from `sources.md` to explain with, and
+  `> **انتبه:**` what is easy to say wrong. The same sentence shape at most twice an episode.
 - Run `python3 06-tools/draft_length.py EP00N` (it warns below the framework's minimum) and the framework checklist (§5).
 - Send the draft to the owner and **wait for approval**. When the format or the look changes, the owner records
   part A (the first ~2 minutes) first and you render only that for approval.
 
 ## 4. After approval: `episode.json` and `publish.md`
-- The draft is now frozen. Build `episode.json` from it (`"look": "aquarelle"`, `"motion": "rich"`, `"map": "mountain"`
-  from EP005, framework v5.5; a foreign name gets its English form (`en`, `whoEn`); a few public-domain photos as `photo`
+- The draft is now frozen. From EP006 `python3 06-tools/build_booth.py --json EP00N` writes `episode.json` from it (look
+  `sketchbook`, one `sketch` scene per part, numbers as `{display|spoken}`), and the pages are drawn after the recording, on
+  the owner's words: `storyboard.py`, written with `06-tools/sketch/` (example: `03-episodes/EP006-trial/`, framework §6).
+  EP001–EP005 were built by hand (`"look": "aquarelle"`, `"motion": "rich"`, `"map": "mountain"`, framework v5.5; a foreign name gets its English form (`en`, `whoEn`); a few public-domain photos as `photo`
   moments, never of a woman; the sounds and the background level come from `channel.json`), one scene per part (scene types: framework §6 and
   `04-studio/src/types.ts`). If a part has no scene type yet, add it in `src/scenes/BizScenes.tsx` (cues,
   silhouettes, our palette), list it in framework §6, and type-check.
@@ -104,22 +110,27 @@ framework: our facts, our dialect, our structure win where they differ.
 ```bash
 cd channel/04-studio && (test -d node_modules || npm install)
 export REMOTION_BROWSER=${REMOTION_BROWSER:-$(find /opt/pw-browsers \( -name headless_shell -o -name chrome-headless-shell \) -type f 2>/dev/null | head -1)}
-npm run script -- EP00N
 npm run preview -- EP00N      # then LOOK at 3–4 frames: the hook cards, the comparison, a stats scene
 npm run layout -- EP00N       # text on top of text, cut by its card or off the screen (20 s): must say ✓ before every full render
 ```
 Fix any overflow/wrapping by shortening text (not by shrinking fonts).
 
 ## 6. The owner's voice
-- Put the episode's parts into the Recording Booth (one part per scene) and tell the owner it's ready.
+- Fill the Recording Booth from the drafts: `python3 06-tools/build_booth.py EP00N <the next drafts>`, put the page over the
+  owner's private Booth (its link: `01-plan/10-voice-guide.md`; same artifact, read its live version first) and tell the
+  owner it's ready. Never a second copy of the script: from EP006 there is no `script.md` (the owner read an old one once).
+- Ask for a 20-second test first: `06-tools/premium_voice.py <file> <out.wav>` says whether the recorder keeps the top.
 - When the recording arrives: `python3 06-tools/clean_recording.py EP00N <file>`. It splits the parts at the
   Booth's pauses (or by the script when the owner reads straight through), drops retakes, repeats and stutters,
   tightens long pauses, cleans and levels the sound (-16 LUFS) and writes word marks so cues and subtitles land on
-  the word. The sound is the podcast voice (the owner's request, Nov 2026): the `audio-cleanup` skill's podcast preset
-  (`.claude/skills/audio-cleanup`) inside the cleaner; `--voice=studio` gives EP001–EP003's sound. Read its report,
+  the word. From EP006 the sound is the premium voice (`06-tools/premium_voice.py`, framework §3.17; run
+  `06-tools/setup_voice_tools.sh` on a new machine); `--voice=podcast` is EP004–EP005's (the `audio-cleanup` skill's podcast
+  preset), `--voice=studio` EP001–EP003's. Read its report,
   run `/yt-edit` on the scenes' transcript.
-- The owner talks beyond the script (framework v7 §3.21): `python3 06-tools/adopt_extras.py EP00N` lists what he
-  added; read it (his stories are his; a new fact, number or name is checked, rule 1), then `--write` adds each passage
+- Compare what was said with what was written: `python3 06-tools/how_said.py EP00N`; add what is new to framework §3.22 and
+  carry it into the scripts not recorded yet.
+- The owner talks beyond the script (framework v7 §3.21): `python3 06-tools/adopt_extras.py EP00N` lists what they
+  added; read it (their stories are theirs; a new fact, number or name is checked, rule 1), then `--write` adds each passage
   of 3+ words to its scene's narration, and `clean_recording.py EP00N --marks` times their words. Design a moment for
   each added passage, run `check_cues.py`, then `npm run render -- EP00N`.
 - The cleaner copies the edit (timings, cuts; no sound) to the episode's committed `sync/`: commit it. After a reset
