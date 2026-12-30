@@ -31,6 +31,7 @@ import path from 'node:path';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {bundle} from '@remotion/bundler';
+import {fileCaptions} from './captions.mjs';
 import {drawPages} from './storyboard.mjs';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import {toChapters, toSrt} from '../src/lib/plan.js';
@@ -200,7 +201,7 @@ if (audioOnly) {
 }
 
 // Subtitles + chapters (from the same timing plan the video uses)
-fs.writeFileSync(path.join(outDir, 'subtitles.ar.srt'), toSrt(plan));
+fs.writeFileSync(path.join(outDir, 'subtitles.ar.srt'), toSrt(fileCaptions(episode, plan)));
 fs.writeFileSync(path.join(outDir, 'chapters.txt'), toChapters(episode, plan) + '\n');
 console.log('✓ subtitles.ar.srt + chapters.txt');
 if (captionsOnly) process.exit(0);
