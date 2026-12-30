@@ -1260,7 +1260,7 @@ def door3():
     a.text('صاحب البيت', -600, -90, 62, 'لصاحب البيت', d=0.4, font='note', until='هذا من أمتع')
     a.person(560, g + 22, 420, 'عن كارنيجي', dt=-0.1, flip=True, poses=[(None, 'stand'), ('هذا من أمتع', 'wave'), ('والرجّال تقريبًا', 'shrug')], **dk)
     a.says('هذا من أمتع اللي\nتكلمت معهم', -200, -190, 680, 260, 'هذا من أمتع', 84, 'left', d=1.2, mark='أمتع', until='والرجّال تقريبًا')
-    a.draw(D.star(46), 440, -130, 'هذا من أمتع', dt=0.5, d=0.25, wash_d=0.2, pop=True)
+    a.draw(D.star(46), 440, -130, 'هذا من أمتع', dt=0.5, d=0.25, wash_d=0.2, pop=True, until='والرجّال تقريبًا')
     a.shot('والرجّال تقريبًا', 300, 0, 1.18, -0.4, d=0.9)
     a.bubble(330, -110, 230, 130, 'ما قال له', 'right')
     a.draw(D.dots(3, 44, 9), 286, -112, 'ما قال له', dt=0.1, d=0.3, z=5, sound='none')
@@ -1357,7 +1357,1060 @@ def door3():
     return p
 
 
-PAGES = {'hook': hook, 'corridor': corridor, 'door1': door1, 'door2': door2, 'door3': door3}
+def door4():
+    p = Page('door4', 7)
+    c = cells(p, 18)
+    g = 390
+    br, passer, me = dict(c=BRANDON), dict(c=OCHRE), dict(c=OLIVE)
+
+    # a young man in 2010
+    a = c[0]
+    a.shot(None, 300, 0, 1.14, 0.4)
+    a.ground(-930, 930, g, None, dt=-0.2)
+    a.door(430, -110, 250, 500, BLUE, [dict(cue='الباب الرابع', dt=0.2, to=1, d=0.7)], number=4, dt=-0.4, d=0.6)
+    a.draw(D.camera(), 60, 60, 'لصناعة المحتوى', d=0.4, wash_d=0.3, pop=True, until='كان فيه شاب', until_dt=-0.1)
+    a.shot('في ألفين وعشرة', -60, 0, 1.0, -0.4, d=1.0)
+    a.text('2010', -480, -300, 150, 'في ألفين وعشرة', d=0.4, c=CORAL)
+    a.person(60, g + 22, 430, 'كان فيه شاب', poses=[(None, 'stand'), ('براندون ستانتون', 'wave')], **br)
+    a.names('براندون ستانتون', 'Brandon Stanton', -480, -120, 'براندون ستانتون', 'ستانتون،', size=100)
+
+    # he lost his job in Chicago
+    a = c[1]
+    a.shot('خسر وظيفته', 0, 0, 1.06, 0.4, d=0.95)
+    a.ground(-880, 880, g, 'خسر وظيفته')
+    for i, (x, w, h, col, roof) in enumerate(((300, 180, 470, TEAL, 'flat'), (494, 150, 350, SAND, 'step'), (660, 180, 540, GREY, 'point'))):
+        a.draw(D.tower(w, h, col, 6, 3, roof), x, g, 'خسر وظيفته', dt=-0.2 + 0.1 * i, d=0.5, wash_d=0.35)
+    a.person(130, g + 22, 420, 'خسر وظيفته', dt=0.1, flip=True, poses=[(None, 'hold'), ('كان يتداول', 'sad')], **br)
+    a.draw(D.emptybox(), -80, 170, 'خسر وظيفته', dt=0.35, d=0.35, s=0.70, wash_d=0.25, z=6)
+    a.names('شيكاغو', 'Chicago', -20, -300, 'في شيكاغو', size=110, en_dt=0.25)
+    a.draw(D.sheet(240, 300, 6), -640, -160, 'كان يتداول', d=0.4, wash_d=0.3)
+    a.text('سندات', -520, 210, 80, 'سندات،', dt=-0.1, d=0.35, font='note')
+    a.cross(-520, -10, 300, 290, 'سندات،', dt=0.25)
+
+    # New York, a camera and one idea
+    a = c[2]
+    a.shot('وانتقل لنيويورك', 0, 0, 1.04, -0.4, d=0.95)
+    a.ground(-900, 900, g, 'وانتقل لنيويورك')
+    a.draw(D.skyline(860), 40, g, 'وانتقل لنيويورك', dt=-0.15, d=0.8, wash_d=0.6, z=1)
+    a.names('نيويورك', 'New York', -480, -310, 'لنيويورك ومعاه', size=100, en_dt=0.2)
+    a.person(-140, g + 22, 420, 'لنيويورك ومعاه', dt=-0.1, flip=True, poses=[(None, 'walk'), ('ومعاه كاميرا', 'hold'), ('يصوّر الناس', 'hold')], **br)
+    a.draw(D.camera(), -330, 90, 'ومعاه كاميرا', dt=0.05, d=0.35, s=0.70, wash_d=0.25, z=6)
+    a.draw(D.bulb(58), -140, -120, 'وفكرة وحدة', d=0.3, wash_d=0.25, pop=True)
+    a.crowd((-840, -700, -560), g + 14, 330, 'الناس في الشارع', dt=-0.25, poses=lambda i: [(None, ('walk', 'stand', 'wave')[i])])
+    a.ticks(-345, 140, 'الناس في الشارع', r=40, n=5, a0=150, a1=230, l=36)
+
+    # nothing at all
+    a = c[3]
+    a.shot('ما كان عنده متابعين', 0, 0, 1.0, 0.4, d=0.95)
+    for i, (x, cue, t, art, s, ax, ay) in enumerate((
+            (660, 'ما كان عنده متابعين', 'متابعين', D.peoplegrid(6, 3), 0.86, -112, -130), (220, 'ولا معارف في الإعلام', 'معارف في الإعلام', D.tv(230, 170), 1.0, -115, -130),
+            (-220, 'ولا خبرة تذكر', 'خبرة في التصوير', D.camera(), 1.0, -105, -125), (-660, 'ولا شي حتى', 'ولا شي', None, 1, 0, 0))):
+        a.card(x, 10, 410, 440, cue, dt=-0.05, d=0.35)
+        if art:
+            a.draw(art, x + ax, ay, cue, dt=0.1, d=0.4, s=s, wash_d=0.3, z=4)
+            a.cross(x, -40, 280, 220, cue, dt=0.45)
+        else:
+            a.text('0', x, -70, 260, cue, dt=0.1, d=0.3, c=CORAL, halo=False)
+        a.text(t, x, 150, 50 if len(t) > 9 else 72, cue, dt=0.15, d=0.4, halo=False)
+
+    # what most photographers do
+    a = c[4]
+    a.shot('وش لو سوّى', 0, 0, 1.06, -0.4, d=0.95)
+    a.ground(-880, 880, g, 'وش لو سوّى')
+    a.text('وش لو؟', -30, -230, 140, 'وش لو سوّى', d=0.35, mark='وش لو؟', until='يصوّر الشخص', until_dt=-0.1)
+    a.person(-420, g + 22, 420, 'اللي يسويه أغلب', poses=[(None, 'stand'), ('يصوّر الشخص', 'wave'), ('ويمشي،', 'look')], **passer)
+    a.person(330, g + 22, 420, 'أغلب المصورين', dt=0.1, flip=True, poses=[(None, 'hold')], until='ويمشي،', until_dt=0.1, tone=None, c=GREY)
+    a.draw(D.camera(), 120, 90, 'أغلب المصورين', dt=0.25, d=0.35, s=0.72, wash_d=0.25, z=6, until='ويمشي،', until_dt=0.1)
+    a.ticks(110, 145, 'يصوّر الشخص', r=44, n=7, a0=130, a1=240, l=50, until='ويمشي،')
+    a.person(330, g + 22, 420, 'ويمشي،', dt=0.1, c=GREY, poses=[(None, 'walk'), ('ويمشي،', 'walk', 330, 0.12)])
+
+    # a nice picture, scrolled past and forgotten
+    a = c[5]
+    a.shot('صورة حلوة', 0, 0, 1.06, 0.5, d=0.9)
+    a.draw(D.phone(420, 780), -210, -400, 'صورة حلوة', dt=-0.2, d=0.5, wash_d=0.4, z=3)
+    up = dict(moves=[dict(cue='والناس يمررونها', y=-300, a=0, d=0.45)])
+    a.draw(D.post(340, 330), -170, -300, 'صورة حلوة', dt=0.05, d=0.3, wash_d=0.25, z=4, **up)
+    for i, (x, w, h, col) in enumerate(((-150, 74, 220, TEAL), (-66, 60, 160, SAND), (88, 66, 250, DUSK))):
+        a.draw(D.tower(w, h, col, 4, 2), x, 26, 'صورة حلوة', dt=0.15 + 0.06 * i, d=0.25, wash_d=0.2, z=5, quiet=True, **up)
+    a.person(34, 28, 170, 'صورة حلوة', dt=0.3, z=6, poses=[(None, 'wave')], **passer, **up)
+    a.text('شارع في نيويورك', 0, 100, 50, 'وتعليق', d=0.6, font='note', halo=False, z=6, **up)
+    feed = ((D.house(), 0.62, 78, 134, (236, 222, 196)), (D.plant(1), 1.3, 0, 290, (214, 228, 206)), (D.bicycle(), 0.62, 34, 262, (230, 214, 216)))
+    for i, (art, s, dx, dy, col) in enumerate(feed):
+        t = 0.38 + 0.44 * i
+        fx = dict(moves=[dict(cue='والناس يمررونها', dt=t + 0.36, y=-300, a=0, d=0.4)]) if i < 2 else {}
+        a.draw(D.post(340, 330, col), -170, -300, 'والناس يمررونها', dt=t, d=0.15, wash_d=0.15, z=4, sound='paper', **fx)
+        a.draw(art, -170 + (dx if i != 1 else 170), -300 + dy, 'والناس يمررونها', dt=t + 0.04, d=0.2, s=s, wash_d=0.15, z=5, quiet=True, **fx)
+    a.draw(D.thin_arrow([(0, 180), (-10, 90), (0, 0)]), 280, -120, 'والناس يمررونها', d=0.4)
+    a.crowd((-760, -600, 600, 760), g + 12, 330, 'والناس يمررونها', dt=-0.1, poses=lambda i: [(None, 'look'), ('وينسون.', 'walk', -90 if i < 2 else 90, 0.0)])
+    a.text('نسوها', -560, -150, 110, 'وينسون.', d=0.35, c=CORAL)
+
+    # not Brandon: he stops them and asks first
+    a = c[6]
+    a.shot('براندون لأ، ما', 0, 0, 1.08, -0.4, d=0.9)
+    a.ground(-860, 860, g, 'براندون لأ، ما')
+    a.person(330, g + 22, 420, 'براندون لأ، ما', flip=True, poses=[(None, 'hands'), ('براندون صار', 'wave'), ('ويستأذنه', 'ask')], **br)
+    a.text('لأ', -240, -120, 260, 'لأ، ما سوّى', d=0.3, c=CORAL, until='براندون صار', until_dt=-0.1)
+    a.person(-520, g + 22, 420, 'براندون صار', dt=-0.1, poses=[(None, 'walk'), ('يوقّف الشخص', 'walk', 180, -0.1), ('ويستأذنه', 'look', 180)], **passer)
+    a.line('ممكن أصوّرك؟', 330, -8, 'ويستأذنه', 84, 'left', c=ASK)
+
+    # his life, then his answer, down to what he has told no one
+    a = c[7]
+    a.shot('ويسأله عن حياته', 0, -10, 1.04, 0.4, d=0.95)
+    a.person(560, 300, 380, 'ويسأله عن حياته', flip=True, poses=[(None, 'ask'), ('يسأله عن جوابه', 'point')], until='لين يوصل', until_dt=0.35, **br)
+    a.person(-560, 300, 380, 'ويسأله عن حياته', dt=0.1, poses=[(None, 'look'), ('وإذا جاوبه', 'talk'), ('لين يوصل', 'hands')], **passer)
+    a.says('وحياتك؟', 270, -230, 400, 160, 'عن حياته', 88, 'right', ASK, pop=True)
+    a.bubble(-270, -120, 360, 160, 'وإذا جاوبه', 'left')
+    a.draw(D.lines_of_talk(230, 2), -385, -146, 'وإذا جاوبه', dt=0.15, d=0.3, z=5, sound='none')
+    a.q(150, 30, 'يسأله عن جوابه', 0.95, tail='right')
+    a.draw(D.thin_arrow([(0, 0), (90, 30), (150, 96)]), -100, -60, 'يسأله عن جوابه', dt=0.25, d=0.25)
+    a.shot('لين يوصل', 0, 420, 1.0, -0.4, d=1.1)
+    for i, (x, y) in enumerate(((-90, 150), (90, 270), (-60, 390))):
+        if i % 2:
+            a.q(x, y, 'لين يوصل', 0.72, dt=0.16 * i, tail='right')
+        else:
+            a.bubble(x, y, 190, 110, 'لين يوصل', 'left', dt=0.16 * i, d=0.25)
+            a.draw(D.lines_of_talk(110, 2), x - 55, y - 18, 'لين يوصل', dt=0.16 * i + 0.1, d=0.2, z=5, sound='none')
+    a.draw(D.light(300, 260), -150, 500, 'لشي ما قاله', d=0, wash_d=0.6, z=1, sound='none')
+    a.draw(D.heart(112), 0, 640, 'لشي ما قاله', dt=-0.05, d=0.45, wash_d=0.35, z=3, pop=True)
+    a.draw(D.lock(), -46, 560, 'لشي ما قاله', dt=0.15, d=0.3, s=0.72, wash_d=0.25, z=5, until='لأحد من قبل', until_dt=0.35)
+    a.text('ما قاله لأحد', 0, 830, 104, 'ما قاله لأحد', d=0.7, mark='لأحد')
+
+    # his own words under his picture
+    a = c[8]
+    a.shot('وبعدين يحط', 0, 0, 1.06, 0.4, d=0.95)
+    a.ground(-880, 880, g + 20, 'وبعدين يحط')
+    a.draw(D.box(560, 720, CREAM), -430, -400, 'وبعدين يحط', dt=-0.1, d=0.45, wash_d=0.35, z=2)
+    a.draw(D.post(500, 380, (206, 222, 226)), -400, -370, 'وبعدين يحط', dt=0.1, d=0.35, wash_d=0.3, z=3)
+    a.person(-150, 6, 310, 'وبعدين يحط', dt=0.3, z=5, poses=[(None, 'stand'), ('الشخص نفسه', 'talk')], **passer)
+    a.text('«', 96, 70, 110, 'كلام الشخص', d=0.12, c=CORAL, halo=False)
+    a.draw(D.lines_of_talk(400, 4), -350, 70, 'كلام الشخص', d=0.9, z=5)
+    a.text('»', -392, 190, 110, 'تحت صورته', d=0.12, c=CORAL, halo=False)
+    a.person(560, g + 40, 420, 'وبعدين يحط', dt=0.1, flip=True, poses=[(None, 'hold'), ('كلام الشخص', 'point')], **br)
+    a.text('كلامه هو', 440, -150, 100, 'نفسه تحت', d=0.4, mark='هو')
+
+    # Humans of New York
+    a = c[9]
+    a.shot('وصفحته اللي', 0, 0, 1.12, -0.4, d=0.95)
+    for i in range(5):
+        x = 460 - 230 * i
+        a.draw(D.polaroid(170, 200, ((206, 222, 226), (232, 214, 196), (214, 226, 206), (226, 210, 216), (212, 212, 230))[i]), x - 85, 60, 'وصفحته اللي', dt=0.13 * i - 0.05, d=0.22, wash_d=0.2, sound='paper', until='صار يتابعها', until_dt=0.1)
+        a.person(x, 196, 104, 'وصفحته اللي', dt=0.13 * i + 0.1, d=0.25, z=5, c=(TEAL, OCHRE, GREEN, ROSE, DUSK)[i], poses=[(None, ('stand', 'wave', 'hands', 'look', 'cheer')[i])], until='صار يتابعها', until_dt=0.1)
+    a.names('هيومنز أوف نيويورك', 'Humans of New York', 0, -200, 'هيومنز أوف', 'نيويورك» صار', size=116)
+    a.shot('صار يتابعها', 0, 60, 0.96, 0.4, d=1.0)
+    a.draw(D.peoplegrid(38, 5), -850, 100, 'صار يتابعها', d=1.2, wash_d=0.9)
+    a.text('ملايين', 0, 500, 150, 'الملايين.', dt=-0.1, d=0.4, c=CORAL)
+
+    # the book, first on the list
+    a = c[10]
+    a.shot('وفي ألفين وثلاثطعش', 0, 0, 1.04, 0.4, d=0.95)
+    a.blob(330, 20, 860, 800, DUSK, 0.24, 'وفي ألفين وثلاثطعش')
+    a.text('2013', -470, -300, 150, 'وفي ألفين وثلاثطعش', d=0.4, c=CORAL)
+    a.draw(D.closedbook(360, 470, DUSK), 150, -230, 'طلع كتابه', d=0.5, wash_d=0.4)
+    a.text('هيومنز\nأوف\nنيويورك', 344, -90, 68, 'طلع كتابه', dt=0.3, d=0.5, halo=False, c=WHITE)
+    a.card(-470, 110, 700, 500, 'في قائمة نيويورك', dt=-0.3, d=0.45)
+    a.text('نيويورك تايمز', -470, -70, 70, 'في قائمة نيويورك', d=0.45, halo=False)
+    a.text('New York Times', -470, 10, 48, 'في قائمة نيويورك', dt=0.35, d=0.4, font='latin', en=True, halo=False)
+    for i in range(3):
+        a.text(str(i + 1), -220, 104 + 88 * i, 66, 'في قائمة نيويورك', dt=0.35 + 0.1 * i, d=0.12, halo=False, c=CORAL if i == 0 else INK)
+        a.draw(D.lines_of_talk(400 - 60 * i, 1), -680 + 60 * i, 98 + 88 * i, 'في قائمة نيويورك', dt=0.4 + 0.1 * i, d=0.2, z=5, sound='none')
+    a.draw(D.medal(54), 520, 210, 'المركز الأول', d=0.35, wash_d=0.25, z=6, pop=True)
+    a.text('1', 520, 206, 60, 'المركز الأول', dt=0.2, d=0.1, halo=False, z=7)
+    a.ring(-440, 100, 620, 104, 'الأكثر مبيعًا', dt=0.0)
+    a.text('الأكثر مبيعًا', -470, 440, 80, 'الأكثر مبيعًا', d=0.5, font='note')
+
+    # a confession
+    a = c[11]
+    a.shot('وأنا أعترف لك', 240, 0, 1.18, -0.5, d=0.95)
+    a.ground(-880, 880, g, 'وأنا أعترف لك')
+    a.person(300, g + 22, 420, 'وأنا أعترف لك', flip=True, poses=[(None, 'hands'), ('وقفني في الشارع', 'look'), ('أول شي بيجي', 'think'), ('وش يبي ذا', 'shrug')], **me)
+    a.text('أعترف لك…', 300, -190, 110, 'أعترف لك', d=0.5, font='note', until='لو واحد وقفني')
+    a.shot('لو واحد وقفني', -60, 0, 1.0, 0.4, d=0.9)
+    a.person(-560, g + 22, 420, 'لو واحد وقفني', poses=[(None, 'wave'), ('وسألني عن', 'ask')], **br)
+    a.says('وحياتك؟', -290, -130, 380, 156, 'وسألني عن', 84, 'left', ASK, pop=True)
+    a.draw(D.cloud(560, 230, None, 'left'), 60, -330, 'أول شي بيجي', d=0.6, wash_d=0.4, z=4)
+    a.text('وش يبي ذا؟', 340, -212, 92, 'وش يبي ذا', d=0.4, halo=False, z=6)
+
+    # the opposite happened: people like to be asked something real
+    a = c[12]
+    a.shot('بس اللي صار', 0, 0, 1.08, 0.5, d=0.95)
+    a.text('اللي صار…', 10, -270, 92, 'بس اللي صار', dt=0.1, d=0.5, font='note')
+    a.draw(D.uturn(520, 220), -240, 40, 'كان عكس', dt=-0.2, d=0.55)
+    a.text('العكس', 10, 160, 150, 'كان عكس', d=0.35, mark='العكس')
+    b = c[13]
+    b.shot('الناس يحبون', 0, 0, 1.04, -0.4, d=0.95)
+    b.ground(-900, 900, g, 'الناس يحبون')
+    b.person(0, g + 22, 430, 'الناس يحبون', poses=[(None, 'ask')], **br)
+    b.line('شي حقيقي؟', 0, -18, 'عن شي حقيقي', 88, 'left', c=ASK)
+    for i, x in enumerate((-780, -560, 480, 700)):
+        b.person(x, g + 16, 350, 'الناس يحبون', dt=0.1 + 0.08 * i, c=(TEAL, OCHRE, ROSE, BLUE)[i], poses=[(None, 'look'), ('عن شي حقيقي', 'cheer')])
+        b.draw(D.heart(34), x, -100, 'عن شي حقيقي', dt=0.1 + 0.12 * i, d=0.2, wash_d=0.2, pop=True)
+
+    # and we are afraid to
+    a = c[14]
+    a.shot('وإحنا نخاف نسأل', 0, 0, 1.12, 0.4, d=0.95)
+    a.ground(-820, 820, g, 'وإحنا نخاف نسأل')
+    a.person(-250, g + 22, 420, 'وإحنا نخاف نسأل', c=YOU, poses=[(None, 'sad'), ('ونحسبها بتكون', 'think')])
+    a.person(560, g + 22, 420, 'وإحنا نخاف نسأل', dt=0.1, tone=PALE, flip=True, poses=[(None, 'stand')])
+    a.q(-60, -90, 'نخاف نسأل', 0.95, tail='left')
+    a.draw(D.lock(), -52, -70, 'نخاف نسأل', dt=0.35, d=0.25, s=0.66, wash_d=0.2, z=9, pop=True)
+    a.text('محرجة؟', 330, -260, 124, 'بتكون محرجة', d=0.4, c=CORAL)
+
+    # the study of 2021
+    a = c[15]
+    a.shot('في ألفين وواحد وعشرين', 380, 0, 1.12, -0.4, d=0.95)
+    a.study(440, -30, '2021', 'جامعة شيكاغو', 'University of Chicago', 'في ألفين وواحد وعشرين', 'من جامعة شيكاغو', w=760, h=390)
+    a.shot('سووا اثنعش تجربة', -60, 0, 0.98, 0.4, d=0.95)
+    a.text('12', -170, -300, 150, 'سووا اثنعش تجربة', d=0.25, c=CORAL)
+    a.text('تجربة', -390, -290, 80, 'سووا اثنعش تجربة', dt=0.3, d=0.25, font='note')
+    a.draw(D.peoplegrid(18, 4), -930, -130, 'على أكثر من ألف', d=0.9, wash_d=0.6)
+    a.text('+1,800', -520, 250, 150, 'ألف وثمانمية شخص', dt=-0.1, d=0.8, en=True, c=CORAL)
+    a.text('أغلبهم غرباء', -520, 390, 84, 'أغلبهم غرباء', d=0.5, font='note', mark='غرباء')
+
+    # small talk, and the talk under the water
+    a = c[16]
+    a.shot('بعضهم تكلموا', 0, -150, 1.14, 0.4, d=0.95)
+    a.draw(D.iceberg(), -330, 20, 'بعضهم تكلموا', dt=-0.1, d=0.9, s=1.10, wash_d=0.7)
+    a.text('كلام سطحي', -470, -290, 96, 'كلام سطحي', d=0.5)
+    a.draw(D.weather(), 250, -370, 'عن الطقس', d=0.4, s=1.1, wash_d=0.3, until='وبعضهم أسئلة', until_dt=0.1)
+    a.says('الجو حر اليوم', 430, -110, 480, 130, 'عن الطقس مثلًا', 66, 'left', dt=0.25)
+    a.shot('وبعضهم أسئلة', 0, 80, 0.98, -0.3, d=0.95)
+    a.text('أسئلة أعمق', 560, 330, 104, 'أسئلة أعمق', d=0.5, mark='أعمق')
+    for i, (x, y) in enumerate(((-620, 190), (-480, 370), (-700, 480))):
+        a.q(x, y, 'أسئلة أعمق', 0.8, dt=0.14 * i + 0.1, tail='right')
+    a.text('عن حياتهم', 560, 450, 80, 'عن حياتهم.', d=0.35, font='note')
+
+    # less awkward, and nicer than they thought (heights show the direction only)
+    a = c[17]
+    a.shot('واللي صار إن', 0, 0, 1.0, 0.4, d=0.95)
+    for x, title, cue, h0, h1, col0, col1 in ((470, 'الإحراج', 'كانت أقل إحراج', 330, 130, CORAL, GREEN), (-470, 'المتعة', 'وأمتع من اللي', 150, 350, GREY, GREEN)):
+        a.card(x, 10, 780, 720, 'واللي صار إن' if x > 0 else cue, dt=0 if x > 0 else -0.25, d=0.45)
+        a.text(title, x, -270, 96, cue, dt=-0.2, d=0.35, halo=False)
+        a.draw(D.box(170, h0, col0), x + 70, 230 - h0, cue, d=0.4, wash_d=0.4, grow='up', z=4)
+        a.draw(D.box(170, h1, col1), x - 240, 230 - h1, cue, dt=0.3, d=0.5, wash_d=0.5, grow='up', z=4)
+        a.text('توقعوا', x + 155, 296, 60, cue, dt=0.1, d=0.25, font='note', halo=False)
+        a.text('اللي صار', x - 155, 296, 60, cue, dt=0.4, d=0.3, font='note', halo=False)
+    e = Cell(p, c[17].x, c[17].y + 1560)
+    e.shot('والناس كانوا يستقلّون', 0, 0, 1.06, -0.4, d=1.0)
+    e.ground(-880, 880, g, 'والناس كانوا يستقلّون')
+    e.person(420, g + 22, 420, 'والناس كانوا يستقلّون', c=YOU, flip=True, poses=[(None, 'think'), ('مهتم يعرف', 'cheer')])
+    e.person(-380, g + 22, 420, 'والناس كانوا يستقلّون', dt=0.1, c=TEAL, poses=[(None, 'stand'), ('مهتم يعرف', 'hands')])
+    e.draw(D.cloud(360, 210, None, 'left'), 230, -330, 'يستقلّون قد إيش', d=0.45, wash_d=0.3)
+    e.draw(D.heart(24), 410, -232, 'يستقلّون قد إيش', dt=0.3, d=0.2, wash_d=0.2, z=6)
+    e.text('حسبته كذا', 60, -230, 60, 'يستقلّون قد إيش', dt=0.4, d=0.35, font='note')
+    e.draw(D.heart(118), -380, -190, 'مهتم يعرف', d=0.4, wash_d=0.35, pop=True)
+    e.text('مهتم فيك\nأكثر مما تحسب', 40, 170, 74, 'مهتم يعرف', dt=0.25, d=0.8, mark='أكثر')
+    # the fear is small, its shadow is big
+    f = Cell(p, e.x - 2300, e.y)
+    f.shot('يعني الإحراج', -40, 0, 1.04, 0.4, d=0.95)
+    f.ground(-900, 900, g, 'يعني الإحراج')
+    f.draw(D.monster(620, 640), -760, g, 'يعني الإحراج', dt=0.0, d=0, wash_d=0.9, z=1, sound='brush')
+    f.text('الإحراج', -450, -330, 96, 'يعني الإحراج', dt=0.35, d=0.4, c=CORAL)
+    f.shot('غالبًا أصغر', 300, 120, 1.5, -0.5, d=0.9)
+    f.draw(D.mouse(), 260, g + 2, 'غالبًا أصغر', dt=-0.15, d=0.4, wash_d=0.3, z=4)
+    f.draw(D.lens(128), 372, 342, 'أصغر بكثير', dt=0.0, d=0.35, wash_d=0.3, z=6)
+    f.text('أصغر بكثير', 350, 90, 96, 'أصغر بكثير', d=0.45, mark='أصغر')
+    return p
+
+
+def door5():
+    p = Page('door5', 8)
+    c = cells(p, 21)
+    g = 390
+    wi, ov, sage = dict(c=WILBUR, tie=True), dict(c=ORVILLE, tie=True), dict(c=DUSK, tie=True)
+
+    # the bicycle shop
+    a = c[0]
+    a.shot(None, 250, 0, 1.08, 0.4)
+    a.ground(-930, 930, g, None, dt=-0.2)
+    a.door(560, -110, 250, 500, DUSK, [dict(cue='والباب الخامس', dt=0.1, to=1, d=0.7)], number=5, dt=-0.4, d=0.6)
+    a.draw(D.bikeshop(), -500, g, 'والباب الخامس', dt=0.1, d=0.9, wash_d=0.6)
+    a.text('دراجات', -120, g - 344, 78, 'محل الدراجات', d=0.4, halo=False)
+
+    # America, 1899: two brothers
+    a = c[1]
+    a.shot('في ألف وثمانمية وتسعة', 0, 0, 1.04, -0.4, d=0.95)
+    a.ground(-900, 900, g, 'في ألف وثمانمية وتسعة')
+    a.text('1899', 0, -310, 170, 'في ألف وثمانمية وتسعة', dt=0.2, d=0.8, c=CORAL)
+    a.text('أمريكا', 0, -180, 74, 'في أمريكا،', d=0.3, font='note')
+    a.person(420, g + 22, 420, 'كان فيه أخوين', flip=True, poses=[(None, 'stand'), ('ويلبر وأورفيل', 'wave')], **wi)
+    a.person(-420, g + 22, 420, 'كان فيه أخوين', dt=0.15, poses=[(None, 'stand'), ('وأورفيل رايت', 'wave')], **ov)
+    a.names('ويلبر', 'Wilbur', 640, -160, 'ويلبر وأورفيل', size=92, en_dt=0.25)
+    a.names('أورفيل', 'Orville', -640, -160, 'وأورفيل رايت', size=92, en_dt=0.25)
+    a.names('رايت', 'Wright', 0, 60, 'رايت، عندهم', dt=-0.2, en_dt=0.1, size=130, mark='رايت')
+
+    # they sell bicycles and mend them
+    a = c[2]
+    a.shot('عندهم محل صغير', 0, 0, 1.04, 0.4, d=0.95)
+    a.ground(-900, 900, g, 'عندهم محل صغير')
+    a.person(120, g + 22, 410, 'عندهم محل صغير', poses=[(None, 'wave'), ('يبيعون الدراجات', 'point')], **wi)
+    a.draw(D.bicycle(), 300, g, 'يبيعون الدراجات', dt=-0.2, d=0.6, s=1.05, wash_d=0.45)
+    a.draw(D.pricetag(190, 90), 600, -60, 'يبيعون الدراجات', dt=0.3, d=0.3, wash_d=0.2, z=6)
+    a.text('للبيع', 712, -18, 56, 'يبيعون الدراجات', dt=0.45, d=0.2, halo=False, z=7)
+    a.person(-140, g + 22, 410, 'ويصلّحونها', dt=-0.2, flip=True, poses=[(None, 'hold')], **ov)
+    a.draw(D.bicycle(), -800, g, 'ويصلّحونها', dt=-0.15, d=0.5, s=1.05, wash_d=0.4)
+    a.draw(D.wrench(), -330, 40, 'ويصلّحونها', d=0.3, s=1.1, wash_d=0.25, z=6, pop=True)
+
+    # no degrees, no contacts, a strange dream
+    a = c[3]
+    a.shot('ما عندهم شهادات', 0, 0, 1.08, -0.4, d=0.95)
+    a.draw(D.diploma(), 180, -190, 'ما عندهم شهادات', dt=-0.1, d=0.45, s=1.4, wash_d=0.35)
+    a.cross(410, -20, 440, 310, 'شهادات جامعية', dt=0.25)
+    a.text('شهادات', 410, 240, 84, 'شهادات جامعية', d=0.35, font='note')
+    a.crowd((-560, -410, -260), 170, 330, 'ولا معارف في العلم', dt=-0.1, poses=[(None, 'think')], tie=True)
+    a.cross(-410, 10, 440, 310, 'ولا معارف في العلم', dt=0.4)
+    a.text('معارف في العلم', -410, 240, 84, 'ولا معارف في العلم', dt=0.1, d=0.5, font='note')
+    a = c[4]
+    a.shot('وكان عندهم حلم', 0, 0, 1.04, 0.4, d=0.95)
+    a.ground(-900, 900, g, 'وكان عندهم حلم')
+    a.person(-30, g + 22, 400, 'وكان عندهم حلم', poses=[(None, 'think'), ('يبون يطيرون', 'cheer')], **wi)
+    a.person(-270, g + 22, 400, 'وكان عندهم حلم', dt=0.1, flip=True, poses=[(None, 'think'), ('يبون يطيرون', 'cheer')], **ov)
+    a.draw(D.cloud(900, 330, None, None), -620, -390, 'حلم غريب', d=0.7, wash_d=0.5, z=2)
+    a.draw(D.flyer(), -170, -230, 'يبون يطيرون', dt=-0.45, d=0.6, s=0.62, wash_d=0.45, z=4)
+    a.text('حلم غريب', 560, -60, 104, 'حلم غريب', dt=0.1, d=0.5, mark='غريب')
+
+    # what was known then: little, and scattered
+    a = c[5]
+    a.shot('والمعلومات عن الطيران', 0, 0, 1.0, -0.4, d=0.9, dt=0.3)
+    spots = ((620, -170, 150, 190, 0.0), (-800, -330, 130, 170, 0.0), (560, 200, 130, 160, 0.0), (-620, 190, 150, 190, 0.0), (-120, -380, 120, 150, 0.0))
+    for i, (x, y, w, h, _) in enumerate(spots):
+        a.draw(D.sheet(w, h, 4), x, y, 'والمعلومات عن الطيران' if i < 3 else 'كانت قليلة', dt=0.22 * (i if i < 3 else i - 3), d=0.3, wash_d=0.25)
+    a.text('قليلة', 0, -50, 140, 'كانت قليلة', d=0.35)
+    for i, (x0, y0, x1, y1) in enumerate(((90, 40, 560, 230), (-130, 40, -480, 220), (120, -110, 600, -110), (-150, -120, -660, -220))):
+        a.draw(D.thin_arrow([(x0, y0), ((x0 + x1) / 2, (y0 + y1) / 2 - 24), (x1, y1)]), 0, 0, 'وكل شي في مكان', dt=0.12 * i, d=0.2, sound='pencil')
+    a.text('كل شي في مكان', 0, 90, 72, 'وكل شي في مكان', dt=0.1, d=0.5, font='note')
+
+    # who are we to write to scientists?
+    a = c[6]
+    a.shot('وش لو قالوا', 0, 0, 1.06, 0.5, d=0.95)
+    a.ground(-880, 880, g, 'وش لو قالوا')
+    a.person(620, g + 22, 400, 'وش لو قالوا', flip=True, poses=[(None, 'think'), ('إحنا مين', 'shrug')], **wi)
+    a.person(400, g + 22, 400, 'وش لو قالوا', dt=0.1, flip=True, poses=[(None, 'think'), ('إحنا مين', 'shrug'), ('بيضحكون', 'sad')], **ov)
+    a.text('وش لو؟', -60, -230, 140, 'وش لو قالوا', dt=0.1, d=0.35, mark='وش لو؟', until='إحنا مين')
+    a.line('إحنا مين؟', 400, -10, 'إحنا مين', 96, 'left')
+    for i, x in enumerate((-760, -590, -420)):
+        a.person(x, g + 14, 350, 'نكتب لعلماء', dt=0.08 * i - 0.1, tone=PALE, tie=True, poses=[(None, 'stand'), ('بيضحكون', 'cheer')])
+    a.text('هههههه', -590, -70, 110, 'بيضحكون', d=0.5, c=CORAL)
+
+    # years alone, repeating the mistakes of others
+    a = c[7]
+    a.shot('كان بيجربون', 0, 0, 1.0, -0.4, d=0.95)
+    a.ground(-930, 930, g, 'كان بيجربون')
+    for i in range(4):
+        a.draw(D.calendar(170, 150), 660 - 210 * i, -400 + 130, 'لحالهم سنين', dt=0.13 * i - 0.1, d=0.25, wash_d=0.2)
+    a.text('سنين', -330, -200, 120, 'سنين، ويعيدون', dt=-0.3, d=0.3)
+    for i, x in enumerate((560, 60, -440)):
+        a.draw(D.flyer(), x, 80, 'لحالهم سنين' if i == 0 else 'ويعيدون أخطاء', dt=(0, 0, 0.35)[i], d=0.35, s=0.36, wash_d=0.25, z=4, moves=[dict(cue='لحالهم سنين' if i == 0 else 'ويعيدون أخطاء', dt=(0.55, 0.4, 0.75)[i], x=-70, y=196, r=-24, d=0.35)])
+        a.cross(x - 60, 270, 220, 150, 'لحالهم سنين' if i == 0 else 'ويعيدون أخطاء', dt=(0.95, 0.75, 1.1)[i], d=0.22)
+    a.text('نفس الخطأ', -30, 452, 72, 'أخطاء غيرهم', d=0.4, font='note', mark='نفس')
+
+    # Wilbur writes a letter to the Smithsonian
+    a = c[8]
+    a.shot('بس ويلبر جلس', 380, 0, 1.12, 0.5, d=0.95)
+    a.ground(-930, 930, g, 'بس ويلبر جلس')
+    a.draw(D.meeting(560, 170), 240, 170, 'بس ويلبر جلس', d=0.45, wash_d=0.35, z=4)
+    a.person(560, 336, 380, 'بس ويلبر جلس', dt=0.1, bust=True, z=2, flip=True, poses=[(None, 'sit'), ('وكتب رسالة', 'hold')], **wi)
+    a.text('ويلبر', 640, -100, 66, 'بس ويلبر جلس', dt=0.35, d=0.25, font='note')
+    a.draw(D.sheet(130, 160, 5), 330, 14, 'وكتب رسالة', d=0.5, wash_d=0.3, z=6, until='لمؤسسة سميثسونيان', until_dt=0.05)
+    a.draw(D.pen(), 420, -20, 'وكتب رسالة', dt=0.1, d=0.25, s=0.8, wash_d=0.2, z=7, until='لمؤسسة سميثسونيان', until_dt=0.05)
+    a.shot('لمؤسسة سميثسونيان', -160, 0, 0.98, -0.4, d=1.0)
+    a.draw(D.letter(), 250, -40, 'لمؤسسة سميثسونيان', dt=0.05, d=0.2, s=0.5, wash_d=0.2, z=7, moves=[dict(cue='لمؤسسة سميثسونيان', dt=0.4, x=-210, y=-120, d=0.5), dict(cue='لمؤسسة سميثسونيان', dt=0.95, x=-520, y=20, d=0.5), dict(cue='سميثسونيان، من', dt=0.55, x=-830, y=330, s=0.5, a=0, d=0.6)])
+    a.draw(D.institute(), -930, g - 480, 'لمؤسسة سميثسونيان', dt=-0.1, d=0.9, wash_d=0.7, z=2)
+    a.names('سميثسونيان', 'Smithsonian', -120, -330, 'سميثسونيان، من', size=96, en_dt=0.3)
+    for i in range(5):
+        a.draw(D.star(24), -720 + 62 * i, -190, 'من أشهر المؤسسات', dt=0.1 * i, d=0.2, wash_d=0.18, pop=True)
+
+    # a clear request
+    a = c[9]
+    a.shot('وطلبه كان جدًا', 0, 0, 1.04, 0.4, d=0.95)
+    a.draw(D.sheet(920, 780, 0, title=False), -600, -360, 'وطلبه كان جدًا', dt=-0.1, d=0.55, wash_d=0.4, z=2)
+    a.text('طلب واضح', -140, -255, 110, 'جدًا واضح', d=0.5, halo=False, mark='واضح')
+    a.text('1', 230, -90, 100, 'أرسلوا لي', d=0.15, c=CORAL, halo=False)
+    a.text('اللي نشرتوه عن الطيران', -190, -90, 74, 'أرسلوا لي', dt=0.15, d=1.2, halo=False)
+    a.draw(D.flyer(), -170, 20, 'عن الطيران، وأسماء', dt=-0.2, d=0.4, s=0.26, wash_d=0.3, z=5)
+    a.text('2', 230, 140, 100, 'وأسماء الكتب', d=0.15, c=CORAL, halo=False)
+    a.text('كتب تنصحون فيها', -120, 140, 74, 'وأسماء الكتب', dt=0.15, d=0.9, halo=False)
+    a.draw(D.bookrow(7, 3, 110), -290, 330, 'اللي تنصحون فيها', d=0.45, wash_d=0.3, z=5)
+    a.person(640, g + 30, 420, 'وطلبه كان جدًا', dt=0.15, flip=True, poses=[(None, 'hold'), ('أرسلوا لي', 'point')], **wi)
+
+    # the sentence the owner loves (Wilbur Wright to the Smithsonian, 30 May 1899)
+    a = c[10]
+    a.shot('وكتب فيها جملة', 0, 0, 1.10, -0.5, d=0.95)
+    a.blob(0, -30, 1500, 760, TEAL, 0.24, 'وكتب فيها جملة')
+    a.draw(D.heart(40), 0, -330, 'جملة أحبها', dt=0.1, d=0.3, wash_d=0.25, pop=True)
+    a.text('«أنا متحمس…', 0, -170, 130, 'أنا متحمس', d=0.6)
+    a.text('بس مو واحد عنده\nنظرية غريبة»', 0, 30, 100, 'بس مو واحد', d=1.4)
+    a.text('ويلبر رايت · 1899', 0, 300, 64, 'نظرية غريبة', dt=0.2, d=0.6, font='note')
+
+    # short, small, no flattery, no begging
+    a = c[11]
+    a.shot('لاحظ معي', 330, -20, 1.18, 0.5, d=0.9)
+    a.draw(D.letter(), 180, -190, 'لاحظ معي', dt=-0.1, d=0.4, s=1.6, wash_d=0.3, z=3)
+    a.draw(D.lens(130), 420, -30, 'لاحظ معي', dt=0.2, d=0.45, wash_d=0.3, z=5)
+    a.shot('رسالة قصيرة', 0, 0, 1.0, -0.4, d=0.9)
+    for i, (t, cue, ok) in enumerate((('رسالة قصيرة', 'رسالة قصيرة', 1), ('طلب صغير', 'وطلب صغير', 1), ('مدح زايد', 'وما فيه مدح', 0), ('ترجّي', 'ولا حتى ترجّي', 0))):
+        y = -300 + 190 * i
+        a.text(t, -420, y, 100, cue, d=0.45, c=INK if ok else (150, 138, 124))
+        if ok:
+            a.draw(D.seal(44), -46, y, cue, dt=0.3, d=0.3, wash_d=0.2, z=6)
+        else:
+            a.cross(-420, y + 4, 330, 90, cue, dt=0.35)
+
+    # three weeks later
+    a = c[12]
+    a.shot('بعد قرابة ثلاث', 0, 0, 1.06, 0.4, d=0.95)
+    a.draw(D.calendar(440, 400), 260, -330, 'بعد قرابة ثلاث', dt=-0.1, d=0.45, wash_d=0.35)
+    for i in range(3):
+        a.draw(D.tick(54, CORAL, 10), 620 - 0, -236 + 76 * i, 'ثلاث أسابيع', dt=0.16 * i - 0.1, d=0.15, z=6)
+    a.text('3 أسابيع', 480, 170, 92, 'أسابيع جاه', dt=-0.15, d=0.4, font='note')
+    a.draw(D.letter(), -640, -260, 'جاه الرد', dt=-0.05, d=0.35, s=1.2, wash_d=0.3, z=3, pop=True)
+    a.text('الرد', -460, -330, 96, 'جاه الرد', dt=0.1, d=0.25, c=CORAL)
+    a.draw(D.sheet(280, 340, 8), -330, -40, 'قائمة كتب', d=0.45, wash_d=0.35, z=5)
+    a.draw(D.bookrow(6, 5, 190), -760, 310, 'كتب ومقالات', dt=0.1, d=0.45, wash_d=0.35, z=4)
+    a.text('كتب ومقالات', -480, 400, 84, 'ومقالات.', dt=-0.2, d=0.45, font='note')
+
+    # a year later: Octave Chanute
+    a = c[13]
+    a.shot('وبعدها بسنة', 0, 0, 1.04, -0.4, d=0.95)
+    a.ground(-900, 900, g, 'وبعدها بسنة')
+    a.text('بعد سنة', 560, -230, 92, 'وبعدها بسنة', d=0.35, font='note')
+    a.person(600, g + 22, 410, 'وبعدها بسنة', dt=0.1, flip=True, poses=[(None, 'hold'), ('عرّفه بنفسه', 'wave'), ('وطلب رأيه', 'ask')], **wi)
+    a.person(-330, g + 22, 410, 'لمهندس مشهور', poses=[(None, 'stand'), ('عرّفه بنفسه', 'look')], **sage)
+    a.names('أوكتاف شانوت', 'Octave Chanute', -380, -290, 'أوكتاف شانوت', 'شانوت، من', size=104)
+    a.draw(D.star(42), -120, -10, 'من أكبر خبراء', d=0.25, wash_d=0.2, pop=True)
+    a.text('خبير طيران', -640, 60, 66, 'خبراء الطيران', dt=-0.2, d=0.6, font='note')
+    a.draw(D.letter(), 140, 60, 'عرّفه بنفسه', dt=-0.1, d=0.3, s=0.72, wash_d=0.25, z=6, moves=[dict(cue='عرّفه بنفسه', dt=0.45, x=-190, y=-20, d=0.7)])
+    a.says('وش رأيك؟', 330, -90, 400, 150, 'وطلب رأيه', 80, 'right', ASK, pop=True)
+
+    # four days, then years of letters
+    a = c[14]
+    a.shot('وشانوت رد', 0, 0, 1.04, 0.4, d=0.95)
+    a.ground(-900, 900, g, 'وشانوت رد')
+    a.person(620, g + 22, 410, 'وشانوت رد', flip=True, poses=[(None, 'stand'), ('برسالة مشجعة', 'cheer'), ('وصاروا يتراسلون', 'hold')], **wi)
+    a.person(-620, g + 22, 410, 'وشانوت رد', dt=0.05, poses=[(None, 'hold'), ('برسالة مشجعة', 'point'), ('وصاروا يتراسلون', 'hold')], **sage)
+    for i in range(4):
+        a.card(250 - 170 * i, -290, 140, 140, 'بعد أربعة أيام', dt=0.13 * i - 0.1, d=0.2)
+        a.text(str(i + 1), 250 - 170 * i, -294, 92, 'بعد أربعة أيام', dt=0.13 * i, d=0.12, halo=False, c=CORAL if i == 3 else INK)
+    a.text('أيام', -430, -290, 80, 'أيام برسالة', dt=-0.1, d=0.2, font='note')
+    a.draw(D.letter(), -440, 0, 'برسالة مشجعة', dt=-0.1, d=0.3, s=0.8, wash_d=0.25, z=6, until='وصاروا يتراسلون', moves=[dict(cue='برسالة مشجعة', dt=0.4, x=620, y=-40, d=0.7)])
+    for i in range(5):
+        go = 1 if i % 2 else -1
+        a.draw(D.letter(), -110 if go > 0 else -20, -150 + 78 * i, 'وصاروا يتراسلون', dt=0.18 * i, d=0.15, s=0.34, wash_d=0.15, z=6, quiet=True, moves=[dict(cue='وصاروا يتراسلون', dt=0.18 * i + 0.1, x=go * 330, d=0.8)])
+        a.draw(D.thin_arrow([(0, 0), (go * 60, -8), (go * 120, 0)]), go * 60, -116 + 78 * i, 'وصاروا يتراسلون', dt=0.18 * i + 0.1, d=0.2, sound='none')
+    a.text('سنين', 0, 340, 100, 'يتراسلون سنين', dt=0.2, d=0.35, mark='سنين')
+
+    # 1903
+    a = c[15]
+    a.shot('في ألف وتسعمية وثلاثة', 0, 0, 1.0, -0.4, d=1.0)
+    a.draw(D.dunes(1900), -950, g, 'في ألف وتسعمية وثلاثة', dt=-0.2, d=0.7, wash_d=0.6, z=1)
+    a.text('1903', -500, -290, 180, 'في ألف وتسعمية وثلاثة', dt=0.1, d=0.8, c=CORAL)
+    a.draw(D.flyer(), 420, 250, 'طاروا الأخوين', dt=-0.7, d=0.7, s=0.82, wash_d=0.5, z=4, moves=[dict(cue='طاروا الأخوين', dt=0.15, x=-160, y=-190, r=4, d=1.6), dict(cue='وأول طيران', dt=0.3, x=-590, y=-260, r=1, d=2.4), dict(cue='اثنعش ثانية', dt=0.0, x=-800, y=-230, r=-2, d=2.0)])
+    a.person(800, g + 8, 260, 'طاروا الأخوين', poses=[(None, 'wave'), ('وأول طيران', 'cheer')], flip=True, **wi)
+    a.text('أول طيران بمحرك', 420, 60 - 330, 84, 'وأول طيران', d=0.8, font='note')
+    a.spinning(640, 0, 96, 'فيها محرك', 'بس. طيب', 1)
+    a.text('12', 420, -10, 180, 'اثنعش ثانية', d=0.5, count={'from': 0, 'to': 12}, c=CORAL)
+    a.text('ثانية', 420, 120, 80, 'ثانية بس', d=0.25, font='note')
+
+    # why it worked
+    a = c[16]
+    a.shot('طيب ليش نفع', 0, 0, 1.10, 0.5, d=0.95)
+    a.text('ليش نفع؟', 60, -270, 140, 'ليش نفع', d=0.4, mark='نفع؟')
+    a.draw(D.letter(), 180, -110, 'لأن طلبهم', d=0.4, s=1.5, wash_d=0.3, z=3)
+    for i, (t, cue) in enumerate((('صغير', 'كان صغير'), ('واضح', 'وواضح، ويبيّن'), ('جادّ', 'إنهم جادين'))):
+        a.draw(D.seal(38), -150, -90 + 135 * i, cue, dt=0.1, d=0.25, wash_d=0.2)
+        a.text(t, -350, -90 + 135 * i, 104, cue, d=0.3)
+    b = c[17]
+    b.shot('وسهل على أي أحد', 0, 0, 1.08, -0.4, d=0.95)
+    b.ground(-860, 860, g, 'وسهل على أي أحد')
+    b.person(-300, g + 22, 420, 'وسهل على أي أحد', c=TEAL, poses=[(None, 'look'), ('حاضر، أبشر', 'cheer')])
+    b.person(480, g + 22, 420, 'وسهل على أي أحد', dt=0.1, flip=True, poses=[(None, 'hold')], **wi)
+    b.draw(D.letter(), 200, 60, 'وسهل على أي أحد', dt=0.25, d=0.3, s=0.6, wash_d=0.25, z=6)
+    b.line('حاضر، أبشر', -300, -8, 'حاضر، أبشر', 104, 'right', pop=True)
+
+    # the study of 2008
+    a = c[18]
+    a.shot('وفي ألفين وثمانية', 330, 0, 1.12, 0.4, d=0.95)
+    a.study(400, -40, '2008', 'جامعة ستانفورد', 'Stanford University', 'وفي ألفين وثمانية', 'من جامعة ستانفورد', w=760, h=390)
+    a.shot('خلوا ناس', -100, 0, 0.98, -0.4, d=0.95)
+    a.ground(-930, 60, g, 'خلوا ناس')
+    a.person(-160, g + 22, 370, 'خلوا ناس', c=YOU, flip=True, poses=[(None, 'ask')])
+    a.crowd((-830, -690, -550), g + 14, 330, 'من غرباء', dt=-0.3, poses=[(None, 'look')])
+    a.says('ممكن تساعدني؟', -420, -120, 520, 150, 'يطلبون مساعدة', 72, 'right', ASK)
+
+    # how many will say yes? (heights show the direction; the number is theirs)
+    a = c[19]
+    a.shot('وقبلها سألوهم', 0, 0, 1.04, 0.4, d=0.95)
+    a.text('كم واحد بيوافق؟', -90, -310, 104, 'كم واحد', d=0.7, mark='بيوافق؟')
+    a.ground(-640, 640, 270, 'وقبلها سألوهم')
+    a.draw(D.box(230, 210, GREY), 150, 60, 'بيوافق؟', dt=0.3, d=0.5, wash_d=0.5, grow='up', z=3)
+    a.text('توقعوا', 265, 340, 78, 'بيوافق؟', dt=0.5, d=0.3, font='note')
+    a.draw(D.box(230, 420, GREEN), -380, -150, 'أقل من الحقيقة', dt=0.2, d=0.6, wash_d=0.6, grow='up', z=3)
+    a.text('الحقيقة', -265, 340, 78, 'أقل من الحقيقة', dt=0.4, d=0.35, font='note')
+    a.text('أقل، لين 50% تقريبًا', 300, -150, 74, 'لين خمسين بالمية', d=0.7, c=CORAL)
+
+    # more people say yes than you think
+    a = c[20]
+    a.shot('يعني اللي تخاف', 0, 0, 1.0, -0.4, d=0.95)
+    a.ground(-930, 930, g, 'يعني اللي تخاف')
+    a.person(720, g + 22, 410, 'يعني اللي تخاف', c=YOU, flip=True, poses=[(None, 'think'), ('يوافقون أكثر', 'cheer')])
+    for i in range(7):
+        x = 400 - 190 * i
+        a.person(x, g + 14 + 8 * (i % 2), 340, 'يعني اللي تخاف', dt=0.1 + 0.06 * i, c=(TEAL, OCHRE, ROSE, BLUE, OLIVE, DUSK, GREEN)[i], poses=[(None, 'stand'), ('يوافقون أكثر', 'wave' if i != 3 else 'stand')])
+        if i != 3:
+            a.draw(D.tick(60, GREEN, 13), x - 30, -90, 'يوافقون أكثر', dt=0.12 * i, d=0.16)
+    a.text('يوافقون أكثر مما تتوقع', -80, -260, 104, 'أكثر بكثير', dt=-0.2, d=0.9, mark='أكثر')
+
+    # a company that sells aeroplanes
+    e = Cell(p, c[20].x, c[20].y + 1560)
+    e.shot('والأخوين رايت بعد', 0, 0, 1.04, 0.4, d=1.0)
+    e.ground(-900, 900, g, 'والأخوين رايت بعد')
+    e.draw(D.tower(340, 500, TEAL, 5, 4), 440, g, 'أسسوا شركة', dt=-0.5, d=0.7, wash_d=0.5)
+    e.label('رايت', 610, -170, 'أسسوا شركة', 64)
+    e.person(300, g + 22, 400, 'والأخوين رايت بعد', dt=0.1, poses=[(None, 'stand'), ('وصاروا يبيعون', 'cheer')], **wi)
+    e.person(120, g + 22, 400, 'والأخوين رايت بعد', dt=0.2, flip=True, poses=[(None, 'stand'), ('وصاروا يبيعون', 'point')], **ov)
+    for i, (x, y, s) in enumerate(((-420, -230, 0.62), (-520, 60, 0.70))):
+        e.draw(D.flyer(), x, y, 'وصاروا يبيعون', dt=0.25 * i - 0.1, d=0.45, s=s, wash_d=0.35, z=3)
+    e.draw(D.pricetag(230, 110), -240, 110, 'الطيارات.', dt=-0.1, d=0.3, wash_d=0.25, z=6)
+    e.text('للبيع', -104, 162, 68, 'الطيارات.', dt=0.1, d=0.2, halo=False, z=7)
+    return p
+
+
+def pattern():
+    p = Page('pattern', 9)
+    c = cells(p, 6)
+    g = 390
+
+    # five doors, five people, one move
+    a = c[0]
+    a.shot(None, 0, 0, 1.0, 0.3)
+    a.ground(-960, 960, g, None, dt=-0.3)
+    xs = (735, 368, 0, -368, -735)
+    who = (('كريس', 'كريس سأل بوب', 'طريقه؟', 'عن طريقه، ونوف', dict(c=CHRIS)), ('نوف', 'ونوف سألت', 'رأيها؟', 'عن رأيها', dict(c=NOUF, cloak=NOUF_S)), ('كارنيجي', 'وكارنيجي سأل', 'شغله؟', 'عن شغله', dict(c=CARNEGIE, tie=True)),
+           ('براندون', 'وبراندون سأل', 'حياتهم؟', 'عن حياتهم', dict(c=BRANDON)), ('الأخوين رايت', 'والأخوين رايت سألوا', 'خبرتهم؟', 'عن اللي يعرفه', dict(c=WILBUR, tie=True)))
+    for i, x in enumerate(xs):
+        a.door(x + 78, 20, 160, 370, DOORS[i][1], [dict(cue='وش اللي يجمع', dt=0.13 * i, to=1, d=0.5)], number=i + 1, dt=0.1 * i - 0.3, d=0.45)
+    for i, (name, cue, t, t_cue, look) in enumerate(who):
+        x = xs[i]
+        a.person(x - 88, g + 18, 290, cue, poses=[(None, 'wave'), (t_cue, 'ask')], z=6, **look)
+        a.text(name, x - (20 if i < 4 else 0), 458, 50, cue, dt=0.1, d=0.35, font='note')
+        a.says(t, x - 40, -4, 268, 120, t_cue, 60, 'left', ASK, pop=True, z=6)
+    a.shot('كريس سأل', 270, 10, 1.10, -0.3, d=0.9)
+    a.shot('وكارنيجي سأل', 0, 10, 1.10, 0.3, d=1.0)
+    a.shot('وبراندون سأل', -270, 10, 1.10, -0.3, d=1.0)
+    a.shot('وكلهم سألوا', 0, -30, 0.98, 0.0, d=1.0)
+    a.text('سألوا قبل ما يطلبون', -110, -300, 112, 'قبل ما يطلبون', dt=-0.25, d=0.8, mark='سألوا')
+
+    # ask them about themselves and they talk, feel respected, and offer to help
+    a = c[1]
+    a.shot('لما تسأل الشخص', 0, 0, 1.08, -0.4, d=0.95)
+    a.ground(-860, 860, g, 'لما تسأل الشخص')
+    a.person(440, g + 22, 420, 'لما تسأل الشخص', c=YOU, flip=True, poses=[(None, 'ask'), ('بيتكلم،', 'look'), ('هو اللي يعرض', 'cheer')])
+    a.person(-440, g + 22, 420, 'لما تسأل الشخص', dt=0.1, c=TEAL, poses=[(None, 'look'), ('بيتكلم،', 'talk'), ('إنك تحترمه', 'hands'), ('هو اللي يعرض', 'hold')])
+    a.q(230, -90, 'عن نفسه أو', 1.2, tail='right')
+    a.text('عن نفسه… عن خبرته', 0, -300, 84, 'عن نفسه أو', d=0.8, font='note', until='بيتكلم،')
+    a.bubble(-210, -130, 380, 170, 'بيتكلم،', 'left', until='هو اللي يعرض')
+    a.draw(D.lines_of_talk(250, 3), -335, -168, 'بيتكلم،', dt=0.1, d=0.5, z=5, sound='none', until='هو اللي يعرض')
+    a.draw(D.heart(50), -440, -90, 'إنك تحترمه', dt=-0.1, d=0.3, wash_d=0.25, pop=True)
+    a.text('احترام', -660, -90, 92, 'إنك تحترمه', d=0.35, mark='احترام')
+    a.says('أساعدك؟', -200, -140, 420, 170, 'هو اللي يعرض', 96, 'left', pop=True)
+    a.draw(D.gift(150, 130), -330, 110, 'عليك المساعدة', dt=-0.1, d=0.35, wash_d=0.25, z=6, pop=True)
+
+    # the sentence to remember
+    a = c[2]
+    a.shot('والجملة اللي', 0, 0, 1.12, 0.4, d=0.95)
+    a.blob(0, 0, 1560, 800, YELLOW, 0.26, 'والجملة اللي')
+    a.draw(D.road([(800, 330), (330, 250), (-160, 340), (-760, 230)], 8), 0, 0, 'أبيك تتذكرها', dt=-0.2, d=0.9)
+    a.text('اسأل عن طريقه', 0, -130, 168, 'اسأل عن طريقه', d=0.8, mark='طريقه')
+    a.text('قبل ما تطلب منه الطريق', 0, 90, 112, 'قبل ما تطلب', d=1.1)
+
+    # not every door opens
+    a = c[3]
+    a.shot('وما أقول لك', 0, 0, 1.06, -0.4, d=0.95)
+    a.ground(-880, 880, g, 'وما أقول لك')
+    a.person(660, g + 22, 420, 'وما أقول لك', c=YOU, flip=True, poses=[(None, 'hands'), ('السؤال يفتح', 'ask'), ('ما تنفتح', 'shrug')])
+    a.q(470, -110, 'السؤال يفتح', 1.0, tail='right')
+    a.door(150, -90, 230, 460, TEAL, [dict(cue='يفتح لك الباب', dt=0.0, to=1, d=0.6)], cue='وما أقول لك', dt=0.15, d=0.5)
+    a.door(-420, -90, 230, 460, GREY, None, cue='فيه أبواب ما', dt=-0.2, d=0.5)
+    a.draw(D.chain(6, 24), -540, 120, 'ما تنفتح', dt=-0.2, d=0.3, wash_d=0.2, z=7)
+    a.draw(D.lock(), -478, 130, 'ما تنفتح', dt=0.0, d=0.3, s=0.9, wash_d=0.25, z=8, pop=True, sound='thud')
+    a.text('مو كل باب ينفتح', -160, -300, 104, 'مهما سألت', dt=-0.3, d=0.7)
+
+    # when it does not work: when it is an act
+    a = c[4]
+    a.shot('ومتى ما ينفع', 0, 0, 1.08, 0.5, d=0.95)
+    a.text('متى ما ينفع؟', 0, -290, 124, 'ومتى ما ينفع', d=0.5, mark='ما ينفع')
+    a.draw(D.mask(), 330, -130, 'السؤال تمثيل', dt=-0.2, d=0.5, s=1.5, wash_d=0.4)
+    a.text('تمثيل', 470, 330, 108, 'تمثيل: تسأل', d=0.35, c=CORAL)
+    a.person(-330, g + 22, 420, 'تسأل وأنت', c=YOU, poses=[(None, 'ask'), ('ما تسمع', 'look')])
+    a.q(-130, -60, 'تسأل وأنت', 0.95, tail='left')
+    a.draw(D.ear(190), -640, -80, 'ما تسمع', dt=-0.1, d=0.35, wash_d=0.3)
+    a.cross(-580, 14, 230, 240, 'ما تسمع', dt=0.25)
+    a = c[5]
+    a.shot('أو تسأل عشان', 0, 0, 1.04, -0.4, d=0.95)
+    a.ground(-900, 900, g, 'أو تسأل عشان')
+    a.person(560, g + 22, 420, 'أو تسأل عشان', c=YOU, flip=True, poses=[(None, 'ask'), ('على طلبك', 'talk')])
+    a.q(420, -100, 'أو تسأل عشان', 0.8, tail='right', until='على طلبك')
+    a.says('طلبي…', 330, -110, 380, 170, 'على طلبك', 104, 'right', pop=True)
+    a.draw(D.stopwatch(), 0, 60, 'على طلبك بسرعة', dt=0.2, d=0.35, s=0.85, wash_d=0.3)
+    a.crowd((-420, -600, -780), g + 14, 360, 'والناس يحسون', dt=-0.1, poses=[(None, 'look'), ('من أول دقيقة', 'shrug')])
+    for i in range(3):
+        a.draw(D.eye(130), -485 - 180 * i, -60, 'والناس يحسون', dt=0.12 * i + 0.1, d=0.3, wash_d=0.2)
+    a.text('من أول دقيقة', -560, -220, 96, 'من أول دقيقة', d=0.6, mark='أول')
+    return p
+
+
+def practice():
+    p = Page('practice', 10)
+    c = cells(p, 10)
+    g = 390
+    writer, coord, owner, boss = dict(c=GREEN), dict(c=ROSE), dict(c=OLIVE), dict(c=NAVY, tie=True)
+
+    # two messages from the same person
+    a = c[0]
+    a.shot(None, 0, 0, 1.12, 0.4)
+    a.draw(D.phone(300, 560), 120, -280, None, dt=-0.2, d=0.6, wash_d=0.45, z=3)
+    a.draw(D.letter(), 180, -90, 'للمواقف،', d=0.3, s=0.6, wash_d=0.25, z=5, pop=True)
+    a.draw(D.eye(230), -560, -30, 'خلني أوريك', d=0.4, wash_d=0.35)
+    a.text('رسالتين', -440, 150, 110, 'أوريك شي', dt=-0.1, d=0.4, mark='رسالتين')
+
+    a = c[1]
+    a.shot('هذي الرسالة', 490, 40, 1.18, -0.4, d=0.95)
+    pa, pb = 475, -475
+    a.draw(D.phone(520, 860), pa - 260, -390, 'هذي الرسالة', dt=-0.15, d=0.55, wash_d=0.45, z=2)
+    a.text('لشخص سبقنا', pa, -292, 44, 'لشخص سبقنا', d=0.5, font='note', halo=False)
+    a.draw(D.underline(400), pa - 200, -258, 'لشخص سبقنا', dt=0.3, d=0.25, z=3, sound='none')
+    grey = (224, 218, 206)
+    a.says('السلام عليكم\nأنا فلان', pa + 20, -150, 400, 156, 'السلام عليكم، أنا', 50, 'right', grey, d=0.8)
+    a.says('أبي فرصة عندكم', pa + 10, 0, 430, 104, 'أبي فرصة عندكم', 48, 'right', grey)
+    a.bubble(pa + 40, 130, 360, 120, 'هذا ملفي', 'right', grey)
+    a.text('هذا ملفي', pa + 78, 124, 48, 'هذا ملفي', dt=0.05, d=0.3, halo=False)
+    a.draw(D.sheet(62, 78, 3), pa - 110, 88, 'هذا ملفي', dt=0.2, d=0.2, wash_d=0.15, z=6)
+    a.draw(D.dots(3, 44, 9), pa, 268, 'وش بيصير', d=0.4, z=5, sound='none', until='غالبًا ولا رد')
+    a.text('ولا رد', pa, 300, 104, 'غالبًا ولا رد', dt=0.15, d=0.35, c=CORAL, halo=False)
+    a.shot('الحين نفس', -490, 40, 1.18, 0.4, d=1.0)
+    a.draw(D.phone(520, 860), pb - 260, -390, 'الحين نفس', dt=-0.1, d=0.5, wash_d=0.45, z=2)
+    a.text('نفس الشخص', pb, -292, 44, 'نفس الشخص، بس', d=0.35, font='note', halo=False)
+    a.draw(D.underline(400), pb - 200, -258, 'نفس الشخص، بس', dt=0.2, d=0.25, z=3, sound='none')
+    a.says('السلام عليكم أستاذ', pb + 6, -176, 448, 100, 'السلام عليكم أستاذ', 46, 'right', (206, 226, 206), d=0.7)
+    a.says('شفت لقاءك عن كذا', pb + 6, -52, 448, 100, 'شفت لقاءك', 46, 'right', (206, 226, 206), d=0.6)
+    a.says('وعندي سؤال واحد:', pb + 6, 72, 448, 100, 'وعندي سؤال واحد', 46, 'right', (206, 226, 206), d=0.5)
+    a.says('كيف بديت\nأول سنة؟', pb + 6, 236, 440, 176, 'كيف بديت أول', 64, 'right', ASK, d=0.8, pop=True)
+    a.shot('لاحظ الفرق', 0, 40, 0.96, -0.2, d=1.0)
+    a.text('الفرق', 0, -230, 104, 'الفرق،', d=0.3, mark='الفرق')
+    a.text('بدون طلب', 0, -40, 78, 'ما طلبت منه', d=0.45, font='note')
+    a.draw(D.thin_arrow([(150, 0), (0, 18), (-150, 0)]), 0, 70, 'سألته عن طريقه', dt=-0.1, d=0.3)
+    a.text('سؤال عن\nطريقه', 0, 190, 80, 'سألته عن طريقه', d=0.6)
+
+    # two situations for this week
+    a = c[2]
+    a.shot('وهذي موقفين', 0, 0, 1.08, 0.4, d=0.95)
+    a.text('موقفين لهالأسبوع', -40, -300, 104, 'وهذي موقفين', d=0.6, mark='موقفين')
+    for x, n, art, s, dx, dy, cue, dt in ((400, '1', D.pen(), 1.5, -100, -90, 'وهذي موقفين', 0.3), (-400, '2', D.clipboard(), 1.15, -92, -110, 'جربهم', 0.0)):
+        a.card(x, 80, 560, 480, cue, dt=dt - 0.1, d=0.4)
+        a.text(n, x + 190, -70, 120, cue, dt=dt + 0.1, d=0.15, c=CORAL, halo=False)
+        a.draw(art, x + dx, 60 + dy, cue, dt=dt + 0.15, d=0.45, s=s, wash_d=0.35, z=5)
+
+    # one: a writer walks into a big bookshop
+    a = c[3]
+    a.shot('الموقف الأول', 300, 0, 1.14, -0.4, d=0.95)
+    a.ground(-930, 930, g, 'الموقف الأول')
+    a.person(420, g + 22, 420, 'الموقف الأول', poses=[(None, 'wave'), ('عندك كتاب', 'hold'), ('ودخلت مكتبة', 'walk', -160)], flip=True, **writer)
+    a.text('1', 690, -170, 150, 'الموقف الأول', dt=0.1, d=0.2, c=CORAL)
+    a.text('كاتب', 420, -110, 108, 'أنت كاتب', dt=0.0, d=0.35, until='عندك كتاب')
+    a.draw(D.closedbook(130, 170, GREEN), 200, 70, 'عندك كتاب', dt=-0.1, d=0.35, wash_d=0.3, z=6, moves=[dict(cue='ودخلت مكتبة', x=-160, d=0.45)])
+    a.draw(D.bulb(56), 420, -140, 'أو فكرة كتاب', d=0.3, wash_d=0.25, pop=True, until='ودخلت مكتبة')
+    a.shot('ودخلت مكتبة', -120, 0, 0.98, 0.4, d=1.0)
+    a.draw(D.shelves(640, 620, 3), -900, g, 'ودخلت مكتبة', dt=-0.15, d=0.9, wash_d=0.7, z=1)
+    a.label('مكتبة', -580, -330, 'مكتبة كبيرة', 72, dt=0.1)
+
+    # the usual pitch
+    a = c[4]
+    a.shot('وش لو قلت', 0, 0, 1.06, -0.4, d=0.95)
+    a.ground(-880, 880, g, 'وش لو قلت')
+    a.person(520, g + 22, 420, 'وش لو قلت', dt=0.05, flip=True, poses=[(None, 'think'), ('عندي كتاب، تبون', 'hold'), ('وتنتهي القصة', 'sad')], **writer)
+    a.draw(D.meeting(380, 170), -660, 200, 'لصاحب المكتبة', dt=-0.2, d=0.4, wash_d=0.35, z=4)
+    a.person(-470, 366, 390, 'لصاحب المكتبة', bust=True, z=2, poses=[(None, 'sit'), ('غالبًا يقول', 'talk'), ('وتنتهي القصة', 'look')], **owner)
+    a.text('وش لو؟', 20, -240, 130, 'وش لو قلت', d=0.35, mark='وش لو؟', until='عندي كتاب، تبون', until_dt=-0.05)
+    a.says('عندي كتاب،\nتبون تبيعونه؟', 270, -170, 500, 240, 'عندي كتاب، تبون', 78, 'right', d=0.9)
+    a.says('خلّ نسخة عندنا\nونشوف بعدها', -270, -190, 520, 240, 'خلّ نسخة', 74, 'left', d=1.0)
+    a.draw(D.snooze(), -120, 150, 'وتنتهي القصة', dt=0.2, d=0.5, s=1.1)
+    a.text('خلاص', 20, 240, 124, 'خلاص يعني', d=0.35, c=CORAL)
+
+    # ask about their readers instead
+    a = c[5]
+    a.shot('جرّب بدالها', 0, 0, 1.04, 0.4, d=0.95)
+    a.ground(-900, 900, g, 'جرّب بدالها')
+    a.person(620, g + 22, 420, 'جرّب بدالها', flip=True, poses=[(None, 'cheer'), ('وش أكثر موضوع', 'ask'), ('واسمع،', 'look')], **writer)
+    a.draw(D.meeting(380, 170), -850, 200, 'جرّب بدالها', d=0.4, wash_d=0.35, z=4)
+    a.person(-660, 366, 390, 'جرّب بدالها', dt=0.1, bust=True, z=2, poses=[(None, 'sit'), ('وما يلقون', 'think'), ('واسمع،', 'talk')], **owner)
+    a.says('وش أكثر موضوع\nيسأل عنه زباينك…', 190, -240, 720, 260, 'وش أكثر موضوع', 84, 'right', ASK, d=1.6, pop=True)
+    a.says('وما يلقون فيه\nكتاب يرضيهم؟', 60, 40, 620, 240, 'وما يلقون فيه', 80, 'right', ASK, d=1.2, pop=True)
+    a.draw(D.ear(150), 420, 190, 'واسمع،', dt=-0.15, d=0.35, wash_d=0.3, z=6, pop=True)
+    a.q(-330, 240, 'سؤال متابعة', 1.0, tail='right')
+    a.text('وبعدين؟', -130, 260, 78, 'سؤال متابعة', dt=0.1, d=0.35, font='note')
+
+    # your next book, or a place on the shelf
+    a = c[6]
+    a.shot('يمكن تطلع', 260, 0, 1.10, -0.4, d=0.95)
+    a.draw(D.closedbook(300, 390, GREEN), 330, -160, 'بفكرة كتابك', dt=-0.3, d=0.5, wash_d=0.4)
+    a.text('كتابك\nالجاي', 490, 30, 76, 'كتابك الجاي', d=0.45, halo=False)
+    a.draw(D.bulb(74), 160, -60, 'بفكرة كتابك', dt=0.0, d=0.35, wash_d=0.3, pop=True)
+    a.shot('أو بمكان كتابك', -120, 0, 0.98, 0.4, d=0.95)
+    a.draw(D.shelves(720, 640, 3, gap=(1, 300, 390)), -880, 330, 'أو بمكان كتابك', dt=-0.2, d=0.8, wash_d=0.6, z=2)
+    a.draw(D.closedbook(72, 160, YELLOW), -40, -120, 'أو بمكان كتابك', dt=0.35, d=0.25, wash_d=0.2, z=6, moves=[dict(cue='على الرف', dt=-0.1, x=-526, y=50, d=0.6)])
+    a.ticks(-528, -110, 'على الرف', r=90, n=7, a0=-160, a1=-20, l=34, dt=0.5)
+
+    # two: a coordinator, or someone new, and the first meeting
+    a = c[7]
+    a.shot('الموقف الثاني', 300, 0, 1.14, 0.4, d=0.95)
+    a.ground(-930, 930, g, 'الموقف الثاني')
+    a.text('2', 780, -170, 150, 'الموقف الثاني', dt=0.1, d=0.2, c=CORAL)
+    a.person(500, g + 22, 420, 'لو أنت منسّق', flip=True, poses=[(None, 'hold'), ('عندك اجتماع', 'walk', -240)], **coord)
+    a.draw(D.clipboard(), 316, 90, 'منسّق مشاريع', d=0.35, s=0.78, wash_d=0.25, z=6, moves=[dict(cue='عندك اجتماع', x=-240, d=0.45)])
+    a.text('منسّق مشاريع', 500, -130, 84, 'منسّق مشاريع', d=0.5, until='عندك اجتماع')
+    a.person(110, g + 22, 400, 'أو حتى موظف', c=OCHRE, poses=[(None, 'wave')], until='عندك اجتماع')
+    a.text('موظف جديد', 110, -110, 74, 'أو حتى موظف', dt=0.1, d=0.45, font='note', until='عندك اجتماع')
+    a.shot('عندك اجتماع', -140, 0, 1.0, -0.4, d=1.0)
+    a.draw(D.meeting(620, 170), -860, 200, 'عندك اجتماع', dt=0.05, d=0.5, wash_d=0.4, z=4)
+    a.person(-560, 366, 400, 'مدير الإدارة لأول', dt=-0.2, bust=True, z=2, poses=[(None, 'sit')], **boss)
+    a.text('مدير الإدارة', -560, -150, 84, 'مدير الإدارة لأول', d=0.5, font='note')
+    a.text('أول مرة', -60, -270, 104, 'لأول مرة', d=0.4, mark='أول')
+
+    # a list of requests
+    a = c[8]
+    a.shot('وش لو دخلت', 0, 0, 1.06, 0.4, d=0.95)
+    a.ground(-880, 880, g, 'وش لو دخلت')
+    a.person(560, g + 22, 420, 'وش لو دخلت', flip=True, poses=[(None, 'hold')], **coord)
+    a.draw(D.sheet(330, 620, 11), 20, -290, 'بقائمة طلبات', dt=-0.2, d=0.8, wash_d=0.45, z=4)
+    a.text('طلبات', 185, -330, 92, 'بقائمة طلبات', dt=0.2, d=0.3, c=CORAL)
+    a.draw(D.meeting(380, 170), -760, 200, 'وش لو دخلت', dt=0.1, d=0.4, wash_d=0.35, z=4)
+    a.person(-570, 366, 400, 'وش لو دخلت', dt=0.15, bust=True, z=2, poses=[(None, 'sit'), ('بقائمة طلبات', 'shrug')], **boss)
+    a.cross(185, 20, 400, 520, 'بقائمة طلبات', dt=0.95)
+
+    # one question, then one small step two weeks later
+    a = c[9]
+    a.shot('جرّب: وش أكثر', 0, 0, 1.04, -0.4, d=0.95)
+    a.ground(-900, 900, g, 'جرّب: وش أكثر')
+    a.person(620, g + 22, 420, 'جرّب: وش أكثر', flip=True, poses=[(None, 'ask'), ('واكتب الجواب', 'hold'), ('وارجع له', 'walk', -60), ('بخطوة صغيرة', 'cheer', -60)], **coord)
+    a.draw(D.meeting(380, 170), -850, 200, 'جرّب: وش أكثر', d=0.4, wash_d=0.35, z=4)
+    a.person(-660, 366, 400, 'جرّب: وش أكثر', dt=0.1, bust=True, z=2, poses=[(None, 'sit'), ('يفرق معك', 'think'), ('واكتب الجواب', 'talk'), ('بخطوة صغيرة', 'cheer')], **boss)
+    a.says('وش أكثر شي لو تغيّر\nيفرق معك هالسنة؟', 150, -220, 830, 270, 'أكثر شي لو', 86, 'right', ASK, d=2.2, pop=True)
+    a.draw(D.clipboard(), 340, 90, 'واكتب الجواب', dt=-0.05, d=0.35, s=0.95, wash_d=0.3, z=6)
+    a.draw(D.pen(), 440, 40, 'واكتب الجواب', dt=0.2, d=0.25, s=0.62, wash_d=0.2, z=7)
+    a.draw(D.calendar(230, 200), -100, 30, 'بعد أسبوعين', dt=-0.1, d=0.35, wash_d=0.3, z=5)
+    a.text('بعد أسبوعين', 15, 280, 62, 'بعد أسبوعين', dt=0.1, d=0.4, font='note')
+    a.draw(D.steps(3, 100, 62), -160, g, 'بخطوة صغيرة', dt=-0.05, d=0.5, wash_d=0.4, z=5)
+    a.draw(D.tick(54, GREEN, 12), -238, 250, 'صغيرة بس', d=0.2, z=7)
+    return p
+
+
+def actions():
+    p = Page('actions', 11)
+    c = cells(p, 5)
+    g = 390
+
+    a = c[0]
+    a.shot(None, 0, 0, 1.06, 0.4)
+    a.ground(-880, 880, g, None, dt=-0.2)
+    a.draw(D.steps(3, 330, 150), 500, g, None, dt=-0.1, d=0.8, wash_d=0.6, z=2)
+    for i, t in enumerate(('اليوم', 'هالأسبوع', 'خلال شهر')):
+        a.text(str(i + 1), 335 - 330 * i, g - 150 * (i + 1) + 76, 100, 'ثلاث خطوات', dt=0.16 * i, d=0.15, halo=False)
+        a.text(t, 335 - 330 * i, g - 150 * (i + 1) - 54, 62, 'ثلاث خطوات', dt=0.16 * i + 0.15, d=0.3, font='note')
+    a.person(730, g + 22, 380, None, dt=0.1, c=YOU, flip=True, poses=[(None, 'look'), ('ثلاث خطوات', 'point')])
+
+    # today: three names
+    a = c[1]
+    a.shot('اليوم، اكتب', 0, 0, 1.08, -0.4, d=0.95)
+    a.text('1', 700, -190, 170, 'اليوم، اكتب', d=0.2, c=CORAL)
+    a.text('اليوم', 660, 0, 110, 'اليوم، اكتب', dt=0.1, d=0.3, mark='اليوم')
+    a.draw(D.sheet(620, 700, 0, title=False), -330, -350, 'اليوم، اكتب', dt=0.05, d=0.5, wash_d=0.4, z=2)
+    a.text('سبقوني في مجالي', -20, -240, 64, 'أسماء ثلاثة', d=0.6, font='note', halo=False)
+    for i in range(3):
+        y = -110 + 150 * i
+        a.text(str(i + 1), 220, y, 84, 'ثلاثة أشخاص', dt=0.18 * i, d=0.12, c=CORAL, halo=False)
+        a.person(140, y + 54, 104, 'ثلاثة أشخاص', dt=0.18 * i + 0.1, c=(TEAL, OCHRE, ROSE)[i], poses=[(None, 'stand')], z=5)
+        a.draw(D.lines_of_talk(290, 1), -230, y + 10, 'سبقوك في المجال', dt=0.2 * i - 0.1, d=0.3, z=5)
+    a.draw(D.pen(), -480, 40, 'سبقوك في المجال', d=0.35, s=1.3, wash_d=0.3, z=7, moves=[dict(cue='اللي تبيه', dt=-0.2, y=140, d=0.6)])
+
+    # this week: one question, and the one after it
+    a = c[2]
+    a.shot('هالأسبوع، اسأل', 0, 0, 1.06, 0.4, d=0.95)
+    a.ground(-880, 880, g, 'هالأسبوع، اسأل')
+    a.text('2', 760, -210, 170, 'هالأسبوع، اسأل', d=0.2, c=CORAL)
+    a.text('هالأسبوع', 620, -60, 92, 'هالأسبوع، اسأل', dt=0.1, d=0.35, mark='هالأسبوع')
+    a.person(420, g + 22, 400, 'اسأل واحد منهم', c=YOU, flip=True, poses=[(None, 'ask'), ('وبعده سؤال', 'point')])
+    a.person(-560, g + 22, 400, 'اسأل واحد منهم', dt=0.15, c=TEAL, poses=[(None, 'look'), ('كيف بديت؟', 'talk')])
+    a.says('كيف بديت؟', 40, -220, 540, 180, 'كيف بديت؟', 108, 'right', ASK, pop=True)
+    a.says('وبعدين؟', -80, 40, 400, 150, 'وبعده سؤال', 84, 'right', ASK, pop=True)
+    a.text('سؤال متابعة', -80, 220, 72, 'سؤال متابعة.', d=0.4, font='note')
+
+    # this month: advice from someone who knows, then go back to them
+    a = c[3]
+    a.shot('وخلال شهر', 0, 0, 1.04, -0.4, d=0.95)
+    a.ground(-900, 900, g, 'وخلال شهر')
+    a.text('3', 780, -210, 170, 'وخلال شهر', d=0.2, c=CORAL)
+    a.text('خلال شهر', 640, -60, 92, 'وخلال شهر', dt=0.1, d=0.35, mark='شهر')
+    a.person(440, g + 22, 400, 'اطلب نصيحة', dt=-0.2, c=YOU, flip=True, poses=[(None, 'ask'), ('وبعدين ارجع', 'walk', -30), ('وش سويت', 'talk', -30)])
+    a.card(60, -210, 480, 250, 'في مشكلة صعبة', d=0.35, until='وبعدين ارجع')
+    a.draw(D.scribble(260, 110), -70, -300, 'في مشكلة صعبة', dt=0.15, d=0.4, z=5, until='وبعدين ارجع')
+    a.text('مشكلة صعبة', 60, -130, 64, 'في مشكلة صعبة', dt=0.2, d=0.4, halo=False, until='وبعدين ارجع')
+    a.person(-560, g + 22, 400, 'من شخص خبير', dt=-0.1, c=TEAL, poses=[(None, 'wave'), ('وبعدين ارجع', 'look'), ('وش سويت', 'cheer')])
+    a.draw(D.star(44), -560, -120, 'خبير فيها', d=0.25, wash_d=0.2, pop=True)
+    a.text('خبير فيها', -560, -220, 76, 'خبير فيها', dt=0.1, d=0.35, font='note')
+    a.draw(D.uturn(460, 170), -280, 120, 'وبعدين ارجع', d=0.45, z=3)
+    a.says('سويت بنصيحتك…', 110, -210, 620, 180, 'وش سويت بنصيحته', 88, 'right', pop=True)
+
+    # the question of the episode
+    a = c[4]
+    a.shot('وسؤال الحلقة', 0, 0, 1.08, 0.4, d=0.95)
+    a.blob(0, -60, 1500, 760, YELLOW, 0.24, 'وسؤال الحلقة')
+    a.text('سؤال الحلقة', -20, -300, 92, 'وسؤال الحلقة', d=0.45, font='note')
+    a.text('وش أفضل سؤال\nسألك إياه أحد؟', 0, -90, 130, 'وش أفضل سؤال', d=1.7, mark='أفضل سؤال')
+    a.draw(D.heart(52), 0, 150, 'فعلًا مهتم فيك', dt=-0.1, d=0.35, wash_d=0.3, pop=True)
+    a.draw(D.comment(760, 200), -380, 240, 'اكتبه في التعليقات', dt=-0.15, d=0.55, wash_d=0.4, z=4)
+    for i, x in enumerate((-760, 640)):
+        a.draw(D.comment(420, 150), x, 40 + 60 * i, 'يمكن سؤالك', dt=0.2 * i, d=0.35, wash_d=0.3, z=3)
+    return p
+
+
+def guide():
+    p = Page('guide', 12)
+    c = cells(p, 4)
+    g = 390
+    a = c[0]
+    a.shot(None, 0, 0, 1.06, 0.4)
+    a.blob(0, 20, 1300, 860, OCHRE, 0.26, None, dt=-0.3)
+    a.draw(D.booklet(400, 540, OCHRE), -40, -290, 'سويت لكم دليل', dt=-0.45, d=0.6, wash_d=0.5, z=3)
+    a.text('سر\nالسؤال', 162, -130, 84, 'على هالملف', dt=-0.3, d=0.5, halo=False, c=INK, z=6)
+    a.text('الملف 06', 162, 150, 52, 'على هالملف', dt=0.2, d=0.3, font='note', halo=False, z=6)
+    a.text('دليل\nالتمرين', -400, 0, 120, 'سويت لكم دليل', d=0.6, mark='التمرين')
+    # one for each of the five
+    a = c[1]
+    a.shot('فيه مواقف', 0, 0, 1.04, -0.4, d=0.95)
+    a.ground(-930, 930, g, 'فيه مواقف')
+    roles = (('المعلّم', 'المعلّم، وصانع', CHRIS, D.book(), 0.66, 78, 50), ('صانع المحتوى', 'وصانع المحتوى', DUSK, D.camera(), 0.72, 76, 59), ('الفني', 'والفني،', OCHRE, D.wrench(), 0.74, 46, 62), ('الكاتب', 'والكاتب،', GREEN, D.pen(), 0.76, 51, 57), ('المنسّق', 'والمنسّق.', ROSE, D.clipboard(), 0.62, 50, 67))
+    for i, (t, cue, col, art, s, w2, h2) in enumerate(roles):
+        x = 720 - 360 * i
+        a.person(x, g + 14, 330, 'لكل واحد منكم', dt=0.08 * i, c=col, poses=[(None, 'stand'), (cue, 'cheer')])
+        a.draw(D.plaque(88), x, -120, cue, dt=-0.05, d=0.25, wash_d=0.25, z=4, pop=True)
+        a.draw(art, x - w2 + 2, -120 - h2, cue, dt=0.1, d=0.3, s=s, wash_d=0.25, z=5, quiet=True)
+        a.text(t, x, -262, 58 if len(t) > 8 else 72, cue, dt=0.05, d=0.35)
+    # what is in it
+    a = c[2]
+    a.shot('وفي كل موقف', 0, 0, 1.06, 0.4, d=0.95)
+    a.says('وش لو؟', 540, -90, 420, 200, '«وش لو؟»', 110, 'left', ASK, pop=True)
+    a.bubble(20, -90, 440, 200, 'وكلمات جاهزة', 'left')
+    a.draw(D.lines_of_talk(300, 3), -130, -138, 'وكلمات جاهزة', dt=0.1, d=0.5, z=5, sound='none')
+    a.text('كلمات جاهزة', 20, 120, 72, 'وكلمات جاهزة', dt=0.15, d=0.45, font='note')
+    a.text('14', -560, -270, 150, 'وخطة أربعطعش', dt=0.2, d=0.3, c=CORAL)
+    a.text('يوم', -740, -250, 84, 'أربعطعش يوم', dt=0.3, d=0.2, font='note')
+    for i in range(14):
+        x, y = -400 - 76 * (i % 7), -110 + 86 * (i // 7)
+        a.draw(D.box(64, 70, CREAM, 8), x - 32, y - 35, 'وخطة أربعطعش', dt=0.05 * i, d=0.12, wash_d=0.1, quiet=i % 5 > 0, z=3)
+        a.draw(D.tick(30, GREEN, 7), x - 15, y - 14, 'وخطة أربعطعش', dt=0.05 * i + 0.5, d=0.1, z=5, sound='none')
+    # it is paid, and the video is enough
+    a = c[3]
+    a.shot('الدليل مدفوع', 0, 0, 1.06, -0.4, d=0.95)
+    a.draw(D.booklet(250, 340, OCHRE), 420, -250, 'الدليل مدفوع', dt=-0.05, d=0.45, wash_d=0.4, z=3)
+    a.draw(D.pricetag(260, 120), 200, 30, 'الدليل مدفوع', dt=0.2, d=0.3, wash_d=0.25, z=6)
+    a.text('مدفوع', 348, 88, 68, 'مدفوع، ورابطه', dt=0.0, d=0.25, halo=False, z=7)
+    a.draw(D.arrow([(0, 0), (12, 90), (0, 180)], 44), 545, 170, 'ورابطه في الوصف', d=0.35, wash_d=0.3)
+    a.text('الرابط في الوصف', 440, 420, 80, 'ورابطه في الوصف', dt=0.1, d=0.6, font='note')
+    a.draw(D.tv(560, 330), -760, -230, 'والفيديو يكفيك', dt=-0.1, d=0.5, wash_d=0.4, z=3)
+    a.draw(D.seal(84), -480, -66, 'يكفيك لحاله', d=0.35, wash_d=0.3, z=5, pop=True)
+    a.text('الفيديو يكفيك… إذا طبقته', -480, 190, 80, 'يكفيك لحاله', dt=0.15, d=1.0, mark='طبقته')
+    return p
+
+
+def faith():
+    """The «وقفة» (framework §3.15): the verse and the hadith exactly as written, with their references, among lanterns, books and
+    a desert night. No figure of anyone, and no sound effects."""
+    p = Page('faith', 13)
+    c = cells(p, 7)
+    g = 390
+    a = c[0]
+    a.shot(None, 0, 0, 1.04, 0.2)
+    a.blob(0, 0, 1640, 900, TEAL, 0.20, None, dt=-0.3)
+    for i, x in enumerate((-760, 760)):
+        a.draw(D.lantern(), x, -300, None, dt=0.2 * i - 0.1, d=0.8, wash_d=0.7)
+    a.text('وقفة', 0, -60, 150, 'وقبل ما نختم', d=0.5, until='ربنا سبحانه', until_dt=-0.05)
+    a.text('قال الله تعالى', 0, -270, 72, 'ربنا سبحانه', d=0.6, font='naskh', w=400, halo=False)
+    a.text('﴿فَاسْأَلُوا أَهْلَ الذِّكْرِ', 0, -80, 138, '﴿فَاسْأَلُوا', d=1.2, font='quran', w=400, halo=False, lh=1.8)
+    a.text('إِن كُنتُمْ لَا تَعْلَمُونَ﴾', 0, 130, 138, 'إِن كُنتُمْ', d=1.1, font='quran', w=400, halo=False, lh=1.8)
+    for i, x in enumerate((-420, 420)):
+        a.draw(D.rosette(46), x, 330, 'في سورة النحل', dt=0.2 * i, d=0.5, wash_d=0.5)
+    a.text('سورة النحل · الآية 43', 0, 330, 64, 'في سورة النحل', dt=0.1, d=0.8, font='naskh', w=400, halo=False)
+
+    # when you don't know, go to those who do
+    a = c[1]
+    a.shot('يعني إذا', 0, 0, 1.08, -0.3, d=1.1)
+    a.draw(D.openbook(760), -380, 0, 'يعني إذا', dt=-0.1, d=0.8, wash_d=0.6)
+    a.text('إذا ما تعرف', 0, -260, 110, 'ما تعرف،', dt=-0.3, d=0.6)
+    a.draw(D.lantern(), 640, -300, 'ارجع لأهل العلم', d=0.7, wash_d=0.6)
+    a.text('ارجع لأهل العلم', 196, 110, 50, 'ارجع لأهل العلم', d=0.7, halo=False, mark='لأهل العلم')
+    a.text('واسألهم', -190, 110, 76, 'واسألهم.', d=0.5, halo=False)
+
+    # its words are general
+    a = c[2]
+    a.shot('وذكر أهل التفسير', 0, 0, 1.06, 0.3, d=1.1)
+    a.draw(D.bookrow(9, 6, 210), -700, 340, 'أهل التفسير', dt=-0.1, d=0.7, wash_d=0.6)
+    a.ground(-760, 760, 344, 'وذكر أهل التفسير')
+    a.text('لفظ الآية عام', 60, -270, 124, 'لفظ الآية عام', d=0.7, mark='عام')
+    for i, (art, s, dx, dy) in enumerate(((D.wrench(), 0.62, 38, 52), (D.pen(), 0.62, 42, 47), (D.plant(0), 0.62, 0, -56), (D.coin(40), 0.9, 0, 0), (D.scales(150), 0.72, 54, -54))):
+        x = 640 - 210 * i
+        a.draw(D.plaque(76), x, -60, 'كل شي ما تعرفه', dt=0.22 * i, d=0.3, wash_d=0.3, z=3)
+        a.draw(art, x - dx, -60 - dy, 'كل شي ما تعرفه', dt=0.22 * i + 0.1, d=0.35, s=s, wash_d=0.3, z=5)
+    a.draw(D.thin_arrow([(120, 0), (60, 110), (-60, 150)]), 0, 60, 'ترجع فيه', d=0.4)
+    a.text('لأهل العلم', 380, 210, 96, 'ترجع فيه', dt=0.2, d=0.5)
+
+    # the hadith of Jibril: a desert night and the words, no one is drawn
+    a = c[3]
+    a.shot('والنبي صلى الله', 0, 0, 1.0, -0.3, d=1.2)
+    a.draw(D.dunes(1900), -950, 400, 'والنبي صلى الله', dt=-0.1, d=0.9, wash_d=0.8, z=1)
+    a.draw(D.moon(64), -640, -270, 'والنبي صلى الله', dt=0.3, d=0.5, wash_d=0.5)
+    a.draw(D.stars(1000, 220, 14), -480, -440, 'والنبي صلى الله', dt=0.6, d=0.8)
+    a.draw(D.palm(360), -700, 392, 'والنبي صلى الله', dt=0.5, d=0.8, wash_d=0.6, z=2)
+    a.draw(D.palm(280), -560, 400, 'والنبي صلى الله', dt=0.9, d=0.7, wash_d=0.6, z=2)
+    a.text('حديث جبريل', 200, -130, 150, 'جاه جبريل', d=0.7, font='naskh', w=400, lh=1.6)
+    a.text('عليه السلام', 200, 10, 84, 'عليه السلام في', d=0.5, font='naskh', w=400, lh=1.6)
+    for i in range(3):
+        a.text('؟', 470 - 260 * i, 180, 170, 'وسأله أسئلة', dt=0.25 * i, d=0.3, c=(214, 160, 40))
+    a.text('والصحابة يسمعون', 210, 330, 76, 'والصحابة يسمعون', d=0.7, font='naskh', w=400, lh=1.6)
+
+    # the words of the Prophet, peace be upon him
+    a = c[4]
+    a.shot('ولما راح', 0, 0, 1.04, 0.2, d=1.1)
+    a.blob(0, 0, 1640, 900, OCHRE, 0.20, 'ولما راح')
+    for i, x in enumerate((-770, 770)):
+        a.draw(D.rosette(80, OCHRE), x, -60, 'ولما راح', dt=0.25 * i, d=0.6, wash_d=0.5)
+    a.text('قال رسول الله ﷺ', 0, -260, 80, 'قال النبي', d=0.7, font='naskh', w=400, halo=False, lh=1.6)
+    a.text('«هَذَا جِبْرِيلُ جَاءَ', 0, -80, 124, '«هَذَا جِبْرِيلُ', d=1.1, font='naskh', w=400, halo=False, lh=1.8)
+    a.text('يُعَلِّمُ النَّاسَ دِينَهُمْ»', 0, 110, 124, 'يُعَلِّمُ النَّاسَ', d=1.1, font='naskh', w=400, halo=False, lh=1.8)
+    a.text('رواه البخاري (50)', 0, 310, 64, 'رواه البخاري', d=0.6, font='naskh', w=400, halo=False)
+
+    # the questions were the lesson
+    a = c[5]
+    a.shot('يعني الأسئلة نفسها', 0, 0, 1.08, -0.3, d=1.0)
+    a.draw(D.openbook(820), -410, 20, 'يعني الأسئلة نفسها', dt=-0.1, d=0.8, wash_d=0.6)
+    for i in range(3):
+        a.text('؟', 210 + 90 * (1 - i), 160, 130, 'الأسئلة نفسها', dt=0.15 * i, d=0.2, c=(214, 160, 40), halo=False)
+    a.text('الأسئلة نفسها… درس', 0, -230, 120, 'الأسئلة نفسها', dt=0.2, d=1.0, mark='درس')
+    a.text('درس', -205, 160, 110, 'كانت درس', dt=0.1, d=0.4, halo=False)
+
+    # knowledge first, then the chance
+    a = c[6]
+    a.shot('والأثر؟ السؤال', 0, 0, 1.04, 0.3, d=1.1)
+    a.ground(-900, 900, g, 'والأثر؟ السؤال')
+    a.text('الأثر', 0, -330, 110, 'والأثر؟ السؤال', d=0.4, mark='الأثر', until='يفتح لك العلم', until_dt=-0.1)
+    a.q(0, -80, 'السؤال الصح لأهله', 1.4, dt=0.2)
+    a.draw(D.arch(330, 500, False), 480, g, 'السؤال الصح لأهله', d=0.7, wash_d=0.5, until='يفتح لك العلم', until_dt=0.3)
+    a.draw(D.arch(330, 500), 480, g, 'يفتح لك العلم', dt=-0.1, d=0.4, wash_d=0.6, z=3)
+    a.draw(D.book(), 376, 160, 'يفتح لك العلم', dt=0.3, d=0.4, s=0.88, wash_d=0.4, z=5)
+    a.text('العلم', 480, -180, 116, 'يفتح لك العلم', dt=0.3, d=0.4)
+    a.draw(D.thin_arrow([(230, 0), (0, 30), (-230, 0)]), 0, 210, 'قبل ما يفتح', d=0.5)
+    a.draw(D.arch(330, 500), -480, g, 'قبل ما يفتح', dt=0.2, d=0.6, wash_d=0.6, z=3)
+    a.text('الفرصة', -480, -180, 116, 'لك الفرصة', d=0.45, mark='الفرصة')
+    return p
+
+
+def close():
+    p = Page('close', 14)
+    c = cells(p, 7)
+    g = 390
+    p.note = dict(cue='بس فيه شي', dt=0.6, until='في عام ألفين', until_dt=-0.35, text='فيه مشهد في النهاية')
+    p.night = dict(cue='في عام ألفين', dt=-0.35, d=1.1)
+    jack, son = dict(c=OCHRE), dict(c=NAVY, tie=True)
+
+    # you asked, and they opened up; but something comes before
+    a = c[0]
+    a.shot(None, 0, 0, 1.08, 0.4)
+    a.ground(-860, 860, g, None, dt=-0.2)
+    a.person(420, g + 22, 420, None, dt=-0.1, c=YOU, flip=True, poses=[(None, 'ask'), ('والشخص فتح', 'cheer')])
+    a.person(-420, g + 22, 420, None, dt=0.05, c=TEAL, poses=[(None, 'look'), ('والشخص فتح', 'hands')])
+    a.q(230, -90, 'سألت السؤال', 1.25, tail='right')
+    a.draw(D.heart(96), -420, -170, 'فتح لك قلبه', dt=-0.1, d=0.4, wash_d=0.35, pop=True)
+    a.ticks(-420, -170, 'فتح لك قلبه', r=130, n=9, a0=-200, a1=20, l=40, dt=0.25)
+    a = c[1]
+    a.shot('بس فيه شي', 0, -20, 1.08, -0.4, d=0.95)
+    a.draw(D.road([(760, 130), (300, 100), (-260, 140), (-760, 110)], 8), 0, 0, 'بس فيه شي', d=0.7)
+    a.q(-430, -30, 'قبل السؤال، أول', 1.1, tail='left')
+    a.text('السؤال', -430, 210, 76, 'قبل السؤال، أول', dt=0.15, d=0.3, font='note')
+    a.draw(D.thin_arrow([(0, 0), (190, -70), (400, -10)]), -300, -160, 'قبل السؤال، أول', dt=0.3, d=0.4)
+    a.draw(D.clockface(120), 330, -20, 'أول دقايق', dt=-0.15, d=0.4, wash_d=0.35, z=4)
+    a.draw(D.hand(74, 11, CORAL), 330, -20, 'أول دقايق', dt=0.0, d=0.1, z=5, spin=dict(cue='أول دقايق', end='لأن الناس', turns=1), sound='none')
+    a.text('أول دقايق', 330, -240, 112, 'أول دقايق', d=0.45, mark='أول')
+    a.text('قبل ما تسأل', 330, 210, 76, 'قبل ما تسأل أصلًا', d=0.45, font='note')
+    a = c[2]
+    a.shot('لأن الناس', 0, 0, 1.06, 0.4, d=0.95)
+    a.ground(-880, 880, g, 'لأن الناس')
+    a.person(520, g + 22, 420, 'لأن الناس', c=YOU, flip=True, poses=[(None, 'wave'), ('يحكمون عليك', 'look')])
+    a.crowd((-280, -500, -720), g + 14, 380, 'لأن الناس', dt=0.05, poses=[(None, 'look')])
+    for i in range(3):
+        a.draw(D.eye(150), -355 - 220 * i, -90, 'يحكمون عليك', dt=0.12 * i, d=0.3, wash_d=0.25)
+    a.draw(D.stopwatch(), 130, 60, 'أسرع بكثير', dt=-0.1, d=0.35, s=0.95, wash_d=0.3)
+    a.draw(D.hand(74, 9, CORAL), 130, 60, 'أسرع بكثير', dt=0.1, d=0.1, z=5, spin=dict(cue='أسرع بكثير', end='ووقتك غالي', turns=3), sound='none')
+    a.text('أسرع مما تتخيل', -60, -280, 112, 'أسرع بكثير', dt=0.1, d=0.8, mark='أسرع')
+    a = c[3]
+    a.shot('ووقتك غالي', 0, 0, 1.10, -0.4, d=0.95)
+    a.blob(0, 0, 1400, 760, YELLOW, 0.26, 'ووقتك غالي')
+    a.draw(D.gift(300, 260, TEAL), 320, -110, 'ووقتك غالي', dt=0.0, d=0.5, wash_d=0.4)
+    a.draw(D.clockface(62), 470, 60, 'ووقتك غالي', dt=0.3, d=0.3, wash_d=0.25, z=6)
+    a.text('وقتك', 470, -230, 96, 'ووقتك غالي', dt=0.2, d=0.3, font='note')
+    a.text('شكرًا', -260, -30, 230, 'شكرًا إنك', d=0.5)
+    a.draw(D.heart(44), -560, -170, 'شكرًا إنك', dt=0.4, d=0.3, wash_d=0.25, pop=True)
+
+    # the next file, by the light of one lamp
+    a = c[4]
+    a.shot('في عام ألفين', 0, 0, 1.12, 0.3, d=1.0, dt=-0.2)
+    a.ground(-640, 640, 330, 'في عام ألفين')
+    a.text('2000', 330, -230, 170, 'في عام ألفين', dt=0.2, d=0.5, c=CORAL)
+    a.draw(D.blackboard(460, 290), -520, -270, 'كان فيه معلّم', d=0.5, wash_d=0.4)
+    a.text('A B C', -290, -130, 100, 'معلّم إنجليزي', d=0.4, font='latin', en=True, c=WHITE, halo=False)
+    a.person(20, 350, 400, 'كان فيه معلّم', dt=0.1, flip=True, poses=[(None, 'point'), ('قرابة اثنعش', 'shrug')], **jack)
+    a.text('معلّم سابق', -290, 90, 78, 'إنجليزي سابق', dt=0.2, d=0.4, font='note')
+    a.draw(D.note(230, 116), 260, 20, 'قرابة اثنعش', dt=-0.1, d=0.35, wash_d=0.3, z=5)
+    a.text('12 دولار', 375, -70, 84, 'قرابة اثنعش', dt=0.1, d=0.4)
+    a.text('في الشهر', 375, 200, 66, 'في الشهر.', d=0.3, font='note')
+    a = c[5]
+    a.shot('دخل على مؤسس', 0, 0, 1.12, -0.3, d=1.0)
+    a.ground(-640, 640, 330, 'دخل على مؤسس')
+    a.draw(D.meeting(420, 160), -580, 170, 'دخل على مؤسس', d=0.45, wash_d=0.4, z=4)
+    a.person(-370, 330, 380, 'دخل على مؤسس', dt=0.15, bust=True, z=2, poses=[(None, 'sit'), ('وعنده ست', 'look')], **son)
+    a.person(480, 350, 400, 'دخل على مؤسس', dt=0.05, flip=True, poses=[(None, 'walk'), ('سوفت بنك', 'walk', -120), ('وعنده ست', 'talk', -120)], **jack)
+    a.text('سوفت بنك', -370, -270, 100, 'سوفت بنك', d=0.45)
+    a.text('SoftBank', -370, -170, 62, 'سوفت بنك', dt=0.35, d=0.35, font='latin', en=True)
+    a.draw(D.torii(170, 150), -70, 320, 'رجال اليابان', dt=-0.2, d=0.4, wash_d=0.35, z=3)
+    a.draw(D.stopwatch(), 40, -80, 'وعنده ست', dt=-0.1, d=0.35, s=0.9, wash_d=0.3, z=5)
+    a.draw(D.hand(70, 9, CORAL), 40, -80, 'وعنده ست', dt=0.1, d=0.1, z=6, spin=dict(cue='وعنده ست', end='وطلع منها', turns=1), sound='none')
+    a.text('6 دقايق', 40, -270, 110, 'ست دقايق بس', dt=0.0, d=0.35, c=CORAL)
+    a = c[6]
+    a.shot('وطلع منها', 0, 0, 1.12, 0.3, d=1.0)
+    a.ground(-640, 640, 330, 'وطلع منها')
+    a.person(420, 350, 400, 'وطلع منها', flip=True, poses=[(None, 'cheer'), ('وش قال في', 'shrug')], **jack)
+    for i, x in enumerate((-560, -270)):
+        a.draw(D.stackcash(5 - i, 210), x, 330, 'باستثمار عشرين', dt=0.15 * i - 0.1, d=0.4, wash_d=0.35)
+    a.text('20 مليون دولار', -60, -190, 130, 'عشرين مليون', d=0.7, until='وش قال في')
+    a.text('وش قال؟', -40, -200, 170, 'وش قال في', d=0.5, mark='وش قال؟', until='نشوفك في')
+    a.draw(D.folder(420, 290), -250, -330, 'نشوفك في', dt=0.0, d=0.45, wash_d=0.4, z=6)
+    a.text('الملف 07', -40, -160, 84, 'الملف السابع', dt=-0.1, d=0.35, halo=False, z=7)
+    return p
+
+
+def end():
+    """The end card: the next file, and two empty frames where YouTube's own end screen goes."""
+    p = Page('end', 15)
+    p.night = dict(cue=None, dt=-1.0, d=0.1)
+    a = Cell(p, 0, 0)
+    a.shot(None, 0, 0, 1.0, 0.2)
+    a.label('الملف 07', 0, -330, None, 92, dt=0.0)
+    a.text('قريبًا', 0, -190, 96, None, dt=0.4, d=0.4, font='note')
+    for i, x in enumerate((390, -390)):
+        a.draw(D.tv(620, 360), x - 310, -80, None, dt=0.5 + 0.35 * i, d=0.8, wash_d=0.5, z=3)
+    a.draw(D.key(230), -60, 400, None, dt=1.5, d=0.6, wash_d=0.5, z=4)
+    return p
+
+
+PAGES = {'hook': hook, 'corridor': corridor, 'door1': door1, 'door2': door2, 'door3': door3, 'door4': door4, 'door5': door5, 'pattern': pattern, 'practice': practice, 'actions': actions,
+         'guide': guide, 'faith': faith, 'close': close, 'end': end}
 
 
 if __name__ == '__main__':

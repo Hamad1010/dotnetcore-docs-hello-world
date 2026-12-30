@@ -1342,3 +1342,84 @@ def uturn(w=300, h=180, c=CORAL):
     """An arrow that comes back: it starts at (0, 0) and ends at (w, 0)."""
     pts = spline([(0, 0), (-w * 0.04, -h * 0.66), (w * 0.30, -h), (w * 0.78, -h * 0.84), (w * 0.98, -h * 0.24)])
     return Art().line(pts, w=12, c=c, twice=False).line([(w * 0.98 - 34, -h * 0.40), (w, 0), (w * 0.98 + 40, -h * 0.34)], w=12, c=c, twice=False)
+
+
+def mouse():
+    """A small mouse on y = 0, its nose to the left, 230 wide: the fear itself."""
+    body = spline([(0, -22), (26, -52), (66, -76), (112, -72), (140, -40), (134, -4), (60, 0), (20, -6)], close=True)
+    a = Art().line(body, w=5, close=True).line(spline([(136, -14), (168, -8), (194, -32), (228, -22)]), w=4.5, twice=False).line(ellipse(58, -78, 19), w=4.5, close=True).line(ellipse(27, -34, 3), w=6, close=True, twice=False)
+    a.line([(6, -20), (-24, -28)], w=2.6, twice=False).line([(6, -16), (-24, -12)], w=2.6, twice=False)
+    return a.wash([body, ellipse(58, -78, 19)], GREY, a=0.78, dx=1, dy=1).wash([ellipse(58, -78, 10)], ROSE, a=0.8, dx=0, dy=0)
+
+
+def monster(w=640, h=640):
+    """The shadow a small fear throws on the wall, on y = 0: round ears, slanted eyes, teeth."""
+    k = lambda pts: [(w * x, h * y) for x, y in pts]
+    body = spline(k([(0.10, 0), (0.06, -0.26), (0.13, -0.52), (0.30, -0.72), (0.50, -0.77), (0.70, -0.72), (0.87, -0.52), (0.94, -0.26), (0.90, 0)])) + [(w * 0.10, 0)]
+    ears = [ellipse(w * x, -h * 0.80, w * 0.155, h * 0.17) for x in (0.21, 0.79)]
+    eyes = [k([(0.27, -0.56), (0.44, -0.47), (0.30, -0.43)]), k([(0.73, -0.56), (0.56, -0.47), (0.70, -0.43)])]
+    grin = k([(0.27, -0.27), (0.34, -0.33), (0.40, -0.26), (0.46, -0.33), (0.52, -0.26), (0.58, -0.33), (0.64, -0.26), (0.72, -0.33), (0.70, -0.20), (0.50, -0.14), (0.31, -0.19)])
+    return Art().wash([*ears, body], (92, 90, 112), a=0.62, holes=[*eyes, grin], dx=0, dy=0, edge=0.16, rag=0.5)
+
+
+def pricetag(w=190, h=96, c=YELLOW):
+    p = [(0, h / 2), (38, 0), (w, 0), (w, h), (38, h)]
+    a = Art().line(p, w=5, close=True).line(ellipse(38, h / 2, 8), w=4, close=True, twice=False).line(spline([(36, h / 2), (8, h * 0.16), (-34, -h * 0.26)]), w=3.5, twice=False)
+    return a.wash([p], c, a=0.85, dx=2, dy=2)
+
+
+def post(w=330, h=300, c=(210, 224, 228)):
+    """A picture in a phone's feed."""
+    return Art().line(rounded(0, 0, w, h, 12), w=4.5, close=True).wash([rounded(0, 0, w, h, 12)], c, a=0.9, dx=0, dy=0, edge=0.15)
+
+
+def flower(h=120):
+    a = Art().line(spline([(0, 0), (4, -h * 0.5), (0, -h)]), w=5, twice=False)
+    petals = [ellipse(22 * math.cos(math.radians(t)), -h - 4 + 22 * math.sin(math.radians(t)), 15) for t in range(0, 360, 60)]
+    for q in petals:
+        a.line(q, w=3.5, close=True, twice=False)
+    return a.wash(petals, ROSE, a=0.8, dx=1, dy=1).wash([ellipse(0, -h - 4, 11)], YELLOW, a=0.95, dx=0, dy=0)
+
+
+def ear(h=170):
+    """Someone who listens, or doesn't."""
+    k = h / 170
+    o = spline([(30 * k, 150 * k), (18 * k, 112 * k), (4 * k, 64 * k), (24 * k, 14 * k), (70 * k, 0), (108 * k, 26 * k), (112 * k, 70 * k), (88 * k, 104 * k), (72 * k, 144 * k), (48 * k, 166 * k), (30 * k, 150 * k)])
+    a = Art().line(o, w=5.5).line(spline([(30 * k, 74 * k), (38 * k, 36 * k), (68 * k, 24 * k), (90 * k, 46 * k), (82 * k, 76 * k), (58 * k, 92 * k), (54 * k, 118 * k)]), w=4.5, twice=False)
+    return a.wash([o], (236, 200, 168), a=0.75, dx=2, dy=2)
+
+
+def palm(h=330):
+    """A palm tree on y = 0."""
+    top = (h * 0.10, -h)
+    a = Art().line(spline([(-9, 0), (2, -h * 0.45), (top[0] - 7, top[1])]), w=5.5).line(spline([(11, 0), (20, -h * 0.45), (top[0] + 7, top[1])]), w=5.5)
+    for k in range(6):
+        y = -h * (0.14 + 0.13 * k)
+        a.line([(-6 + 26 * (0.14 + 0.13 * k), y), (12 + 22 * (0.14 + 0.13 * k), y - 7)], w=3, twice=False)
+    leaves = []
+    for t, l in ((-168, 0.50), (-140, 0.46), (-108, 0.40), (-72, 0.40), (-40, 0.46), (-12, 0.50)):
+        c, s, l = math.cos(math.radians(t)), math.sin(math.radians(t)), l * h
+        tip = (top[0] + c * l, top[1] + s * l * 0.72 + l * 0.42)
+        mid = (top[0] + c * l * 0.55, top[1] + s * l * 0.72)
+        q = spline([top, mid, tip]) + spline([tip, (mid[0] - s * 4, mid[1] + h * 0.075), top])
+        leaves.append(q)
+        a.line(q, w=4.5, twice=False)
+    return a.wash([spline([(-9, 0), (2, -h * 0.45), (top[0] - 7, top[1])]) + spline([(top[0] + 7, top[1]), (20, -h * 0.45), (11, 0)])], WOOD, a=0.8, dx=1, dy=1).wash(leaves, GREEN, a=0.78, dx=2, dy=2)
+
+
+def arch(w=300, h=460, lit=True):
+    """A pointed doorway, on y = 0, centred on x = 0; `lit`: light behind it."""
+    k = lambda f: spline([(-w * f / 2, 0), (-w * f / 2, -h * 0.60 * f)]) + spline([(-w * f / 2, -h * 0.60 * f), (-w * f * 0.40, -h * 0.80 * f), (0, -h * f)]) + spline([(0, -h * f), (w * f * 0.40, -h * 0.80 * f), (w * f / 2, -h * 0.60 * f)]) + [(w * f / 2, 0)]
+    a = Art().line(k(1.0), w=6).line(k(0.80), w=4.5, twice=False).line([(-w / 2, 0), (w / 2, 0)], w=5)
+    a.wash([k(1.0)], (222, 196, 160), a=0.72, holes=[k(0.80)], dx=2, dy=2)
+    return a.wash([k(0.79)], (255, 222, 128) if lit else (120, 116, 140), a=0.85 if lit else 0.5, dx=0, dy=0, edge=0.08)
+
+
+def stars(w=900, h=260, n=14, seed=4):
+    """A quiet sky: small crosses of light."""
+    import random
+    r, a = random.Random(seed), Art()
+    for _ in range(n):
+        x, y, s = r.uniform(0, w), r.uniform(0, h), r.uniform(5, 11)
+        a.line([(x - s, y), (x + s, y)], w=3, twice=False, a=0.7).line([(x, y - s), (x, y + s)], w=3, twice=False, a=0.7)
+    return a

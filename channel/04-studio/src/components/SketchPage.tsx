@@ -10,6 +10,8 @@ import {cueAt, episodeTag} from '../scenes/common';
 import {ChannelAvatar} from './ui';
 import {Sfx} from './Sfx';
 
+import {NASKH_FONT, QURAN_FONT} from '../theme';
+
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 export const INK = 'rgb(63,52,45)';
 const PAPER = 'rgb(246,238,223)';
@@ -18,6 +20,8 @@ export const FONTS = {
   note: '"Playpen Sans Arabic", "Readex Pro", sans-serif',
   ruqaa: '"Aref Ruqaa", "Amiri", serif',
   latin: '"Caveat", "Playpen Sans Arabic", sans-serif',
+  quran: QURAN_FONT,
+  naskh: NASKH_FONT,
 } as const;
 
 type On = {cue?: string | null; dt?: number};
