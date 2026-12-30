@@ -1,6 +1,9 @@
 # EP006 · الملف 06: سر السؤال · السؤال اللي يفتح الباب
 
-> **Draft v3 (29 Dec 2026): the one to record.** Written the way you explain, measured on your trial recording (framework
+> **Recorded on 30 Dec 2026** (16:41 after the cleaning). What you said, with everything you added, is in `episode.json`; this
+> file is the map you read from. Two of its lines were wrong and are corrected here and in the video: Chris Gardner spent ten
+> days in jail, not one night (door 1), and Jack Ma's meeting has no year (the teaser).
+> **Draft v3 (29 Dec 2026).** Written the way you explain, measured on your trial recording (framework
 > v7.2, §3.22): longer breaths, «كان / صار», your words («رجّال», «ما عنده بيت», «خوينا»), and the first parts keep what
 > you said in the trial. The stories, numbers and sources are v2's, all in [sources.md](sources.md); nothing new to check.
 > **Read it as a map:** say it your way and explain more, as you did. Your extra words are kept, captioned and drawn.
