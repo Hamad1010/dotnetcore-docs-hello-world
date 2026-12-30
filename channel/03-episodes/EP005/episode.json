@@ -4,7 +4,7 @@
   "season": 1,
   "status": "voiced",
   "framework": "v5.5",
-  "note": "Built 10 Nov 2026 from the owner's approved draft (script-draft.md, with their edits of 10 Nov); voiced 11 Nov 2026 (the owner's recording, cleaned with audio/cuts.json: a stutter, a hesitation, and «وستين ألف وظيفة» cut: the study says 600,000 jobs, so the phrase is out of the narration until the owner records it again). Moments designed on the owner's words (framework §3.14); check them with 06-tools/check_cues.py after any script change.",
+  "note": "Built 10 Nov 2026 from the owner's approved draft (script-draft.md, with their edits of 10 Nov); voiced 11 Nov 2026 (the owner's recording, cleaned with audio/cuts.json: a stutter, a hesitation, and «وستين ألف وظيفة» cut: the study says 600,000 jobs, so the phrase is out of the narration until the owner records it again). Moments designed on the owner's words (framework §3.14); check them with 06-tools/check_cues.py after any script change. 30 Dec 2026: Trap 1 lost its study («مو نظيفين», 2014; 22 s): it did not hold up when repeated (sources.md).",
   "title": "شبكتك ثروتك",
   "kicker": "سر الشراكة",
   "youtubeTitle": "تاجر من جدة طلب 4 سيارات بس… وبنى شراكة عاشت 70 سنة",
@@ -1632,7 +1632,7 @@
       "type": "stage",
       "label": "المحطة 4 · الفخ الأول",
       "station": 4,
-      "narration": "الفخ الأول: ما تتواصل… إلا لما تحتاج. في {2014|ألفين وأربعطعش}… باحثين من هارفارد… وتورنتو… ونورث وسترن… درسوا الناس اللي يبنون علاقات… بس عشان مصلحة. ولقوا إنهم يحسون… إنهم «مو نظيفين»… لدرجة إن بعضهم في التجربة… صار يميل أكثر لمنتجات التنظيف… مثل الصابون! والنتيجة؟ يتواصلون أقل… وتقل فرصهم. والحل؟ قالها كاتب أمريكي اسمه هارفي ماكاي… في عنوان كتاب: «احفر بيرك… قبل ما تعطش». ماجد… معلّم في أبها… ما كلّم زملاء دفعته من عشر سنين. وفجأة… يرسل لهم كلهم: «تعرفون أحد يبي مدرّس خصوصي؟» ردّ عليه واحد بس… ببرود. كيف تتجنبه؟ أول شي: تواصل… وأنت ما تحتاج شي. ثاني شي: اسأل عن الشخص… قبل ما تسأل عن شي. ثالث شي: لما تحتاج… قلها بوضوح… وقل له ليش فكرت فيه هو بالذات.",
+      "narration": "الفخ الأول: ما تتواصل… إلا لما تحتاج. والحل؟ قالها كاتب أمريكي اسمه هارفي ماكاي… في عنوان كتاب: «احفر بيرك… قبل ما تعطش». ماجد… معلّم في أبها… ما كلّم زملاء دفعته من عشر سنين. وفجأة… يرسل لهم كلهم: «تعرفون أحد يبي مدرّس خصوصي؟» ردّ عليه واحد بس… ببرود. كيف تتجنبه؟ أول شي: تواصل… وأنت ما تحتاج شي. ثاني شي: اسأل عن الشخص… قبل ما تسأل عن شي. ثالث شي: لما تحتاج… قلها بوضوح… وقل له ليش فكرت فيه هو بالذات.",
       "moments": [
         {
           "kind": "headline",
@@ -1641,75 +1641,6 @@
           "text": "ما تتواصل… إلا لما تحتاج",
           "sub": "الفخ الأول",
           "badge": "1",
-          "tone": "neg",
-          "until": "في ألفين وأربعطعش"
-        },
-        {
-          "kind": "date",
-          "cue": "في ألفين وأربعطعش",
-          "slot": "left",
-          "year": "2014",
-          "until": "ولقوا"
-        },
-        {
-          "kind": "profile",
-          "cue": "باحثين من هارفارد",
-          "slot": "right",
-          "icon": "building",
-          "title": "هارفارد · تورنتو · نورث وسترن",
-          "en": "Harvard · Toronto · Northwestern",
-          "tone": "accent",
-          "fields": [
-            {
-              "label": "درسوا",
-              "value": "اللي يبنون علاقات… عشان مصلحة",
-              "cue": "درسوا الناس"
-            }
-          ],
-          "until": "ولقوا"
-        },
-        {
-          "kind": "headline",
-          "cue": "ولقوا",
-          "slot": "stage",
-          "text": "يحسون إنهم «مو نظيفين»",
-          "tone": "neg",
-          "until": "لدرجة"
-        },
-        {
-          "kind": "chips",
-          "cue": "لدرجة",
-          "slot": "stage",
-          "big": true,
-          "title": "لدرجة إن بعضهم…",
-          "items": [
-            {
-              "text": "يميل أكثر لمنتجات التنظيف",
-              "cue": "صار يميل"
-            },
-            {
-              "text": "مثل الصابون!",
-              "cue": "مثل الصابون"
-            }
-          ],
-          "source": "Administrative Science Quarterly، 2014",
-          "until": "والنتيجة؟"
-        },
-        {
-          "kind": "steps",
-          "cue": "والنتيجة؟",
-          "slot": "stage",
-          "title": "والنتيجة؟",
-          "items": [
-            {
-              "cue": "يتواصلون أقل",
-              "text": "يتواصلون أقل…"
-            },
-            {
-              "cue": "وتقل فرصهم",
-              "text": "وتقل فرصهم"
-            }
-          ],
           "tone": "neg",
           "until": "والحل؟"
         },

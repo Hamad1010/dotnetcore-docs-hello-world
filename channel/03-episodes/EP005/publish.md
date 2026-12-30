@@ -4,10 +4,12 @@
 > description through `/yt-seo` (the first two lines, the three searches it must win), the chapters are the render's
 > real times (17, the first at 0:00, the shortest 16 s). Thumbnails are back as image prompts (rule 13, 17 Nov), so this
 > kit has three. No Shorts. Every number here matches `sources.md`. Altered content: **No** (the owner's real voice).
+> **30 Dec 2026:** 22 seconds cut from Trap 1 (a 2014 study that did not hold up when others repeated it; `sources.md`), so the
+> chapters after 8:02 moved and title 24 is new. Everything else is the video the owner approved.
 
 ## 1. Start here: the package I would publish
 
-The file `EP005-upload.mp4` (13:12, rendered again on 28 Dec 2026) · **pairing A of §2 (title 1 + prompt 1) + description 1** · the captions file `subtitles.ar.srt` (§6) · cards at 1:45
+The file `EP005-upload.mp4` (12:49, the corrected copy of 30 Dec 2026) · **pairing A of §2 (title 1 + prompt 1) + description 1** · the captions file `subtitles.ar.srt` (§6) · cards at 1:45
 (EP004, «من الثقة… للعلاقة») and 2:01 (the playlist) · end screen on the last 20 seconds (the dark teaser, then the card).
 
 ## 2. Titles (`/yt-package`): 30 in 5 groups (v7, 18 Nov)
@@ -52,7 +54,7 @@ Every word true and said in the video; `title.py` checks the 60-character deskto
 21. وزيرين خارجية ووزير دفاع في مجلس إدارتها.. والجهاز ما يشتغل (59)
 22. تحط صورك مع مشاهير في إعلانك؟ إذا الشغل ضعيف ما تنفعك (53)
 23. ترسل للكل "تعرفون أحد يبي…" بعد 10 سنين غياب؟ لا تتوقع رد (57)
-24. يبنون علاقات عشان المصلحة بس.. ويحسون إنهم "مو نظيفين"! (55)
+24. ما يردون عليك وقت حاجتك؟ ابدأ قبلها بهالثلاث خطوات (50)
 
 ### الرقم اللي يفاجئك · The surprising number
 25. أكثر من 8 من كل 10 لقوا وظايفهم عن طريق ناس نادر يشوفونهم (57)
@@ -62,7 +64,7 @@ Every word true and said in the video; `title.py` checks the 60-character deskto
 29. قرابة 2 مليار علاقة جديدة درسوها.. واللي ساعدوا أكثر معارف متوسطين (66)
 30. 70 سنة شراكة… بدأت بطلب صغير من تاجر في جدة (43)
 
-**Checked against `sources.md`:** «70 سنة» = 1955 → 2025; «كل دقيقتين» = 250,000 cars a year ÷ 525,600 minutes ≈ one every 2.1 minutes; «أكثر من 8 من كل 10» = Granovetter's 83% who saw their contact "occasionally" or "rarely"; «20 مليون» and «قرابة 2 مليار علاقة» = the LinkedIn study (Science, 2022); «أفضل شخص في بناء العلاقات» = Fortune on Adam Rifkin, 2011; «ضعف التذاكر» = Regan, 1971; «9 مليار دولار» = Theranos in 2015 (AP); «وزيرين خارجية ووزير دفاع» = its board; «مو نظيفين» = Harvard, Toronto and Northwestern, 2014. The illustrations (فهد، نايف، ماجد، سعد) appear only as «أنت» situations.
+**Checked against `sources.md`:** «70 سنة» = 1955 → 2025; «كل دقيقتين» = 250,000 cars a year ÷ 525,600 minutes ≈ one every 2.1 minutes; «أكثر من 8 من كل 10» = Granovetter's 83% who saw their contact "occasionally" or "rarely"; «20 مليون» and «قرابة 2 مليار علاقة» = the LinkedIn study (Science, 2022); «أفضل شخص في بناء العلاقات» = Fortune on Adam Rifkin, 2011; «ضعف التذاكر» = Regan, 1971; «9 مليار دولار» = Theranos in 2015 (AP); «وزيرين خارجية ووزير دفاع» = its board. The illustrations (فهد، نايف، ماجد، سعد) appear only as «أنت» situations.
 
 ## 3. Thumbnail prompts (for an image generator)
 
@@ -107,12 +109,12 @@ sleeve for a Saudi character, 2–4 Arabic words, no logos.
 6:36 الخطوة 3: صحّ العلاقات النايمة
 7:19 الخطوة 4: اطلب… بدون خوف
 8:02 المحطة 4 · الفخ 1: ما تتواصل إلا لما تحتاج
-9:12 الفخ 2: أسماء كبيرة… بدون شي حقيقي
-10:21 المحطة 5: تمارين
-10:50 الوصول
-11:09 3 خطوات وسؤال الحلقة
-11:41 وقفة
-12:19 الموسم الثاني
+8:49 الفخ 2: أسماء كبيرة… بدون شي حقيقي
+9:59 المحطة 5: تمارين
+10:27 الوصول
+10:47 3 خطوات وسؤال الحلقة
+11:19 وقفة
+11:57 الموسم الثاني
 
 وسؤال لك: مين الشخص اللي فتح لك باب… وهو ما يدري؟ اكتب وش سوّا، بدون اسمه، في التعليقات.
 
@@ -144,8 +146,8 @@ sleeve for a Saudi character, 2–4 Arabic words, no logos.
 
 ## 6. Captions
 
-`subtitles.ar.srt` (this folder): the exact captions, rebuilt on 18 Nov from the recording you sent again with the same
-cuts; its 17 chapters match the approved render to the second. YouTube Studio → Subtitles → Add → **Upload file** → With
+`subtitles.ar.srt` (this folder): the exact captions, made again on 30 Dec 2026 for the corrected copy
+(use it only with that file). YouTube Studio → Subtitles → Add → **Upload file** → With
 timing. (`transcript.ar.txt` stays as a fallback for Auto-sync.)
 
 *Ship it, or change it?*

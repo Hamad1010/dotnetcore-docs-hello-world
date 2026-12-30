@@ -73,12 +73,14 @@ links marked "check" should be opened once before publishing. Riyal conversions 
   Disputed age → «12… أو 13 سنة»; the map says «ما تعدى عمره 13 سنة».
 
 ## 6 · The traps
-- **Trap 1, networking only for gain.** Casciaro (Toronto), Gino (Harvard) and Kouchaki (Northwestern), "The Contaminating
-  Effects of Building Instrumental Ties: How Networking Can Make Us Feel Dirty", *Administrative Science Quarterly* 59(4), 2014:
-  three experiments and a survey of lawyers; instrumental networking made people feel dirty and want cleansing (products such
-  as soap), and those who felt it networked less:
-  [HBS Working Knowledge](https://hbswk.hbs.edu/item/the-contaminating-effects-of-building-instrumental-ties-how-networking-can-make-us-feel-dirty) ·
-  [Harvard DASH](https://dash.harvard.edu/handle/1/13244609) · [Kellogg Insight](https://insight.kellogg.northwestern.edu/article/networking-is-a-dirty-business).
+- **Trap 1, networking only for gain: the study was cut on 30 Dec 2026, before the upload** (22 seconds: «في 2014… باحثين من
+  هارفارد…» to «وتقل فرصهم»). It rested on Casciaro, Gino and Kouchaki, "The Contaminating Effects of Building Instrumental Ties",
+  *Administrative Science Quarterly* 59(4), 2014. When Zoé Ziani repeated its first experiment with the original materials, the
+  effect was gone (d = .02), as in the other repeats she and Quentin André report
+  ([paper](https://www.theorgplumber.com/publication/replication/PsyArchive_version.pdf) ·
+  [summary](https://www.theorgplumber.com/publication/replication/)); the journal published a
+  [correction in 2024](https://journals.sagepub.com/doi/10.1177/00018392241243394); no retraction was found. The trap itself needs no
+  study: it stands on the proverb, the example and the three steps.
   "Dig Your Well Before You're Thirsty" is Harvey Mackay's book title (1997) → «احفر بيرك… قبل ما تعطش».
 - **Trap 2, Theranos.** Board members included former secretaries of state Henry Kissinger and George Shultz, former defense
   secretary William Perry and General James Mattis; valued at $9 billion in 2015; collapsed in 2018; its founder was sentenced
