@@ -12,7 +12,7 @@ recordings and teasers: where they differ, framework v8 wins.
 
 ## Your next actions
 
-1. **Listen to the new EP001** (`EP001-short.mp4`, 3:14, 1 Jan 2027) and send the time of any line that sounds wrong.
+1. **Listen to the new EP001** (`EP001-short.mp4`, 3:12, 1 Jan 2027) and send the time of any line that sounds wrong.
 2. **Upload it** with `03-episodes/EP001-short/publish.md`, and decide about the old EP001, which is still live (unlisting keeps its link and numbers).
 3. **Upload the short EP006** (`EP006-short.mp4`, 2:31, approved 1 Jan 2027) with `03-episodes/EP006-short/publish.md`, after EP001.
    **Hold the long EP003–EP006:** EP002–EP005 come back in the new format, then EP007–EP010.

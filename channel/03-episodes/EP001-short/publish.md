@@ -4,7 +4,7 @@
 > and `/yt-package`, `/yt-seo`, `/yt-chapters`. Every title is checked against what is said and against `sources.md`.
 
 ## 1. Start here: the package I would publish
-The file `EP001-short.mp4` (3:14) · **pairing A** · the description of §4 · captions `subtitles.ar.srt` · no end screen and no cards (the
+The file `EP001-short.mp4` (3:12) · **pairing A** · the description of §4 · captions `subtitles.ar.srt` · no end screen and no cards (the
 format names no other video) · **altered or synthetic content: Yes** (the cloned voice; it limits neither the audience nor the
 earnings, `01-plan/06` §3) · not made for kids · Education.
 
