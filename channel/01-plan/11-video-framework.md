@@ -1,8 +1,8 @@
 # 11 · Video framework: how every long video is built
 
-**Current version: v7.3** (30 Dec 2026): season 2 (EP006 on) is built as in §2b and told as in §3.19–§3.21 (the delivery of
-the owner's favourite creators, the owner's own words kept; no presenter: §3.20 is parked), in the `sketchbook` look (§6); its
-publish kit has 30 titles and 3 thumbnail prompts (§3.13). Season 1 (EP001–EP005) keeps v5.5.
+**Current version: v8** (1 Jan 2027): every episode from now on, new or made again, is built as in **§A**: one story, one idea,
+about 3 minutes, in the owner's cloned voice. Where §A and an older section differ, §A wins. §1, §2, §2b, §3.5, §3.11, §3.15,
+§3.16, §3.20, §3.21 and the recording half of §3.22 are history: they describe the episodes already made (EP001–EP006).
 This file is the only place where the structure of a long video is defined.
 `CLAUDE.md`, the `/new-episode` skill and the blueprint point here instead of repeating it, so a change made here
 reaches everything at once.
@@ -24,6 +24,62 @@ such as Ramadan or back to school, an event). To keep that safe:
 - Teasers and callbacks are written at production time, after the order is confirmed.
 - If a timely episode jumps in after a teaser promised something else, it opens with one honest line ("قبل ما نكمل
   الملف اللي وعدتكم فيه… فيه شي صار هالأسبوع ما يتأجل"), and the promised episode comes right after it.
+
+## A. The short story (v8, every episode from 1 Jan 2027)
+
+From the owner and a content creator they asked, 31 Dec 2026, after EP006 at 16:41: too long for one idea, too many topics at
+once, the storytelling not steady. Two trials (`EP006-short`), the second approved: "Applied from now to all channel, change
+everything." The viewer scrolls all day and finds it hard to focus: every second either moves the one story on or goes.
+
+**The ten rules**
+1. **One idea, one story, one line.** One person (or two) goes from a problem to a result. A second story, company or number
+   that does not push this story forward is cut, however good it is. It can be another episode.
+2. **2:30 to 3:15**, about 1,850–2,350 spoken characters. Shorter than 8 minutes means no mid-roll ads: the owner's choice.
+3. **The hook is the whole story in two lines, and one question held to the end.** What happened, the number that should not be
+   possible, then the question. No greeting, no "today we will", no names list, no map.
+4. **Every problem solved opens a bigger one.** «خلاص، ضبطت؟ لا.» · «وهنا جات المشكلة الثقيلة». The viewer always knows what is
+   being solved now. Nothing is told out of order, and the middle of the story is never skipped.
+5. **Numbers are felt, not listed.** At most one comparison each, from the viewer's life («ريال كل ثانية… أكثر من ألفين سنة»،
+   «ربع سكان السعودية»).
+6. **A study comes in through the story, or not at all.** First the question to the viewer («جرّبه على نفسك…»), then two short
+   sentences: who tested it, what came out. It is drawn beside the same people, with no page, card or chapter of its own.
+7. **The tone: blunt and warm.** One person spoken to, short verdicts, a command at the end, nothing softened and nothing
+   inflated (the owner named Gary Vee and Scotty Kilmer for the tone: the directness only, never their phrases). No cringe: no
+   forced surprise («غريب، صح؟»)، no drama about feelings, no line said for effect. If a friend would roll their eyes, cut it.
+8. **Nothing is said twice.** No sentence, phrase or comparison comes back in the episode or from another one.
+9. **Nothing about other episodes**, before or after, and **no question at the end**. No subscribe, no like, no comment request,
+   no puzzle, no teaser, no «وقفة», no guide line. The last line closes the story.
+10. **It ends with one thing to do today**, free, in the viewer's own work, and then one last line that goes back to the story.
+
+**The parts** (4 to 6 scenes; the chapter names are the episode's own words)
+
+| # | id | Time | What it does |
+|---|---|---|---|
+| 1 | `hook` | 0:00–0:25 | The story in two lines, the impossible number made touchable, the one question |
+| 2 | the start | ~0:30 | Who they were and what they lacked; the first problem |
+| 3 | the turn | ~0:30 | The small move that changed it |
+| 4 | the bigger problem | ~0:45 | What the small move brought on, how they solved it, the idea named in one plain word |
+| 5 | `close` | ~0:35 | «والحين دورك»: the viewer's own version of the problem, the one thing to do today, the last line |
+
+**The voice** is the owner's own ElevenLabs clone on Eleven v4 (their choice, 31 Dec 2026): `06-tools/clone_voice.py EP00N`.
+The whole script goes in one request, each scene with its `delivery` («confident, fast-paced» · «matter-of-fact» · «energetic» ·
+«serious» · «direct, intense»); three takes are made, each is written down by speech-to-text and compared with the script, and
+the closest one is kept. Claude can measure a voice but not hear it: the owner listens before the upload.
+
+**The picture** is the `sketchbook` look: one road, right to left, and the camera only goes forward. The same people keep the same
+colours, the same building and the same object come back in the same place, and every sentence is drawn on its own words.
+Examples: `03-episodes/EP006-short/storyboard.py`, `03-episodes/EP001-short/storyboard.py`.
+
+**An episode made again** lives in `EP00N-short/` beside the old one (the badge takes its number from the folder's name). The old
+folder stays as it is: it is what YouTube has.
+
+**Before the owner sees it**
+- [ ] `check_script.py EP00N`: nothing said twice or taken from another episode, no other episode named, no closing question
+- [ ] every fact in `sources.md` with its link; a quote only in the words of its source; studies checked as in §5
+- [ ] cut test: take each sentence out; if the story still works, it stays out
+- [ ] the `humanizer` pass (wording only)
+- [ ] `check_cues.py`, `npm run layout`, stills of every beat looked at, then the render
+- [ ] the finished file: length, loudness (-14 LUFS, peak under -1.5 dB), no frozen stretch, every word heard by speech-to-text
 
 ## 1. Every video is a journey on a map
 
@@ -547,6 +603,11 @@ costs only that page; `node scripts/render.mjs EP00N --pages=hook,door2` renders
 still being drawn. A change in the studio's code, `channel.json` or `_assets/sketch` makes every page new.
 
 ## 7. Changelog
+
+- **v8 · 1 Jan 2027.** From the owner, after a content creator's advice and two trials of EP006: one story, one idea, about
+  3 minutes, in the owner's cloned voice, for the whole channel (§A). Gone: the map and the corridor, 4–8 stories, the self-check,
+  the traps, the exercises, the «وقفة», the guide line, the closing question and the teaser. Kept: the facts rule, touchable
+  numbers, the sketchbook look with every sentence drawn, foley sounds, the humanizer pass, 30 titles and 3 thumbnail prompts.
 
 - **v7.3 · 30 Dec 2026.** From the owner's full recording of EP006: more of their own way of explaining in §3.22 («نفع», the
   short question before an explanation, the reaction after a number, hard names said once), carried into EP007–EP010. Every

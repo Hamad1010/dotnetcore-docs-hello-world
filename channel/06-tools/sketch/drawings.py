@@ -1423,3 +1423,47 @@ def stars(w=900, h=260, n=14, seed=4):
         x, y, s = r.uniform(0, w), r.uniform(0, h), r.uniform(5, 11)
         a.line([(x - s, y), (x + s, y)], w=3, twice=False, a=0.7).line([(x, y - s), (x, y + s)], w=3, twice=False, a=0.7)
     return a
+
+
+def server(w=230, h=430, rows=5):
+    """A computer that runs an app for everyone: a cabinet on y = 0, its lights on."""
+    a = Art().line(rounded(0, -h, w, h, 14), w=6, close=True)
+    bays = [rect(w * 0.12, -h + h * 0.07 + k * h * 0.80 / rows, w * 0.76, h * 0.80 / rows - 14) for k in range(rows)]
+    for q in bays:
+        x, y = q[0][0], q[0][1]
+        t = h * 0.40 / rows - 7
+        a.line(q, w=3.5, close=True, twice=False).line([(x + w * 0.30, y + t), (x + w * 0.66, y + t)], w=3, twice=False, a=0.6)
+    a.line([(w * 0.2, 0), (w * 0.2, 12)], w=7, twice=False).line([(w * 0.8, 0), (w * 0.8, 12)], w=7, twice=False)
+    a.wash([rounded(0, -h, w, h, 14)], BLUE, a=0.62, holes=bays).wash(bays, CREAM, a=0.92, dx=0, dy=0, clean=True, edge=0.08)
+    return a.wash([ellipse(q[0][0] + w * 0.12, q[0][1] + h * 0.40 / rows - 7, 9) for q in bays], GREEN, a=0.95, dx=0, dy=0)
+
+
+def bell(s=1.0):
+    """A notification bell, its middle at (0, 0), about 130 tall."""
+    p = spline([(-62 * s, 40 * s), (-46 * s, 18 * s), (-42 * s, -26 * s), (0, -62 * s), (42 * s, -26 * s), (46 * s, 18 * s), (62 * s, 40 * s)]) + [(-62 * s, 40 * s)]
+    a = Art().line(p, w=5.5).line([(0, -62 * s), (0, -76 * s)], w=7, twice=False).line(ellipse(0, 52 * s, 13 * s), w=5, close=True, twice=False)
+    return a.wash([p], YELLOW, a=0.86, dx=2, dy=2)
+
+
+def wheel(r=190):
+    """A car wheel seen from the side, its middle at (0, 0): five holes for the nuts, the top one is where the wrench goes."""
+    a = Art().line(ellipse(0, 0, r), w=7, close=True).line(ellipse(0, 0, r * 0.66), w=5, close=True).line(ellipse(0, 0, r * 0.13), w=4, close=True, twice=False)
+    for k in range(5):
+        t = math.radians(-90 + 72 * k)
+        a.line(ellipse(math.cos(t) * r * 0.38, math.sin(t) * r * 0.38, r * 0.075), w=4.5, close=True, twice=False)
+    return a.wash([ellipse(0, 0, r)], INK, a=0.66, holes=[ellipse(0, 0, r * 0.66)], dx=2, dy=2).wash([ellipse(0, 0, r * 0.66)], GREY, a=0.5, dx=0, dy=0)
+
+
+def longwrench(l=420):
+    """A long wheel wrench: its head is at (0, 0), its handle goes left. Turn it with a move (r)."""
+    a = Art().line(ellipse(0, 0, 30), w=6, close=True).line(rounded(-l, -13, l - 28, 26, 12), w=5.5, close=True)
+    return a.wash([ellipse(0, 0, 30), rounded(-l, -13, l - 28, 26, 12)], CORAL, a=0.78, dx=1, dy=1)
+
+
+def smallphones(n=5, gap=86, w=52, h=96):
+    """A row of small phones."""
+    a = Art()
+    for k in range(n):
+        a.line(rounded(k * gap, 8 * (k % 2), w, h, 10), w=4.5, close=True, twice=False).line([(k * gap + w * 0.36, h - 10 + 8 * (k % 2)), (k * gap + w * 0.64, h - 10 + 8 * (k % 2))], w=3, twice=False)
+        a.wash([rounded(k * gap, 8 * (k % 2), w, h, 10)], (BLUE, TEAL, OCHRE, ROSE, GREEN)[k % 5], a=0.6, dx=1, dy=1)
+    return a

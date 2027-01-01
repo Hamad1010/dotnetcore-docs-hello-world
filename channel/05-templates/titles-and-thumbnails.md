@@ -1,4 +1,4 @@
-# Template · 30 titles and 3 thumbnail prompts (every episode from EP006)
+# Template · 30 titles and 3 thumbnail prompts (every new episode, and every one made again in v8)
 
 The owner's brief of 17 Nov 2026, for EP006 and every video after it, so the whole publish kit comes "in one go". It goes
 in the episode's `publish.md`, after the script is approved and before the recording (the description, tags and chapters

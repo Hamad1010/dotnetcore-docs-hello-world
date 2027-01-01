@@ -36,7 +36,7 @@ For the video (all the text is ready in `03-episodes/EP001/publish.md`):
   picks by watch-time share **[secondary]**); titles 1, 4 and 7 where titles can be tested too.
 - [ ] **Description 1**, pasted whole. Check the first two lines on your phone's preview. Chapters: first at 0:00, at least three, each over 10 seconds, in order **[confirmed]**.
 - [ ] **Subtitles:** upload `out/subtitles.ar.srt` as Arabic captions. English subtitles later widen the audience.
-- [ ] **Settings:** altered or synthetic content **No** (your own voice, `06` §3); paid promotion **No**; comments on.
+- [ ] **Settings:** altered or synthetic content **Yes** for the cloned voice (from 1 Jan 2027), **No** for a recording of yours (`06` §3); paid promotion **No**; comments on.
 - [ ] **End screen** (last 20 seconds; our end card leaves room): next video or playlist. **Cards:** one at the self-check, one at a callback to an earlier file (times in each `publish.md`).
 - [ ] **Playlist:** «ابدأ من الملف 01».
 - [ ] **Pinned comment:** the episode's question for viewers (text in `publish.md`; EP001–EP002 carried a puzzle, retired in v5.2).

@@ -51,10 +51,12 @@ Any number, story, quote or result without a source in the episode's `sources.md
 labelled «مثال توضيحي». No income or results promised to the viewer. Nothing political or sectarian. Nothing about
 the private courses the lessons grew from: no trainer, course or attendee is ever named.
 
-## My format
+## My format (from 1 Jan 2027)
 
-Long videos of 8 to 16 minutes, one lesson each, as a journey on a map: a true story for the hook, the stations, four
-steps, two traps, exercises, three actions and one question for the viewer, a short «وقفة» with a verse and a hadith,
-then a dark teaser for the next file, on a mountain map. My own voice, never on camera, with a podcast sound: the screen
-is animated explainer moments in a watercolor-anime look with rich motion, my channel's avatar at the top right. Shorts
-and thumbnails are paused until I decide.
+One story, one idea, about 3 minutes. The hook gives the whole story in two lines and one question, and the video holds that question to
+the end: every problem they solve opens a bigger one. Then «والحين دورك»: one thing to do today, free, and a last line that goes back to
+the story. I don't mention other episodes, I don't ask a question at the end, and I don't say the same thing twice. My own voice, cloned,
+never on camera; the screen is a notebook that draws every sentence as I say it. Shorts are paused until I decide.
+
+Blunt and warm, like a friend who doesn't waste your time: short verdicts («لا.»، «بطّل تطلب.»)، one person spoken to, then do it. What I
+find cringe: forced surprise («غريب، صح؟»)، drama about feelings, a line said only for effect.

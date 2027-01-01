@@ -1,36 +1,22 @@
 # Start here
 
 **The channel:** «غرفة الفرص» (Opportunity Room): business lessons in simple **Saudi dialect** for anyone who wants
-to find their talent, start a business and scale it. Each video teaches **one idea** with a true story, real
-numbers, a quick self-test, tools, exercises and at most three actions. Emotional intelligence and social skills are
-always tied to business results.
+to find their talent, start a business and scale it. **From 1 Jan 2027 every video is one true story, one idea, about 3 minutes**, and ends
+in one thing to do today (framework v8, [`01-plan/11-video-framework.md`](01-plan/11-video-framework.md) §A).
 
-**The system:** you pick a lesson from the tracker, Claude writes and fact-checks the script, you record it in the
-Recording Booth, and the studio links your voice and renders the video, thumbnail, subtitles and chapters.
+**The system:** you pick a lesson from the tracker, Claude writes and fact-checks the script, your cloned voice says it, the studio draws and
+renders it, and you listen and approve before the upload. Pages of `01-plan/` written before 2027 still speak of 8-minute videos, maps,
+recordings and teasers: where they differ, framework v8 wins.
 
 ---
 
 ## Your next actions
 
-1. **Watch EP006**, the whole episode in the notebook look with your voice (`EP006-upload.mp4`, 16:41, sent on 30 Dec 2026):
-   approve it, or say what to change.
-2. **Upload EP003** (rendered 28 Oct in the new look) with `03-episodes/EP003/publish.md`: the file I sent,
-   `EP003-upload.mp4` (355 MB), pairing A of §0 (a title and a thumbnail from prompt 1), description 1; cards at 3:03 (EP002)
-   and 5:01 (the playlist); altered content: No. Captions: the `subtitles.ar.srt` I sent with the video if you kept it;
-   otherwise YouTube's Auto-sync with `03-episodes/EP003/transcript.ar.txt`, or send EP003's recording again for the exact file.
-3. **Upload EP004** (re-rendered 18 Nov from the recording you sent again, with the year counter fixed) with
-   `03-episodes/EP004/publish.md`: `EP004-upload.mp4`, pairing A of §0 (title + thumbnail from prompt 1), description 1;
-   upload `03-episodes/EP004/subtitles.ar.srt` (the file I sent); cards at 3:13 and 5:10; altered content: No.
-4. **Upload EP005** after EP004 with `03-episodes/EP005/publish.md`: the **corrected copy of 30 Dec 2026**,
-   `EP005-upload-corrected.mp4` (12:49; 22 seconds with a study that did not hold up are cut from Trap 1), pairing A of §2,
-   description 1, the pinned comment, and `03-episodes/EP005/subtitles.ar.srt` (its own captions; they don't fit the older file).
-5. **EP006's upload** comes after that, with `03-episodes/EP006/publish.md`. In the video you say the guide is paid and its link is
-   in the description: put the guide on sale first (`01-plan/17-gumroad-store.md`), or use the «قريبًا» line of §1.
-   **Before the guide goes on sale,** send me `season2-guides.zip`: the EP006 guide was written from the old script, so it may
-   still say Gardner spent one night in jail (it was ten days) and use the 2015 study alone (the video shows the 2023 one beside it).
-6. **Read EP007–EP010** in the Recording Booth (draft v3.1) and say what to change; then record EP007.
-7. **EP002 is live (31 Oct 2026):** send its link, and the first-week numbers of EP001 and EP002 (views, CTR, average view
-   duration, and the retention export for `/yt-retention`).
+1. **Listen to the new EP001** (`EP001-short.mp4`, 3:14, 1 Jan 2027) and send the time of any line that sounds wrong.
+2. **Upload it** with `03-episodes/EP001-short/publish.md`, and decide about the old EP001, which is still live (unlisting keeps its link and numbers).
+3. **Hold the long EP003–EP006:** don't upload them. They come back in the new format, after EP001; EP006's short version is approved.
+4. **EP002's link**, and the first-week numbers of EP001 and EP002 (views, CTR, average view duration, the retention export).
+5. **The season 2 guides** were written for the long episodes: before they go on sale, send `season2-guides.zip` for a fact check.
 
 Then follow the week-by-week coaching plan: [`01-plan/08-coaching-roadmap.md`](01-plan/08-coaching-roadmap.md).
 
@@ -69,10 +55,11 @@ Then follow the week-by-week coaching plan: [`01-plan/08-coaching-roadmap.md`](0
 | Day | Who | What | Time |
 |---|---|---|---|
 | Sat | Claude | Draft next 2 episodes (script + sources + publish kit) | — |
-| Sat | You | Review the 2 scripts (approve / change) | 20 min |
-| Sun | You or Claude | Voice + render + check preview frames | 20 min |
-| Mon & Thu | You | Publish long video (Studio: upload, subtitles, chapters, thumbnail A/B test) | 10 min each |
-| Daily | You | Post 1 Short; answer comments for 10 min | 15 min/day |
+| Sat | You | Read the 2 scripts (approve / change) | 10 min |
+| Sun | Claude | Your cloned voice, the pages, the render, the checks | — |
+| Sun | You | Listen to the 2 videos; send the time of any line that sounds wrong | 10 min |
+| Mon & Thu | You | Publish one video (Studio: upload, subtitles, chapters, thumbnail A/B test) | 10 min each |
+| Daily | You | Answer comments (no Shorts until you decide) | 10 min/day |
 | Fri | You + Claude | Weekly review (`05-templates/weekly-review.md`): numbers, what to keep or change | 20 min |
 
 ## How to work with Claude on this

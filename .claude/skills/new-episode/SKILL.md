@@ -8,6 +8,20 @@ description: Produce the next YouTube episode end-to-end for the business channe
 Follow `CLAUDE.md` (repo root) rules exactly, and the **current version** of the video framework,
 `channel/01-plan/11-video-framework.md` (the parts, their order, the techniques and the checklist). Work in `channel/`.
 
+## 0. The format from 1 Jan 2027: framework v8, §A (this section wins over everything below it)
+One story, one idea, 2:30–3:15, the owner's cloned voice, no other episode named, no question at the end.
+1. **Pick** the lesson (§1), then the **one** story that carries it. Everything else found in §2's research that does not push that story
+   is left for another episode.
+2. **Facts:** §2's rules on sources, studies, films and safer wording all hold. `sources.md` lists what is said, its link, the arithmetic,
+   and what was left out and why.
+3. **Script:** `episode.json`, 4–6 `sketch` scenes (`hook` … `close`), each with `chapter`, `delivery` and `narration`. `/yt-script` scores five
+   hooks; the humanizer pass; `python3 06-tools/check_script.py EP00N` until it is clean; the cut test (framework §A).
+4. **Voice:** `python3 06-tools/clone_voice.py EP00N`; copy `audio/timings.json` to `sync/`; last scene `minSeconds` = its length + 3.3.
+5. **Pages:** `storyboard.py` on one road (`EP001-short` is the model), `check_cues.py`, `npm run layout`, stills of every beat, the render.
+6. **Check the file**, send the owner the video with the script, and ask for the seconds of any line that sounds wrong: Claude cannot hear it.
+7. **Publish kit:** 30 titles, 3 thumbnail prompts, description, chapters, tags; no end screen to another file is needed in the video.
+Sections 3, 4 and 6 below are the long format and the owner's own recordings (EP001–EP006): use them only when the owner asks for that.
+
 ## 1. Pick the lesson
 - If the owner named a lesson/episode, use it. Otherwise take the **first row with `status=todo`** in `channel/02-lessons/lessons.csv`
   (the row order is the plan; a timely lesson may have been moved up: framework §0).

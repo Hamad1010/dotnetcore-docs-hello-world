@@ -42,7 +42,7 @@ need it. For the voice:
 | Narration | Tick "altered or synthetic"? | Still monetized? |
 |---|---|---|
 | Your own recorded voice | **No** | Yes |
-| A clone of **your own** voice reading a script you wrote and approved | **Yes, recommended.** Some 2026 guides say your own clone doesn't need the label, but YouTube's own examples name "synthetically generating a person's voice to narrate a video". One click removes the doubt | Yes |
+| A clone of **your own** voice reading a script you wrote and approved (**every episode from 1 Jan 2027**) | **Yes, recommended.** YouTube's [help page](https://support.google.com/youtube/answer/14328491) now gives cloning your own voice for a voiceover as an example that does **not** have to be disclosed (read through search results on 1 Jan 2027, and its regional versions differ). Ticking it is the safe choice: the same page says it limits neither the audience nor the earnings | Yes |
 | Stock AI voice (Polly, a library voice) | **Yes, recommended** | Yes, if the channel passes the "inauthentic content" review (§2) |
 | A clone of **someone else's** voice | Never use one | — |
 
