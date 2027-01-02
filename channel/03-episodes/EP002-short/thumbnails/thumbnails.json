@@ -1,0 +1,66 @@
+[
+ {
+  "art": "art-1.jpg",
+  "lines": [
+   "شقّوا",
+   "*كرتها*"
+  ],
+  "x": 440,
+  "y": 420,
+  "size": 250,
+  "rot": -2,
+  "shade": "left",
+  "dark": 0.35,
+  "what": "two hands hold a business card torn in two, a fax machine behind them"
+ },
+ {
+  "art": "art-2.jpg",
+  "lines": [
+   "قصّتها",
+   "*بيدها*"
+  ],
+  "x": 400,
+  "y": 480,
+  "size": 240,
+  "rot": -2,
+  "what": "scissors cut white cloth under a desk lamp"
+ },
+ {
+  "art": "art-3.jpg",
+  "lines": [
+   "*7 سنين*",
+   "لا لا لا"
+  ],
+  "x": 450,
+  "y": 310,
+  "size": 200,
+  "rot": -2,
+  "shade": "left",
+  "dark": 0.55,
+  "what": "a knock on one door of an endless corridor, a fax machine in the other hand"
+ },
+ {
+  "art": "art-4.jpg",
+  "lines": [
+   "اسأل",
+   "*ثلاثة*"
+  ],
+  "x": 400,
+  "y": 420,
+  "size": 270,
+  "rot": -2,
+  "what": "a phone with empty chat bubbles in a warm sitting room, thobe sleeves"
+ },
+ {
+  "art": "art-5.jpg",
+  "lines": [
+   "موهبتك",
+   "*هنا*"
+  ],
+  "x": 440,
+  "y": 420,
+  "size": 222,
+  "rot": -2,
+  "what": "an old box opens and light comes out of it, beside a fax machine"
+ }
+]

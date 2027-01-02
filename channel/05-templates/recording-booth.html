@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Recording Booth</title>
+<meta name="claude:search" content="A reading screen for recording a voice-over: pick an episode, then read its Arabic script one part at a time in large letters, with a three-second quiet countdown between parts, a button for mistakes, warnings for tricky words and extra facts to explain with. A teleprompter for one speaker, in light and dark.">
+<style>
+/* Layout: one-screen studio prompter. Header with progress, one big reading card of numbered lines (each ends at a red stop), a fixed control bar. */
+:root{
+  --bg:#F5F7FB; --surface:#FFFFFF; --ink:#1C2333; --ink2:#5A6475; --line:#E2E7EF;
+  --accent:#2F6BE0; --accent-soft:#E7EFFE; --on-accent:#FFFFFF; --rec:#EB5545; --rec-soft:#FDEBE8; --ok:#2EA866;
+  --font:"Readex Pro","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  --quran:"Amiri Quran","Amiri","Noto Naskh Arabic",serif;
+  --naskh:"Amiri","Noto Naskh Arabic","Readex Pro",serif;
+  --read-size:30px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F131B; --surface:#181E2A; --ink:#ECEFF5; --ink2:#A6AFBF; --line:#2A3243;
+  --accent:#7AA5FF; --accent-soft:#1E2A44; --on-accent:#0F131B; --rec:#FF7A6B; --rec-soft:#3A1F1C; --ok:#4CC783; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F131B; --surface:#181E2A; --ink:#ECEFF5; --ink2:#A6AFBF; --line:#2A3243;
+  --accent:#7AA5FF; --accent-soft:#1E2A44; --on-accent:#0F131B; --rec:#FF7A6B; --rec-soft:#3A1F1C; --ok:#4CC783; color-scheme:dark}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding-inline:16px;padding-block:0 140px;display:flex;flex-direction:column;gap:16px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:14px 10px;z-index:2;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.name{font-weight:700;font-size:18px;letter-spacing:.01em}
+.ep{color:var(--ink2);font-size:14px}
+.ep b{color:var(--ink);font-weight:500}
+.bar{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px}
+.bar i{height:6px;border-radius:3px;background:var(--line)}
+.bar i.done{background:var(--accent)}
+.bar i.now{background:var(--rec)}
+.where{display:flex;justify-content:space-between;color:var(--ink2);font-size:14px;font-variant-numeric:tabular-nums}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+h2{font-size:20px;margin:0 0 12px;text-wrap:balance}
+ol.steps{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:10px}
+ol.steps li::marker{color:var(--accent);font-weight:700}
+.hint{color:var(--ink2);font-size:14px;margin:0}
+.stopmark{display:inline-block;width:.6em;height:.6em;background:var(--rec);border-radius:2px;vertical-align:middle;margin-inline:.15em}
+ul.parts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+ul.parts li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+ul.parts li:last-child{border-bottom:0}
+ul.parts .lbl{direction:rtl;text-align:right;min-width:0}
+ul.parts .sec{color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--rec)}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.size{display:flex;gap:6px}
+.note{direction:rtl;text-align:right;margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--rec-soft);color:var(--ink);font-size:16px}
+ol.sents{direction:rtl;list-style:none;counter-reset:s;margin:12px 0 0;padding:0;display:flex;flex-direction:column}
+ol.sents li{counter-increment:s;display:grid;grid-template-columns:2em minmax(0,1fr);column-gap:10px;align-items:baseline;padding:12px 8px;border-bottom:1px dashed var(--line);border-radius:12px;cursor:pointer}
+ol.sents li:last-child{border-bottom:0}
+ol.sents li::before{content:counter(s);color:var(--ink2);font-size:14px;font-variant-numeric:tabular-nums;text-align:center}
+ol.sents .t{font-size:var(--read-size);line-height:1.9;overflow-wrap:anywhere}
+ol.sents .stop{display:inline-block;width:.42em;height:.42em;margin-inline-start:.4em;background:var(--rec);border-radius:2px;vertical-align:middle}
+ol.sents li.on{background:var(--accent-soft)}
+ol.sents li.done .t{color:var(--ink2)}
+ol.sents li.verse .t{font-family:var(--quran);line-height:2.4}
+ol.sents li.naskh .t{font-family:var(--naskh)}
+ol.sents li:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+ol.sents li.say,ol.sents li.space{counter-increment:none;cursor:default;grid-template-columns:minmax(0,1fr);border-bottom:0}
+ol.sents li.say::before,ol.sents li.space::before{content:none}
+ol.sents li.say{padding:12px 8px 0;color:var(--accent);font-size:16px;font-weight:500}
+ol.sents li.space{margin:8px 0;padding:12px 16px;border:2px dashed var(--accent);border-radius:14px;font-size:18px;line-height:1.8}
+ol.sents li.space b{display:block;color:var(--accent);font-size:15px}
+.more{direction:rtl;text-align:right;margin:16px 0 0;padding:12px 16px;border-radius:12px;background:var(--accent-soft)}
+.more b{color:var(--accent);font-size:15px}
+.more ul{margin:6px 0 0;padding-inline-start:20px;font-size:17px;line-height:1.8}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.pick button{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:start;padding:12px 16px}
+.pick button[aria-pressed="true"]{border:2px solid var(--accent);background:var(--accent-soft);padding:11px 15px}
+.pick .who{font-weight:700}
+.pick .what{color:var(--ink2);font-size:14px}
+button{font-family:inherit;font-size:16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:12px 16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+button.ghost{background:transparent}
+button.small{padding:8px 12px;font-size:15px}
+.controls{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));z-index:3}
+.controls .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 1.2fr 1.6fr;gap:10px}
+.controls button{padding:16px 10px}
+.pause{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:5;padding:24px;text-align:center}
+.pause .num{font-size:120px;font-weight:700;line-height:1;color:var(--rec);font-variant-numeric:tabular-nums}
+.pause .msg{font-size:22px;font-weight:500}
+.pause .next{color:var(--ink2);direction:ltr}
+.done{display:flex;flex-direction:column;gap:12px}
+.ok{color:var(--ok);font-weight:700}
+@media (prefers-reduced-motion:no-preference){.pause .num{animation:pop .9s ease-out}}
+@keyframes pop{from{transform:scale(1.25);opacity:.4}to{transform:scale(1);opacity:1}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Readex+Pro:wght@400;500;700&display=swap">
+
+<div class="wrap">
+  <header>
+    <div class="top">
+      <span class="name">Recording Booth</span>
+      <span class="ep" id="ep"></span>
+    </div>
+    <div class="bar" id="bar"></div>
+    <div class="where"><span id="whereL"></span><span id="whereR"></span></div>
+  </header>
+
+  <section id="which" class="card" aria-labelledby="whichH">
+    <h2 id="whichH">Which episode?</h2>
+    <div class="pick" id="pick"></div>
+  </section>
+
+  <section id="start" class="card" aria-labelledby="startH">
+    <h2 id="startH">Before you press record</h2>
+    <ol class="steps">
+      <li>Go to a small, soft room. A closet full of clothes is perfect. Turn the AC and fans off.</li>
+      <li>Put your phone on <b>Do Not Disturb</b>. iPhone: Settings → Apps → Voice Memos → Audio Quality → <b>Lossless</b>. Android or computer: <b>WAV, 48 kHz</b>, with noise reduction <b>off</b>.</li>
+      <li>Stand the phone on a pile of books, 15–20 cm from your mouth, slightly to the side. Same place for the whole recording.</li>
+      <li>Record <b>20 seconds</b> first and send it in the Claude chat. Claude checks the sound, so a bad setting never costs you a full reading.</li>
+      <li>Press record, stay silent for 5 seconds, then come back here. It keeps recording.</li>
+      <li>The text is a <b>map</b>. Say it your way and explain more, as you did in the trial. Each line ends at a red stop <span class="stopmark" aria-label="red stop"></span>. Tap a line to keep your place.</li>
+      <li>Finished a part? Tap <b>Next</b> and stay quiet for the 3 seconds.</li>
+      <li>Made a mistake? Stop, tap <b>Mistake</b>, stay quiet for 3 seconds, and say that line again from its first word.</li>
+    </ol>
+  </section>
+
+  <section id="list" class="card" aria-labelledby="listH">
+    <h2 id="listH">What you'll read</h2>
+    <ul class="parts" id="parts"></ul>
+    <p class="hint" id="verseHint" style="margin-top:10px" hidden></p>
+    <p class="hint" style="margin-top:8px">Need a break? Stop the recording and start a new one later from the part where you stopped. Send all the files.</p>
+  </section>
+
+  <section id="reading" class="card" hidden aria-live="polite">
+    <div class="tools">
+      <span class="chip"><span class="dot" aria-hidden="true"></span><span id="label"></span></span>
+      <span class="size" role="group" aria-label="Text size">
+        <button class="small ghost" id="smaller" aria-label="Smaller text">A−</button>
+        <button class="small ghost" id="bigger" aria-label="Bigger text">A+</button>
+      </span>
+    </div>
+    <p class="note" id="note" lang="ar" hidden></p>
+    <ol class="sents" id="text" lang="ar"></ol>
+    <div class="more" id="more" lang="ar" hidden><b>وسّعها بكلامك (ما تنقرأ، معلومات صحيحة تقدر تستخدمها)</b><ul id="moreList"></ul></div>
+  </section>
+
+  <section id="end" class="card done" hidden>
+    <h2 class="ok">All parts read</h2>
+    <ol class="steps">
+      <li>Stop the recording.</li>
+      <li>Go to the Claude chat and tap the <b>+</b> or <b>📎</b> button next to the message box.</li>
+      <li>Pick your recording (all of them, if you made more than one) and send.</li>
+    </ol>
+    <p class="hint">Claude cuts it into parts, removes mistakes and long pauses, cleans the sound, matches the captions to your words and makes the video.</p>
+    <button id="again">Start over</button>
+  </section>
+</div>
+
+<div class="controls">
+  <div class="in">
+    <button id="back">Back</button>
+    <button id="oops" disabled>Mistake</button>
+    <button id="next" class="primary">Start reading</button>
+  </div>
+</div>
+
+<div class="pause" id="pause" hidden role="status">
+  <div class="msg" id="pmsg">Stay quiet…</div>
+  <div class="num" id="pnum">3</div>
+  <div class="next" id="pnext"></div>
+</div>
+
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+(function(){
+  const ALL = JSON.parse(document.getElementById('data').textContent);
+  const $ = (id) => document.getElementById(id);
+  const store = {
+    get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
+    set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  };
+  let D, P, N, KEY, total;
+  const read = (p) => p.lines.filter((l) => typeof l === 'string');   // the rest is shown, not read
+  const textOf = (p) => read(p).join(' ');
+  const secs = (t) => Math.max(5, Math.round(t.length / 11.3));  // the owner's pace
+  let i = -1;                                  // -1 = start screen, N = end screen
+  let size = store.get('booth.size', 30);
+  let place = {};                              // the line tapped last, per part
+  let timer = null, lock = null;
+  document.documentElement.style.setProperty('--read-size', size + 'px');
+  const bar = $('bar');
+
+  function open(id){
+    D = ALL.find((e) => e.episode === id) || ALL[0];
+    P = D.parts; N = P.length; KEY = 'booth.' + D.version + '.' + D.episode;
+    i = store.get(KEY + '.part', -1);
+    if (typeof i !== 'number' || i < -1 || i > N) i = -1;
+    place = store.get(KEY + '.place', {});
+    if (typeof place !== 'object' || place === null) place = {};
+    store.set('booth.open', D.episode);
+    $('ep').innerHTML = '<b>' + D.episode + '</b> · <span dir="rtl" lang="ar">' + D.title + '</span>';
+    bar.style.setProperty('--n', N);
+    bar.innerHTML = P.map(() => '<i></i>').join('');
+    total = P.reduce((a, p) => a + secs(textOf(p)), 0);
+    $('parts').innerHTML = P.map((p, k) =>
+      '<li><span class="lbl" lang="ar">' + (k + 1) + '. ' + p.label + '</span><span class="sec">' + read(p).length + ' lines · ~' + secs(textOf(p)) + ' s</span></li>').join('') +
+      '<li><b>Total</b><span class="sec">~' + Math.round(total / 60) + ' min</span></li>';
+    const v = P.findIndex((p) => textOf(p).indexOf('﴿') >= 0);
+    $('verseHint').hidden = v < 0;
+    $('verseHint').textContent = 'Part ' + (v + 1) + ' has a verse and a hadith: read them slowly, exactly as written.';
+    [...$('pick').children].forEach((el) => el.setAttribute('aria-pressed', String(el.dataset.ep === D.episode)));
+    render();
+  }
+
+  async function keepAwake(){
+    try { if ('wakeLock' in navigator && !lock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); } } catch(e){}
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && i >= 0 && i < N) keepAwake(); });
+
+  function mark(k){
+    [...$('text').children].forEach((li, j) => { li.classList.toggle('on', j === k); li.classList.toggle('done', j < k); });
+    place[P[i].id] = k; store.set(KEY + '.place', place);
+  }
+
+  function linesOf(p){
+    const ol = $('text');
+    ol.innerHTML = '';
+    p.lines.forEach((s, k) => {
+      const li = document.createElement('li');
+      if (typeof s !== 'string') {
+        li.className = s.kind;
+        if (s.kind === 'space') { const b = document.createElement('b'); b.textContent = 'مساحتك'; li.appendChild(b); }
+        li.appendChild(document.createTextNode(s.text));
+        ol.appendChild(li);
+        return;
+      }
+      li.tabIndex = 0;
+      if (s.indexOf('﴿') >= 0) li.className = 'verse';
+      else if ((s.match(/[ً-ْ]/g) || []).length >= 6) li.className = 'naskh';  // a hadith with its tashkeel, not one shadda
+      const t = document.createElement('span');
+      t.className = 't';
+      t.textContent = s;
+      const stop = document.createElement('span');
+      stop.className = 'stop';
+      stop.setAttribute('aria-hidden', 'true');
+      t.appendChild(stop);
+      li.appendChild(t);
+      li.addEventListener('click', () => mark(k));
+      li.addEventListener('keydown', (e) => { if (e.key === 'Enter') mark(k); });
+      ol.appendChild(li);
+    });
+    const at = place[p.id];
+    if (typeof at === 'number' && at < p.lines.length) mark(at);
+  }
+
+  function render(){
+    const reading = i >= 0 && i < N;
+    $('which').hidden = i !== -1 || ALL.length < 2; $('start').hidden = i !== -1; $('list').hidden = i !== -1;
+    $('reading').hidden = !reading; $('end').hidden = i !== N;
+    [...bar.children].forEach((el, k) => { el.className = k < i ? 'done' : (k === i ? 'now' : ''); });
+    $('whereL').textContent = reading ? 'Part ' + (i + 1) + ' of ' + N : (i === N ? 'Finished' : N + ' parts');
+    $('whereR').textContent = reading ? read(P[i]).length + ' lines · ~' + secs(textOf(P[i])) + ' s' : '~' + Math.round(total / 60) + ' min';
+    if (reading) {
+      $('label').textContent = P[i].label;
+      $('note').hidden = !P[i].note; $('note').textContent = P[i].note ? 'انتبه: ' + P[i].note : '';
+      const more = P[i].more || [];
+      $('more').hidden = !more.length;
+      $('moreList').innerHTML = '';
+      more.forEach((m) => { const li = document.createElement('li'); li.textContent = m; $('moreList').appendChild(li); });
+      linesOf(P[i]);
+    }
+    $('next').textContent = i === -1 ? 'Start reading' : (i === N - 1 ? 'Finish' : (i === N ? 'Done' : 'Next'));
+    $('next').disabled = i === N;
+    $('back').disabled = i === -1;
+    $('oops').disabled = !reading;
+    store.set(KEY + '.part', i);
+    window.scrollTo({top: 0});
+  }
+
+  function countdown(msg, nextLabel, then){
+    clearInterval(timer);
+    let n = 3;
+    $('pmsg').textContent = msg; $('pnext').textContent = nextLabel || '';
+    $('pnum').textContent = n; $('pause').hidden = false;
+    timer = setInterval(() => {
+      n -= 1;
+      if (n <= 0) { clearInterval(timer); $('pause').hidden = true; then(); return; }
+      const el = $('pnum'); el.textContent = n; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+    }, 1000);
+  }
+
+  function next(){
+    if (!$('pause').hidden) return;
+    if (i === -1) { keepAwake(); countdown('Get ready…', 'Next: ' + P[0].label, () => { i = 0; render(); }); return; }
+    if (i < N - 1) { const to = i + 1; countdown('Stay quiet…', 'Next: ' + P[to].label, () => { i = to; render(); }); return; }
+    if (i === N - 1) { countdown('Stay quiet…', '', () => { i = N; render(); }); }
+  }
+  function back(){
+    if (!$('pause').hidden) { clearInterval(timer); $('pause').hidden = true; return; }
+    if (i > -1) { i -= 1; render(); }
+  }
+  function oops(){
+    if (i < 0 || i >= N || !$('pause').hidden) return;
+    countdown('Stay quiet… then say the line again from its first word', P[i].label, () => {});
+  }
+
+  $('next').addEventListener('click', next);
+  $('back').addEventListener('click', back);
+  $('oops').addEventListener('click', oops);
+  $('again').addEventListener('click', () => { i = -1; render(); });
+  $('smaller').addEventListener('click', () => { size = Math.max(20, size - 2); document.documentElement.style.setProperty('--read-size', size + 'px'); store.set('booth.size', size); });
+  $('bigger').addEventListener('click', () => { size = Math.min(48, size + 2); document.documentElement.style.setProperty('--read-size', size + 'px'); store.set('booth.size', size); });
+  document.addEventListener('keydown', (e) => {
+    if (e.target && e.target.closest && e.target.closest('ol.sents')) return;
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
+    if (e.key === 'ArrowLeft') back();
+  });
+  ALL.forEach((e) => {
+    const el = document.createElement('button');
+    el.dataset.ep = e.episode;
+    const t = e.parts.reduce((a, p) => a + secs(textOf(p)), 0);
+    el.innerHTML = '<span class="who">' + e.episode + '</span><span dir="rtl" lang="ar">' + e.title + '</span><span class="what">' + (e === ALL[0] ? 'Next to record' : 'Draft to read first') + ' · ' + e.parts.length + ' parts · ~' + Math.round(t / 60) + ' min</span>';
+    el.addEventListener('click', () => open(e.episode));
+    $('pick').appendChild(el);
+  });
+  open(store.get('booth.open', ALL[0].episode));
+})();
+</script>
+
+</body></html>

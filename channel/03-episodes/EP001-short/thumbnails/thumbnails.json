@@ -1,0 +1,62 @@
+[
+ {
+  "art": "art-1.jpg",
+  "lines": [
+   "قالوا له:",
+   "*لا*"
+  ],
+  "x": 440,
+  "y": 360,
+  "size": 210,
+  "rot": -2,
+  "what": "two hands hold a job application with a red stamp, a closed glass door behind"
+ },
+ {
+  "art": "art-2.jpg",
+  "lines": [
+   "كمبيوتر",
+   "*واحد بس*"
+  ],
+  "x": 440,
+  "y": 360,
+  "size": 200,
+  "rot": -2,
+  "what": "one blue computer cabinet in a small night office, glowing threads going out to countless phones"
+ },
+ {
+  "art": "art-3.jpg",
+  "lines": [
+   "راحت",
+   "*ساعتين*"
+  ],
+  "x": 440,
+  "y": 360,
+  "size": 220,
+  "rot": -2,
+  "what": "a phone in two thobe sleeves, a flood of empty chat bubbles in a small perfume shop"
+ },
+ {
+  "art": "art-4.jpg",
+  "lines": [
+   "*55* شخص",
+   "بس"
+  ],
+  "x": 440,
+  "y": 360,
+  "size": 220,
+  "rot": -2,
+  "what": "a small row of desks at night, the lights of a whole world in the window"
+ },
+ {
+  "art": "art-5.jpg",
+  "lines": [
+   "اكتبها",
+   "*مرة*"
+  ],
+  "x": 440,
+  "y": 360,
+  "size": 230,
+  "rot": -2,
+  "what": "a pen writes one card and the same card flies out to many phones"
+ }
+]
