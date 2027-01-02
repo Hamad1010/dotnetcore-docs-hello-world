@@ -4,7 +4,7 @@
 > and the `/yt-*` skills. Every title is checked against what is said and against `sources.md`.
 
 ## 1. Start here: the package I would publish
-The file `EP003-short.mp4` (LENGTH) · **pairing A** · the description of §4 · captions `subtitles.ar.srt` · no cards, no end screen ·
+The file `EP003-short.mp4` (2:43) · **pairing A** · the description of §4 · captions `subtitles.ar.srt` · no cards, no end screen ·
 **altered or synthetic content: Yes** (the cloned voice, `01-plan/06` §3) · not made for kids · Education.
 
 The long EP003 was never uploaded; this one takes its place.

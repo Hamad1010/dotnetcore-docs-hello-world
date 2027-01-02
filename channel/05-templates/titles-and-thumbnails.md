@@ -38,8 +38,8 @@ moments of the story, not one moment five times: a turning point, a number, a pl
 - **The words:** 2 to 4, in Arabic, true to the video, and sharing no word with the title they are paired with.
 
 **How it is made**
-1. The art: Canva's `generate-image`, 16:9, one call at a time. It often refuses for a few minutes ("must have required property 'jobId'"):
-   wait and send it again. Nothing about the channel or the owner goes in the prompt.
+1. The art: Canva's `generate-image`, 16:9. It takes one job at a time: while one is still being painted it refuses the next ("must
+   have required property 'jobId'"), so ask for the job until it is ready (1 to 5 minutes), then send the next. Nothing about the channel or the owner goes in the prompt.
 2. Place the pictures as page backgrounds in one Canva file, export PNG at 1920×1080, and keep them as
    `03-episodes/EP00N/thumbnails/art-1.jpg` … `art-5.jpg`.
 3. **Look at each one at full size:** a hidden face, a sixth finger, letters on a sign, a brand's shape. Blur a small stray mark; make the
