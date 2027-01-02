@@ -12,10 +12,11 @@ recordings and teasers: where they differ, framework v8 wins.
 
 ## Your next actions
 
-1. **Listen to the new EP001** (`EP001-short.mp4`, 3:12, 1 Jan 2027) and send the time of any line that sounds wrong.
-2. **Upload it** with `03-episodes/EP001-short/publish.md`, and decide about the old EP001, which is still live (unlisting keeps its link and numbers).
-3. **Upload the short EP006** (`EP006-short.mp4`, 2:31, approved 1 Jan 2027) with `03-episodes/EP006-short/publish.md`, after EP001.
-   **Hold the long EP003–EP006:** EP002–EP005 come back in the new format, then EP007–EP010.
+1. **Listen to the new EP001–EP005** once each (`EP00N-short.mp4`: 3:12, 2:53, 2:43, 2:52, 2:33) and send the time of any line that sounds wrong.
+   Claude can measure a voice, not hear it.
+2. **Pick one of the five thumbnails** for each episode, EP001–EP006 (`EP00N-short/out/thumbnails/1.jpg` … `5.jpg`, sent in the chat).
+3. **Upload them in order, EP001 to EP006**, each with its own `03-episodes/EP00N-short/publish.md`. Don't upload the long EP003–EP006.
+   The old EP001 and EP002 are still live: decide what happens to them (unlisting keeps the link and the numbers).
 4. **EP002's link**, and the first-week numbers of EP001 and EP002 (views, CTR, average view duration, the retention export).
 5. **The season 2 guides** were written for the long episodes: before they go on sale, send `season2-guides.zip` for a fact check.
 
