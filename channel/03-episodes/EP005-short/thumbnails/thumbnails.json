@@ -1,0 +1,61 @@
+[
+ {
+  "art": "art-1.jpg",
+  "lines": [
+   "*أربع*",
+   "بس"
+  ],
+  "x": 440,
+  "y": 350,
+  "size": 240,
+  "rot": -2,
+  "what": "four old jeeps in the sand at sunset, seen over a white shoulder"
+ },
+ {
+  "art": "art-2.jpg",
+  "lines": [
+   "من محطة",
+   "*بنزين*"
+  ],
+  "x": 440,
+  "y": 350,
+  "size": 240,
+  "rot": -2,
+  "what": "a thobe sleeve fills an old car at a red pump in old Jeddah"
+ },
+ {
+  "art": "art-3.jpg",
+  "lines": [
+   "*70* سنة",
+   "سوا"
+  ],
+  "x": 440,
+  "y": 350,
+  "size": 240,
+  "rot": -2,
+  "what": "a suit sleeve and a thobe sleeve shake over a toy jeep and coffee"
+ },
+ {
+  "art": "art-4.jpg",
+  "lines": [
+   "*غرزت؟*"
+  ],
+  "x": 440,
+  "y": 350,
+  "size": 240,
+  "rot": -2,
+  "what": "hands dig a car out of the sand, a jeep drives by far away"
+ },
+ {
+  "art": "art-5.jpg",
+  "lines": [
+   "خذ",
+   "*أربع*"
+  ],
+  "x": 440,
+  "y": 350,
+  "size": 240,
+  "rot": -2,
+  "what": "a tray of four desserts held out over a coffee shop counter"
+ }
+]

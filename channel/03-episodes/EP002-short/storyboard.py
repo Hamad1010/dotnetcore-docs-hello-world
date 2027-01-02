@@ -124,7 +124,10 @@ def scissors():
     a.person(560, G + 24, 430, None, **SARA, flip=True, z=6, poses=[(None, 'stand'), ('مو ضابط', 'shrug'), ('دوّرت في', 'walk', -160, 0.0), ('ما لقت', 'sad', -160)])
     a.draw(D.trousers(230, 370), -40, 0, 'ولبسها', d=0.4, wash_d=0.3, until='دوّرت في')
     a.text('مو ضابط', 75, -110, 120, 'مو ضابط', d=0.35, c=CORAL, until='دوّرت في')
-    a.draw(D.shelves(620, 560, 3), -740, G - 4, 'دوّرت في', dt=-0.1, d=0.5, wash_d=0.4)
+    a.draw(D.box(640, 560, CREAM, 10), -760, -150, 'السوق، ما', dt=-0.3, d=0.35, wash_d=0.3, z=2)
+    a.draw(D.rough([(-710, -96), (-170, -96)], 9), 0, 0, 'السوق، ما', dt=-0.15, d=0.2, z=3)
+    for i, col in enumerate((TEAL, OCHRE, ROSE)):  # a rail of trousers: none of them is the one
+        a.draw(D.trousers(150, 330, col), -700 + 180 * i, -90, 'السوق، ما', dt=0.14 * i, d=0.25, wash_d=0.2, z=4)
     a.text('السوق', -430, -230, 110, 'السوق، ما', d=0.3)
     a.cross(-430, 130, 460, 420, 'ما لقت', dt=0.1)
     # the scissors

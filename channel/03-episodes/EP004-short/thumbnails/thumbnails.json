@@ -1,0 +1,69 @@
+[
+ {
+  "art": "art-1.jpg",
+  "lines": [
+   "بدون *محامين*"
+  ],
+  "x": 960,
+  "y": 190,
+  "size": 230,
+  "rot": -2,
+  "shade": "top",
+  "dark": 0.6,
+  "what": "an old hand and a suit sleeve shake over one sheet of paper"
+ },
+ {
+  "art": "art-2.jpg",
+  "lines": [
+   "بدت",
+   "بـ*500* دولار"
+  ],
+  "x": 450,
+  "y": 390,
+  "size": 180,
+  "rot": -2,
+  "shade": "left",
+  "dark": 0.5,
+  "what": "two hands count a few notes in a basement shop"
+ },
+ {
+  "art": "art-3.jpg",
+  "lines": [
+   "القاضي",
+   "*اشترى*"
+  ],
+  "x": 390,
+  "y": 340,
+  "size": 210,
+  "rot": -2,
+  "shade": "left",
+  "dark": 0.6,
+  "what": "a judge, seen from the shoulders down, hugs a red carpet"
+ },
+ {
+  "art": "art-4.jpg",
+  "lines": [
+   "صفحة",
+   "*وشوي*"
+  ],
+  "x": 400,
+  "y": 350,
+  "size": 225,
+  "rot": -2,
+  "what": "an old hand signs one page beside keys and money"
+ },
+ {
+  "art": "art-5.jpg",
+  "lines": [
+   "قبلها",
+   "*بيوم*"
+  ],
+  "x": 340,
+  "y": 420,
+  "size": 260,
+  "rot": -2,
+  "shade": "left",
+  "dark": 0.55,
+  "what": "a wrapped box handed over early, a circled day on the calendar"
+ }
+]

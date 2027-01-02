@@ -1,0 +1,67 @@
+[
+ {
+  "art": "art-1.jpg",
+  "lines": [
+   "*1* ضد *150*"
+  ],
+  "x": 490,
+  "y": 230,
+  "size": 195,
+  "rot": -2,
+  "shade": "top",
+  "dark": 0.35,
+  "what": "a tiny green car in front of a giant black one, a skyline behind"
+ },
+ {
+  "art": "art-2.jpg",
+  "lines": [
+   "لف",
+   "*يمين*"
+  ],
+  "x": 320,
+  "y": 345,
+  "size": 235,
+  "rot": -2,
+  "shade": "left",
+  "dark": 0.6,
+  "what": "a thobe sleeve points from a car at a minaret and a grocery"
+ },
+ {
+  "art": "art-3.jpg",
+  "lines": [
+   "عطنا",
+   "*كاش*"
+  ],
+  "x": 320,
+  "y": 740,
+  "size": 215,
+  "rot": -2,
+  "shade": "left",
+  "dark": 0.6,
+  "what": "cash handed over to a driver"
+ },
+ {
+  "art": "art-4.jpg",
+  "lines": [
+   "*نجمة*",
+   "وحدة"
+  ],
+  "x": 420,
+  "y": 470,
+  "size": 280,
+  "rot": -2,
+  "what": "a phone with one lit star of five, outside bright shops"
+ },
+ {
+  "art": "art-5.jpg",
+  "lines": [
+   "*3.1* مليار",
+   "دولار"
+  ],
+  "x": 440,
+  "y": 300,
+  "size": 215,
+  "rot": -2,
+  "what": "a tower of money pushed toward a toy green car"
+ }
+]

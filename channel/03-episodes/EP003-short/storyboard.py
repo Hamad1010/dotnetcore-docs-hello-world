@@ -22,13 +22,14 @@ def road(p, n, w=1900):
 
 def giant(a, x, cue, s=1.9, label=True, **k):
     """The same big car, its wheels on the road; x = its left end."""
-    a.draw(D.smallcar(GIANT), x, G - 2, cue, s=s, flip=k.pop('flip', True), d=k.pop('d', 0.45), wash_d=0.35, **k)
+    flip = k.pop('flip', True)
+    a.draw(D.smallcar(GIANT), x + (420 * s if flip else 0), G - 2, cue, s=s, flip=flip, d=k.pop('d', 0.45), wash_d=0.35, **k)
     if label:
         a.label('أوبر', x + 210 * s, G - 172 * s - 62, cue, 78, dt=0.25 + k.get('dt', 0), **{q: v for q, v in k.items() if q == 'until'})
 
 
 def little(a, x, cue, s=0.75, **k):
-    a.draw(D.smallcar(LITTLE), x, G - 2, cue, s=s, d=k.pop('d', 0.35), wash_d=0.3, z=k.pop('z', 5), **k)
+    a.draw(D.smallcar(LITTLE), x + (420 * s if k.get('flip') else 0), G - 2, cue, s=s, d=k.pop('d', 0.35), wash_d=0.3, z=k.pop('z', 5), **k)
 
 
 def hook():
@@ -37,9 +38,9 @@ def hook():
     a.shot(None, 20, 10, 1.03, 0.3)
     a.ground(-1000, 1000, G)
     a.draw(D.skyline(1500), -760, G - 6, None, dt=0.1, d=0.6)
-    a.text('أغسطس 2013', 420, -240, 124, 'ألفين وثلاثطعش', dt=-0.3, d=0.5, c=CORAL)
+    a.text('أغسطس 2013', 420, -240, 124, 'ألفين وثلاثطعش', dt=-0.3, d=0.5, c=CORAL, until='وجوجل')
     giant(a, -760, 'أوبر توصل')
-    a.text('دبي', 480, 60, 120, 'دبي، وجوجل', d=0.25)
+    a.text('دبي', 470, -70, 130, 'دبي، وجوجل', d=0.25)
     for i, x in enumerate((180, 420, 660)):
         a.draw(D.stackcash(4 + i, 190), x, G - 4, 'ميتين وثمانية', dt=0.12 * i, d=0.3, wash_d=0.25, z=6)
     a.text('258 مليون دولار', -380, -250, 118, 'ميتين وثمانية', d=0.6, mark='258')
@@ -54,7 +55,7 @@ def hook():
     for i in range(24):
         b.draw(D.coin(38), -840 + (i % 8) * 88, 120 - (i // 8) * 84, 'أكثر من', dt=0.035 * i, d=0.1, wash_d=0.1, pop=i % 4 == 0, sound='none' if i % 4 else 'coin')
     b.text('+150', -500, -200, 170, 'مية وخمسين', d=0.35, c=CORAL, mark='150')
-    b.text('مين يكسب؟', 60, 60, 130, 'مين تتوقع', d=0.4, c=CORAL)
+    b.text('مين يكسب؟', 120, -60, 108, 'مين تتوقع', d=0.4, c=CORAL)
     # the giant buys it
     c.shot('بعد أقل', 20, 10, 1.02, 0.3, d=0.9)
     c.ground(-1000, 1000, G, 'بعد أقل')
@@ -86,7 +87,7 @@ def start():
     a.person(560, G + 24, 420, 'مدثر', dt=-0.15, c=MUD, tie=True, flip=True, z=6, poses=[(None, 'wave')])
     a.names('مدثر شيخة', 'Mudassir Sheikha', 560, -130, 'مدثر', None, size=84)
     a.person(-560, G + 24, 420, 'وماغنوس', dt=-0.15, c=MAG, tie=True, z=6, poses=[(None, 'wave')])
-    a.names('ماغنوس أولسون', 'Magnus Olsson', -560, -130, 'وماغنوس', None, size=84)
+    a.names('ماغنوس أولسون', 'Magnus Olsson', -540, -130, 'وماغنوس', None, size=72)
     # always travelling
     b.shot('كانوا مستشارين', 20, 10, 1.02, 0.3, d=0.9)
     b.ground(-1000, 1000, G, 'كانوا مستشارين')
@@ -94,7 +95,7 @@ def start():
     b.person(380, G + 24, 410, 'كانوا مستشارين', dt=0.12, c=MAG, tie=True, flip=True, z=5, poses=[(None, 'hold'), ('وما يدرون', 'look'), ('بتجي أو', 'shrug')])
     b.draw(D.briefcase(), 130, 220, 'مستشارين، وشغلهم', d=0.3, wash_d=0.25)
     b.draw(D.paperplane(1.7), 300, -170, 'كله سفر', dt=-0.2, d=0.3, wash_d=0.25, z=7, moves=[dict(cue='كله سفر', dt=0.1, x=-900, y=-90, d=1.1)])
-    b.text('كله سفر', -350, -230, 120, 'كله سفر', d=0.35, until='ويحجزون سيارة')
+    b.text('كله سفر', -330, -30, 120, 'كله سفر', d=0.35, until='ويحجزون سيارة')
     b.draw(D.smallcar(GREY), -700, G - 2, 'ويحجزون سيارة', s=0.95, d=0.4, wash_d=0.3, opacity=0.5)
     b.text('بتجي؟', -500, 90, 130, 'بتجي أو', d=0.25, c=CORAL)
     b.text('ولا لا؟', -180, 90, 110, 'أو لا', dt=0.15, d=0.25, font='note')
@@ -102,11 +103,11 @@ def start():
     c.shot('فسووا موقع', 20, 10, 1.02, -0.3, d=0.9)
     c.ground(-1000, 1000, G, 'فسووا موقع')
     c.draw(D.laptop(430), 260, 130, 'فسووا موقع', dt=0.05, d=0.4, wash_d=0.35)
-    c.text('احجز سيارة', 480, -60, 104, 'يحجز لك', d=0.4)
+    c.text('احجز سيارة', 475, 0, 72, 'يحجز لك', d=0.4, halo=False, z=6)
     little(c, -130, 'سيارة توصل', s=0.9, dt=-0.1)
     c.text('ما كملوا سنتين', 430, -230, 100, 'وما كملوا', d=0.5, font='note')
-    c.door(-560, -170, 420, 580, NAVY, [dict(cue='عند الباب', to=1, dt=0.0, d=0.5)], cue='إلا والعملاق', dt=-0.1, d=0.4)
-    c.text('العملاق', -560, -240, 116, 'إلا والعملاق', dt=0.15, d=0.35, c=CORAL)
+    c.door(-560, -130, 420, 540, NAVY, [dict(cue='عند الباب', to=1, dt=0.0, d=0.5)], cue='إلا والعملاق', dt=-0.1, d=0.4)
+    c.text('العملاق', -560, -240, 108, 'إلا والعملاق', dt=0.15, d=0.35, c=CORAL)
     # everything it had
     d.shot('فلوسه أكثر', 20, 10, 1.02, 0.3, d=0.9)
     d.ground(-1000, 1000, G, 'فلوسه أكثر')
@@ -127,7 +128,7 @@ def start():
     e.text('نفس لعبته؟', -80, -240, 124, 'نفس لعبته', d=0.4, until='فهم غيّروا')
     e.cross(560, 320, 360, 230, 'بتخسر', until='فهم غيّروا')
     e.text('بتخسر', 550, 110, 116, 'بتخسر', d=0.25, c=CORAL, until='فهم غيّروا')
-    e.draw(D.uturn(420, 250, CORAL), 60, 80, 'فهم غيّروا', d=0.4, wash_d=0.3)
+    e.draw(D.uturn(360, 200, CORAL), 0, 70, 'فهم غيّروا', d=0.4, wash_d=0.3)
     e.text('غيّروا اللعبة', -60, -230, 170, 'غيّروا اللعبة', d=0.45, c=CORAL, mark='غيّروا')
     return p
 
@@ -175,7 +176,7 @@ def address():
     d.text('خرايطهم', 560, 320, 104, 'خرايطهم بنفسهم', d=0.35)
     d.text('2015', -60, -250, 130, 'ألفين وخمسطعش', d=0.4, c=CORAL)
     d.names('عنواني', 'Enwani', -520, -230, 'اسمها عنواني', None, size=124, dt=0.15, mark='عنواني')
-    d.text('شركة سعودية', -470, 0, 92, 'شركة من', d=0.5, font='note')
+    d.text('شركة سعودية', -470, 40, 76, 'شركة من', d=0.5, font='note')
     d.draw(D.house(), -780, 120, 'نوصل لبيتك', dt=-0.3, d=0.35, wash_d=0.3)
     little(d, -180, 'نوصل لبيتك', s=0.8, dt=-0.2, moves=[dict(cue='نوصل لبيتك', dt=0.1, x=-190, d=0.9)])
     return p
@@ -216,22 +217,22 @@ def cash():
     # no billions needed
     d.shot('شفت وش', 20, 10, 1.02, -0.3, d=0.9)
     d.ground(-1000, 1000, G, 'شفت وش')
-    for i, (w, x) in enumerate((('خريطة', 600), ('كاش', 380), ('رقم', 180), ('كابتن', -20))):
-        d.label(w, x, 60 + 80 * (i % 2), 'شفت وش', 70, dt=0.12 * i)
+    for i, (w, x) in enumerate((('خريطة', 680), ('كاش', 430), ('رقم', 190), ('كابتن', -60))):
+        d.label(w, x, -30, 'شفت وش', 58, dt=0.12 * i)
     for i, x in enumerate((-880, -670)):
         d.draw(D.stackcash(6 + i, 190), x, G - 4, 'تحتاج مليارات', dt=0.1 * i - 0.1, d=0.3, wash_d=0.25)
     d.cross(-670, 230, 470, 380, 'مليارات. تحتاج', dt=0.1)
     d.person(-260, G + 24, 400, 'واحد عايش', dt=-0.1, c=MUD, z=6, poses=[(None, 'stand'), ('وفاهم وش', 'think')])
-    d.draw(D.house(), 200, 190, 'عايش هنا', dt=0.1, d=0.3, wash_d=0.25)
+    d.draw(D.house(), 200, 125, 'عايش هنا', dt=0.1, d=0.3, wash_d=0.25)
     d.text('واحد فاهم الناس', -60, -210, 130, 'وفاهم وش', d=0.5, c=CORAL, mark='فاهم')
     # the word for it
     e.shot('هذا اسمه', 20, 10, 1.02, 0.3, d=0.9)
     e.ground(-1000, 1000, G, 'هذا اسمه')
-    e.text('تموضع', 60, -220, 230, 'اسمه تموضع', d=0.4, c=CORAL, mark='تموضع')
+    e.text('تموضع', -60, -190, 195, 'اسمه تموضع', d=0.4, c=CORAL, mark='تموضع')
     e.person(430, G + 24, 400, 'وش يجي', c=GUEST, flip=True, z=6, poses=[(None, 'think'), ('ولما يسمع', 'look'), ('يفهموني', 'cheer')])
     e.text('وش يجي في راسه؟', -60, 20, 96, 'وش يجي', dt=0.1, d=0.6, font='note', until='ولما يسمع')
     little(e, -760, 'يسمع كريم', s=0.9, dt=-0.2, flip=True)
-    e.says('هذولي يفهموني', -40, 80, 650, 200, 'هذولي', 104, 'right', c=CHAT, mark='يفهموني')
+    e.says('هذولي يفهموني', -60, 80, 700, 190, 'هذولي', 90, 'right', c=CHAT, mark='يفهموني')
     # how far it went
     f.shot('وصاروا أكثر', 20, 10, 1.02, -0.3, d=0.8)
     f.ground(-1000, 1000, G, 'وصاروا أكثر')
@@ -247,9 +248,9 @@ def cash():
     giant(g, -900, 'جات الصفقة', s=1.4, dt=-0.2)
     little(g, 330, 'جات الصفقة', s=0.95)
     g.draw(D.arrow([(0, 0), (150, -46), (290, 0)], 42), -240, 260, 'جات الصفقة', dt=0.2, d=0.3, wash_d=0.25)
-    g.text('+11 مليار ريال', 340, 20, 120, 'إحدعش مليار', d=0.5, c=CORAL, mark='11 مليار')
-    g.label('كريم', 530, 190, 'وحتى الاسم', 84, dt=0.1)
-    g.ring(530, 190, 360, 180, 'بقى مثل', d=0.3)
+    g.text('+11 مليار ريال', 340, -20, 120, 'إحدعش مليار', d=0.5, c=CORAL, mark='11 مليار')
+    g.label('كريم', 530, 160, 'وحتى الاسم', 84, dt=0.1)
+    g.ring(530, 160, 330, 160, 'بقى مثل', d=0.3)
     return p
 
 
@@ -258,7 +259,7 @@ def close():
     a, b, c, d, e, f, g = road(p, 7)
     a.shot(None, 20, 10, 1.03, -0.3)
     a.ground(-1000, 1000, G)
-    a.text('دورك', 620, -200, 110, 'دورك', d=0.3, c=CORAL)
+    a.text('دورك', 620, -200, 110, 'دورك', d=0.3, c=CORAL, until='لا تنزّل')
     a.draw(D.shop(260, 220, TEAL), 480, G - 4, None, d=0.4, dt=0.2)
     a.person(400, G + 24, 320, None, dt=0.3, c=YOU, flip=True, z=6, poses=[(None, 'look'), ('لا تنزّل', 'stand'), ('هذي لعبته', 'shrug')])
     a.draw(D.shop(700, 560, NAVY), -860, G - 4, 'محل أكبر', dt=-0.1, d=0.5, wash_d=0.4)
