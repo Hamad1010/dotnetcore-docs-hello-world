@@ -16,9 +16,9 @@ is the owner's decision; unlisting it keeps its link and its numbers.
 ### The three pairings to test first
 | # | Title | Thumbnail |
 |---|---|---|
-| A | 55 موظف يخدمون 450 مليون إنسان.. كيف سووها؟ (`title.py`: 98/100) | Prompt 2, «كمبيوتر واحد بس» |
-| B | الشركة اللي ما عطته وظيفة.. اشترت اللي بناه بعدها! (66: no number in it) | Prompt 1, «قالوا له: لا» |
-| C | تجاوب على «كم السعر؟» 40 مرة في اليوم؟ اكتبها مرة وارتاح! (98) | Prompt 3, «راحت ساعتين» |
+| A | 55 موظف يخدمون 450 مليون إنسان.. كيف سووها؟ (`title.py`: 98/100) | Image 2, «كمبيوتر واحد بس» |
+| B | الشركة اللي ما عطته وظيفة.. اشترت اللي بناه بعدها! (66: no number in it) | Image 1, «قالوا له: لا» |
+| C | تجاوب على «كم السعر؟» 40 مرة في اليوم؟ اكتبها مرة وارتاح! (98) | Image 3, «راحت ساعتين» |
 
 A title and its thumbnail share no word. The number after each title is its length.
 
@@ -66,27 +66,15 @@ A title and its thumbnail share no word. The number after each title is its leng
 «8 مليون» = 450 ÷ 55; «أكثر من مليونين جوال على جهاز واحد» = 2,277,845 connections, January 2012; «خمسة.. يمكن عشرة» = Koum's own words;
 «40 مرة» and «ساعتين» are the video's example.
 
-## 3. Thumbnails: 3 prompts for an image generator
+## 3. Thumbnails: five finished images
+`out/thumbnails/1.jpg` … `5.jpg` (1920×1080, sent to the owner), made from `thumbnails/art-*.jpg` and the words in `thumbnails/thumbnails.json`:
+`node scripts/thumbwords.cjs EP001-short` in `04-studio` makes them again. No face, no head, no logo.
 
-**Prompt 1 · «قالوا له: لا»**
-"Aspect ratio 16:9. First-person point of view, looking down at two hands. The hands hold a job application paper with a big red rejection
-stamp mark on it, the sleeves of a simple blue shirt visible at the wrists, NO FACES, no heads in the frame. In the background, the closed
-glass door of a tall navy office building, slightly out of focus, no logos and no signs. Blend of soft watercolor painting and anime
-illustration style, warm and cozy lighting. With bold Arabic text: 'قالوا له: لا'. Render only the text listed. Do not add any other
-placeholder fields."
-
-**Prompt 2 · «كمبيوتر واحد بس»**
-"Aspect ratio 16:9. Close torso shot from behind the shoulder, the head and face completely cropped out of the frame. Two hands tighten a
-bolt on a single tall blue computer cabinet with small green lights, and hundreds of thin glowing threads run from it to countless tiny
-phones floating in the distance, NO FACES. A small, simple office at night with one warm desk lamp, no logos. Blend of soft watercolor
-painting and anime illustration style, warm and cozy lighting. With bold Arabic text: 'كمبيوتر واحد بس'. Render only the text listed. Do
-not add any other placeholder fields."
-
-**Prompt 3 · «راحت ساعتين»**
-"Aspect ratio 16:9. First-person point of view, traditional white thobe sleeves, two hands typing on a phone that lies on a small shop
-counter, dozens of empty chat bubbles rising out of the screen and filling the air, NO FACES, no heads in the frame. In the background,
-shelves of a small cozy shop and a wall clock. No logos, no app icons. Blend of soft watercolor painting and anime illustration style,
-warm and cozy lighting. With bold Arabic text: 'راحت ساعتين'. Render only the text listed. Do not add any other placeholder fields."
+1. «قالوا له: لا»: two hands hold a job application with a red stamp, a closed glass door behind
+2. «كمبيوتر واحد بس»: one blue computer cabinet in a small night office, glowing threads going out to countless phones
+3. «راحت ساعتين»: a phone in two thobe sleeves, a flood of empty chat bubbles in a small perfume shop
+4. «55 شخص بس»: a small row of desks at night, the lights of a whole world in the window
+5. «اكتبها مرة»: a pen writes one card and the same card flies out to many phones
 
 ## 4. Description (`/yt-seo`)
 ```

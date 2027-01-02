@@ -12,9 +12,9 @@ The file `EP006-short.mp4` (2:31) · **pairing A** · the description of §4 · 
 ### The three pairings to test first
 | # | Title | Thumbnail |
 |---|---|---|
-| A | 10 أيام في الحبس.. وراح المقابلة بنفس ملابسه وانقبل! | Prompt 1, «سؤالين بس» |
-| B | ترسل سيرتك وما أحد يرد؟ جرب سؤال كريس! | Prompt 2, «اسأله واسكت» |
-| C | كان ينام هو وولده في حمّام محطة.. وبعدها فتح شركة باسمه! | Prompt 3, «بنفس ملابسه» |
+| A | 10 أيام في الحبس.. وراح المقابلة بنفس ملابسه وانقبل! | Image 1, «سؤالين بس» |
+| B | ترسل سيرتك وما أحد يرد؟ جرب سؤال كريس! | Image 2, «اسأله واسكت» |
+| C | كان ينام هو وولده في حمّام محطة.. وبعدها فتح شركة باسمه! | Image 3, «بنفس ملابسه» |
 
 ### 1 · من الصفر · The underdog story
 1. فلوسه ما تكفيه وما يعرف أحد.. سأل سؤالين ودخل عالم الأسهم! (58)
@@ -60,27 +60,15 @@ The file `EP006-short.mp4` (2:31) · **pairing A** · the description of §4 · 
 «1987» = the year of Gardner Rich; «باب مكتب الأسهم» = the interviews Bridges arranged; «كيف جبت أول عميل؟» is our example. No title promises
 money or a job.
 
-## 3. Thumbnails: 3 prompts for an image generator
+## 3. Thumbnails: five finished images
+`out/thumbnails/1.jpg` … `5.jpg` (1920×1080, sent to the owner), made from `thumbnails/art-*.jpg` and the words in `thumbnails/thumbnails.json`:
+`node scripts/thumbwords.cjs EP006-short` in `04-studio` makes them again. No face, no head, no logo.
 
-**Prompt 1 · «سؤالين بس»**
-"Aspect ratio 16:9. Over-the-shoulder close-up from just behind a man's shoulder, the frame cut at the shoulder line so that his head and
-face are completely out of the frame, NO FACES. His hand, in the frayed cuff of a worn grey jacket, points politely toward a gleaming red
-sports car with no logos or badges. The driver is seen only from the chest down: a dark suit and one hand holding car keys. Background: a
-hospital car park in the early 1980s, warm late-afternoon sun, long soft shadows. Blend of soft watercolor painting and anime illustration
-style, warm and cozy lighting. With bold Arabic text: 'سؤالين بس'. Render only the text listed. Do not add any other placeholder fields."
-
-**Prompt 2 · «اسأله واسكت»**
-"Aspect ratio 16:9. First-person point of view across a small cafe table. The viewer's two hands, traditional white thobe sleeves, hold a small
-notebook and a pen, ready to write. Opposite, a man in a white thobe is seen only from the chest to the table, his hands open in the middle of
-explaining, head and face completely cropped out, NO FACES. Two small finjan cups of Arabic coffee between them, warm lamp light. Blend of
-soft watercolor painting and anime illustration style, warm and cozy lighting. With bold Arabic text: 'اسأله واسكت'. Render only the text
-listed. Do not add any other placeholder fields."
-
-**Prompt 3 · «بنفس ملابسه»**
-"Aspect ratio 16:9. Close torso shot of a man standing in front of a tall glass office door, framed from the shoulders down, head and face
-completely cropped out, NO FACES. He wears a crumpled jacket and casual trousers and holds a small folder. Background: a polished office lobby in the early 1980s, warm morning light, no logos. Blend of soft watercolor painting and
-anime illustration style, warm and cozy lighting. With bold Arabic text: 'بنفس ملابسه'. Render only the text listed. Do not add any other
-placeholder fields."
+1. «سؤالين بس»: a worn grey cuff points politely at a gleaming red sports car
+2. «اسأله واسكت»: a small notebook and two finjan cups on a cafe table, thobe sleeves
+3. «بنفس ملابسه»: a crumpled jacket in front of a tall office door, seen from the shoulders down
+4. «10 أيام حبس»: a hand on the bars of a cell door, morning light outside
+5. «هو وولده»: a father's hand holds a child's hand beside an old suitcase
 
 ## 4. Description (`/yt-seo`)
 ```

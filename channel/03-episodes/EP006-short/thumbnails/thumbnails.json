@@ -1,0 +1,62 @@
+[
+ {
+  "art": "art-1.jpg",
+  "lines": [
+   "*سؤالين*",
+   "بس"
+  ],
+  "x": 440,
+  "y": 360,
+  "size": 220,
+  "rot": -2,
+  "what": "a worn grey cuff points politely at a gleaming red sports car"
+ },
+ {
+  "art": "art-2.jpg",
+  "lines": [
+   "اسأله",
+   "*واسكت*"
+  ],
+  "x": 440,
+  "y": 360,
+  "size": 220,
+  "rot": -2,
+  "what": "a small notebook and two finjan cups on a cafe table, thobe sleeves"
+ },
+ {
+  "art": "art-3.jpg",
+  "lines": [
+   "بنفس",
+   "*ملابسه*"
+  ],
+  "x": 440,
+  "y": 360,
+  "size": 210,
+  "rot": -2,
+  "what": "a crumpled jacket in front of a tall office door, seen from the shoulders down"
+ },
+ {
+  "art": "art-4.jpg",
+  "lines": [
+   "*10* أيام",
+   "حبس"
+  ],
+  "x": 440,
+  "y": 360,
+  "size": 220,
+  "rot": -2,
+  "what": "a hand on the bars of a cell door, morning light outside"
+ },
+ {
+  "art": "art-5.jpg",
+  "lines": [
+   "هو",
+   "*وولده*"
+  ],
+  "x": 440,
+  "y": 360,
+  "size": 230,
+  "rot": -2,
+  "what": "a father's hand holds a child's hand beside an old suitcase"
+ }
+]

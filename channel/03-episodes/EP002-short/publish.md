@@ -4,7 +4,7 @@
 > and the `/yt-*` skills. Every title is checked against what is said and against `sources.md`.
 
 ## 1. Start here: the package I would publish
-The file `EP002-short.mp4` (LENGTH) · **pairing A** · the description of §4 · captions `subtitles.ar.srt` · no cards, no end screen ·
+The file `EP002-short.mp4` (2:53) · **pairing A** · the description of §4 · captions `subtitles.ar.srt` · no cards, no end screen ·
 **altered or synthetic content: Yes** (the cloned voice, `01-plan/06` §3) · not made for kids · Education.
 
 **The old «الملف 02» is live since 31 Oct 2026.** This is a new upload: YouTube cannot swap a video's file. What happens to the old one is the
@@ -16,7 +16,7 @@ owner's decision; unlisting it keeps its link and its numbers.
 | # | Title | Thumbnail |
 |---|---|---|
 | A | 10 دقايق بس قدام المسؤولة.. وطلعت بطلب لـ7 فروع! (48) | Image 2, «قصّتها بيدها» |
-| B | تخاف من كلمة «لا»؟ هذي سمعتها سبع سنين! (39) | Image 1, «شقّوا كرتها» |
+| B | تخاف من كلمة «لا»؟ هذي سمعتها 7 سنين! (37) | Image 1, «شقّوا كرتها» |
 | C | وظيفتك عادية؟ فيها شي ينفعك وأنت ما تدري! (41) | Image 5, «موهبتك هنا» |
 
 A title and its thumbnail share no word. The number after each title is its length.
@@ -33,7 +33,7 @@ A title and its thumbnail share no word. The number after each title is its leng
 7. تحس إن شهادتك ما نفعتك؟ شوف وش سوّت بياعة الفاكس! (49)
 8. وظيفتك عادية؟ فيها شي ينفعك وأنت ما تدري! (41)
 9. «أنا ما عندي موهبة».. اسأل ثلاثة يعرفونك وشوف ردهم! (51)
-10. تخاف من كلمة «لا»؟ هذي سمعتها سبع سنين! (39)
+10. تخاف من كلمة «لا»؟ هذي سمعتها 7 سنين! (37)
 11. تشتغل شغلة ما تحبها؟ يمكن هي اللي تعلمك أهم شي! (47)
 12. أم لأربع عيال وتقول «ما عندي خبرة»؟ أنتِ تديرين فريق! (53)
 

@@ -5,8 +5,8 @@
    "*أربع*",
    "بس"
   ],
-  "x": 440,
-  "y": 350,
+  "x": 390,
+  "y": 730,
   "size": 240,
   "rot": -2,
   "what": "four old jeeps in the sand at sunset, seen over a white shoulder"
@@ -17,9 +17,9 @@
    "من محطة",
    "*بنزين*"
   ],
-  "x": 440,
-  "y": 350,
-  "size": 240,
+  "x": 430,
+  "y": 330,
+  "size": 180,
   "rot": -2,
   "what": "a thobe sleeve fills an old car at a red pump in old Jeddah"
  },
@@ -40,9 +40,9 @@
   "lines": [
    "*غرزت؟*"
   ],
-  "x": 440,
-  "y": 350,
-  "size": 240,
+  "x": 320,
+  "y": 250,
+  "size": 190,
   "rot": -2,
   "what": "hands dig a car out of the sand, a jeep drives by far away"
  },

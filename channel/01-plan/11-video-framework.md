@@ -285,11 +285,11 @@ Each trap goes through five steps, so it is clear and not just a warning:
 
 ### 3.13 The publish kit (new in v4)
 **v7 (the owner's brief, 17 Nov 2026), every episode from EP006:** `publish.md` opens with **30 story-driven titles in 4–5
-groups and 3 image-generation prompts for thumbnails**, as [`05-templates/titles-and-thumbnails.md`](../05-templates/titles-and-thumbnails.md)
+groups and 5 finished thumbnail images** (the owner's rule, 2 Jan 2027; 3 prompts before it), as [`05-templates/titles-and-thumbnails.md`](../05-templates/titles-and-thumbnails.md)
 says (the formula, the words never to use, the owner's golden examples, the prompt's exact form: watercolour and anime,
 no face and no head, a sleeve for a Saudi character, 2–4 Arabic words). It is written once the script is approved;
 descriptions (`/yt-seo`), tags and chapters (`/yt-chapters`) follow the recording. Shorts stay paused (v5.3). The studio's
-own thumbnail (`thumbs.json`, `npm run thumbs`) is retired: the owner makes thumbnails from the prompts.
+own thumbnail (`thumbs.json`, `npm run thumbs`) is retired: the art comes from Canva, the words from `04-studio/scripts/thumbwords.cjs`.
 *Before v7 (v5.3–v6): no thumbnails; the kit was titles, descriptions, tags, chapters and the pinned comment. What
 follows is the earlier guidance; it still holds where the template doesn't say otherwise.*
 Every full script comes with `publish.md` and three thumbnail images, so the owner judges the whole package:
@@ -603,6 +603,9 @@ costs only that page; `node scripts/render.mjs EP00N --pages=hook,door2` renders
 still being drawn. A change in the studio's code, `channel.json` or `_assets/sketch` makes every page new.
 
 ## 7. Changelog
+
+- **v8.1 · 2 Jan 2027.** From the owner: every episode comes with **5 finished thumbnail images** to choose from, in place of 3 prompts
+  (§3.13, `05-templates/titles-and-thumbnails.md` part 2). EP002–EP005 made again in v8.
 
 - **v8 · 1 Jan 2027.** From the owner, after a content creator's advice and two trials of EP006: one story, one idea, about
   3 minutes, in the owner's cloned voice, for the whole channel (§A). Gone: the map and the corridor, 4–8 stories, the self-check,

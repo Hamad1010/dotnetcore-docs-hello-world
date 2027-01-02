@@ -19,7 +19,7 @@ One story, one idea, 2:30–3:15, the owner's cloned voice, no other episode nam
 4. **Voice:** `python3 06-tools/clone_voice.py EP00N`; copy `audio/timings.json` to `sync/`; last scene `minSeconds` = its length + 3.3.
 5. **Pages:** `storyboard.py` on one road (`EP001-short` is the model), `check_cues.py`, `npm run layout`, stills of every beat, the render.
 6. **Check the file**, send the owner the video with the script, and ask for the seconds of any line that sounds wrong: Claude cannot hear it.
-7. **Publish kit:** 30 titles, 3 thumbnail prompts, description, chapters, tags; no end screen to another file is needed in the video.
+7. **Publish kit:** 30 titles, 5 finished thumbnail images to choose from, description, chapters, tags; no end screen to another file is needed in the video.
 Sections 3, 4 and 6 below are the long format and the owner's own recordings (EP001–EP006): use them only when the owner asks for that.
 
 ## 1. Pick the lesson
@@ -64,10 +64,10 @@ framework: our facts, our dialect, our structure win where they differ.
 - **Before the script:** `/yt-script`: five hooks for part 1 off its 21 formulas, scored with `hookscore.py`. The
   tool reads English words only, so score a faithful English rendering of each Arabic hook and show both; show the
   owner the top two with their panels and the formula each uses. Mark `[ON SCREEN: …]` on every beat of the draft.
-- **Titles and thumbnails (v7, from EP006):** 30 story-driven titles in 4–5 groups and 3 image-generation prompts, as
+- **Titles and thumbnails (the owner's rule, 2 Jan 2027):** 30 story-driven titles in 4–5 groups and 5 finished thumbnail images, as
   `channel/05-templates/titles-and-thumbnails.md` says; every title through `title.py` (report its characters; the
-  tool's English-only warnings don't apply), then the three pairings to test first (a title and a prompt that share no
-  word). Example: `03-episodes/EP006/publish.md`.
+  tool's English-only warnings don't apply), then the three pairings to test first (a title and a picture that share no
+  word). Example: `03-episodes/EP002-short/publish.md` and its `thumbnails/`.
 - **After the recording:** `/yt-edit`: `deadair.py` on the cleaned scenes' transcript as a second check on dead air,
   fillers and retakes the cleaner missed.
 - **Before the upload:** `/yt-chapters` (its three rules on our chapter list) and `/yt-seo` (the description's first
@@ -82,8 +82,8 @@ framework: our facts, our dialect, our structure win where they differ.
 - Narration: simple Saudi white dialect, told as a story to people in front of you, with conviction; short
   sentences; no fluff, no hype, no promises of money. Each point ends in a business result, with one "small move,
   big impact". Every step has a first move that costs nothing.
-- Write the publish kit with the draft (framework §3.13): `publish.md` opens with the 30 titles and the 3 thumbnail
-  prompts (the template above); descriptions, tags and the pinned comment follow. **No Shorts** until the owner decides
+- Write the publish kit with the draft (framework §3.13): `publish.md` opens with the 30 titles and the 5 thumbnail
+  images (the template above); descriptions, tags and the pinned comment follow. **No Shorts** until the owner decides
   (no `--shorts`); no studio thumbnail (`thumbs.json`, `npm run thumbs` are retired).
 - From EP006 (framework v7): tell it the way the owner's favourite creators do (§3.19), with two or three ⟪مساحتك⟫
   slots for the owner's own story (§3.21). The look is `sketchbook`. No presenter (§3.20, the owner's call).

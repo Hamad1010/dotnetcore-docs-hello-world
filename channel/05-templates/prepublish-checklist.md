@@ -10,7 +10,7 @@
 - [ ] Length 2:30–3:15 (framework v8) · captions correct · no other episode named, no question at the end
 
 ## Upload (YouTube Studio)
-- [ ] Title (3 options in Test & Compare) · Thumbnail (3 variants)
+- [ ] Title (3 options in Test & Compare) · Thumbnail (the owner's pick of the 5; up to 3 in the test)
 - [ ] Description from `publish.md` + `chapters.txt` pasted
 - [ ] Subtitles: `subtitles.ar.srt` uploaded as Arabic
 - [ ] Not made for kids · Education · Arabic · altered/synthetic: **Yes** for the cloned voice (`01-plan/06` §3)

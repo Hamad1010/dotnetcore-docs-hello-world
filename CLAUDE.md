@@ -15,7 +15,7 @@ Read [`channel/00-START-HERE.md`](channel/00-START-HERE.md) first. It is the map
 |---|---|
 | `channel/01-plan/` | Strategy: blueprint, mistakes to avoid, viral playbook, growth, marketing, policy/legal, coaching roadmap, setup, voice, **video framework** |
 | `channel/02-lessons/` | The tracker (`lessons.csv`, one row per video) and its readable catalog; `_archive-ei/` = the earlier emotional-intelligence catalog |
-| `channel/03-episodes/EPxxx/` | One folder per video: `script-draft.md` (what the owner approves), then `episode.json` (the single source of truth after approval), `script.md`, `sources.md`, the publish kit (`publish.md`, `thumbs.json`), `audio/` and `out/` (both git-ignored) |
+| `channel/03-episodes/EPxxx/` | One folder per video: `script-draft.md` (what the owner approves), then `episode.json` (the single source of truth after approval), `script.md`, `sources.md`, the publish kit (`publish.md`, `thumbnails/`), `audio/` and `out/` (both git-ignored) |
 | `channel/04-studio/` | Remotion project that turns `episode.json` into the video, thumbnail, subtitles and chapters |
 | `channel/05-templates/` | Templates and checklists |
 | `channel/06-tools/` | Scripts: catalog builder, draft length check, transcript tools, the guide and store builders |
@@ -78,10 +78,11 @@ film made famous is checked in the news of the time. Never invent people, quotes
 10. **Keep the tracker true:** update `channel/02-lessons/lessons.csv` (`status`, `episode`, dates, results) whenever an episode changes state.
 11. **Cost discipline:** no paid API calls unless the owner configured a key. Preview with `npm run preview` before a full render.
 12. **The YouTube agent, from the script to the publish (the owner's rule, Nov 2026):** the `youtube-agent` plugin (`.claude/settings.json`; skills `/yt-*`) runs at every stage of every episode: `/yt-script` scores the hooks before a script is written, `/yt-package` the titles, `/yt-edit` the recording's transcript, `/yt-chapters` and `/yt-seo` the publish kit, `/yt-comment`, `/yt-retention` and `/yt-audit` after the upload (how, step by step: the `/new-episode` skill, §2b). Its voice file is `channel/01-plan/14-youtube-voice.md` (copy it to `~/.claude/youtube/voice.md`). Where it differs from these rules, these rules win.
-13. **No Shorts** until the owner decides (Nov 2026): don't design, render or plan them. **Thumbnails came back on 17 Nov
-    2026 as image prompts:** every publish kit from EP006 has 30 story-driven titles and 3 image-generation prompts for
-    the owner's image generator, as `channel/05-templates/titles-and-thumbnails.md` says (no face or head, ever). The
-    studio no longer renders a thumbnail (`npm run render` makes one only with `--thumb`).
+13. **No Shorts** until the owner decides (Nov 2026): don't design, render or plan them. **Every episode comes with 30 story-driven
+    titles and 5 finished thumbnail images to choose from** (the owner's rule, 2 Jan 2027: "from now on, generate 5 thumbnail
+    images for each episode, so that i choose from"; before it, 3 prompts), as `channel/05-templates/titles-and-thumbnails.md`
+    says (no face or head, ever). The art is made in Canva and kept in the episode's `thumbnails/`; the Arabic words are added
+    here (`04-studio/scripts/thumbwords.cjs`), never by the image generator. Never a render frame as a thumbnail.
 
 ## Producing an episode (the `/new-episode` skill automates this)
 
@@ -102,7 +103,8 @@ node scripts/render.mjs EP00N --pages=hook,turn    # only these pages' pictures;
 #    channel.json or _assets/sketch renews them all
 npm run render -- EP00N --captions         # only the captions and chapters (works from sync/ after a reset)
 # 3) check the file (length, -14 LUFS, no frozen stretch, every word heard), then send the owner the video and the script
-# the publish kit: 30 titles + 3 thumbnail prompts (05-templates/titles-and-thumbnails.md)
+# the publish kit: 30 titles + 5 thumbnail images (05-templates/titles-and-thumbnails.md)
+node scripts/thumbwords.cjs EP00N            # the words on the five pictures → out/thumbnails/1.jpg … 5.jpg
 ```
 
 **When the owner records their own voice** (EP001–EP006): `build_booth.py EP00N` fills the Booth, `clean_recording.py EP00N <recording>` cuts,
