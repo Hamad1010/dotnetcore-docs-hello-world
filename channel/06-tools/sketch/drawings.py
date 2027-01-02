@@ -1467,3 +1467,137 @@ def smallphones(n=5, gap=86, w=52, h=96):
         a.line(rounded(k * gap, 8 * (k % 2), w, h, 10), w=4.5, close=True, twice=False).line([(k * gap + w * 0.36, h - 10 + 8 * (k % 2)), (k * gap + w * 0.64, h - 10 + 8 * (k % 2))], w=3, twice=False)
         a.wash([rounded(k * gap, 8 * (k % 2), w, h, 10)], (BLUE, TEAL, OCHRE, ROSE, GREEN)[k % 5], a=0.6, dx=1, dy=1)
     return a
+
+
+# ---- EP002–EP005 in the v8 format
+def fax():
+    """An old fax machine: 340 x 240, its handset on the left and a sheet coming out."""
+    a = Art().line([(120, 96), (132, 0), (290, 0), (300, 96)], w=5).line([(156, 30), (262, 30)], w=3, twice=False, a=0.6).line([(154, 56), (240, 56)], w=3, twice=False, a=0.6)
+    body = [(14, 112), (44, 92), (322, 92), (338, 222), (0, 222)]
+    a.line(body, w=6, close=True).line(rounded(22, 110, 66, 96, 20), w=5, close=True).line(rect(112, 116, 90, 34), w=4, close=True, twice=False)
+    keys = [ellipse(226 + 32 * i, 128 + 30 * j, 9) for i in range(3) for j in range(3)]
+    for q in keys:
+        a.line(q, w=3, close=True, twice=False)
+    a.wash([body], SAND, a=0.9, dx=3, dy=3).wash([[(120, 96), (132, 0), (290, 0), (300, 96)]], (252, 247, 236), a=0.95, dx=2, dy=2, clean=True, edge=0.1)
+    return a.wash([rounded(22, 110, 66, 96, 20)], GREY, a=0.7, dx=1, dy=1).wash([rect(112, 116, 90, 34)], TEAL, a=0.75, dx=1, dy=1)
+
+
+def scissors(s=1.0):
+    """Open scissors, the screw at (0, 0), the points to the left: about 330 wide."""
+    a = Art()
+    for k in (1, -1):
+        blade = [(20 * s, 8 * k * s), (-190 * s, -58 * k * s), (-178 * s, -30 * k * s), (10 * s, 26 * k * s)]
+        ring = ellipse(108 * s, 52 * k * s, 48 * s, 32 * s)
+        a.line(blade, w=5, close=True).line(ring, w=10, close=True).line([(14 * s, 14 * k * s), (66 * s, 34 * k * s)], w=10, twice=False)
+        a.wash([blade], GREY, a=0.66, dx=1, dy=1).wash([ring], CORAL, a=0.7, dx=1, dy=1, holes=[ellipse(108 * s, 52 * k * s, 34 * s, 20 * s)])
+    return a.line(ellipse(0, 0, 8 * s), w=5, close=True, twice=False)
+
+
+def trousers(w=210, h=340, c=CREAM, cut=False):
+    """A pair of trousers; `cut` = the feet are gone (the first try with the scissors)."""
+    b = h * (0.72 if cut else 1.0)
+    p = [(w * 0.14, 0), (w * 0.86, 0), (w, b), (w * 0.64, b), (w * 0.5, h * 0.34), (w * 0.36, b), (0, b)]
+    a = Art().line(p, w=5.5, close=True).line([(w * 0.12, h * 0.09), (w * 0.88, h * 0.09)], w=4, twice=False).line([(w * 0.5, h * 0.09), (w * 0.5, h * 0.26)], w=3, twice=False, a=0.7)
+    if cut:
+        a.coral([(-14, b + 14), (w * 0.38, b + 14)], w=5, twice=False).coral([(w * 0.62, b + 14), (w + 14, b + 14)], w=5, twice=False)
+    return a.wash([p], c, a=0.85, dx=3, dy=3)
+
+
+def jeep(c=OLIVE):
+    """A 1950s jeep: 400 wide, wheels on y = 0, nose to the left."""
+    body = [(10, -70), (14, -126), (140, -136), (150, -134), (392, -134), (392, -64), (10, -60)]
+    a = Art().line(body, w=6, close=True).line([(146, -136), (168, -214), (386, -214), (390, -134)], w=5.5).line([(262, -212), (262, -134)], w=4.5, twice=False).line([(262, -134), (262, -68)], w=3.5, twice=False)
+    a.line(ellipse(34, -104, 12), w=4, close=True, twice=False)
+    wheels = [ellipse(92, -48, 48), ellipse(318, -48, 48)]
+    for q, x in zip(wheels, (92, 318)):
+        a.line(q, w=7, close=True).line(ellipse(x, -48, 18), w=4, close=True, twice=False)
+    a.wash([body, [(146, -136), (168, -214), (386, -214), (390, -134)]], c, a=0.82, dx=2, dy=2, holes=[[(172, -204), (254, -204), (254, -142), (158, -142)], [(270, -204), (378, -204), (382, -142), (270, -142)]])
+    return a.wash(wheels, INK, a=0.66, dx=1, dy=1, holes=[ellipse(92, -48, 20), ellipse(318, -48, 20)])
+
+
+def pump(c=RED):
+    """An old petrol pump on y = 0: 190 wide with its hose, 400 tall."""
+    b = rounded(0, -300, 130, 300, 14)
+    a = Art().line(b, w=6, close=True).line(ellipse(65, -350, 46), w=5.5, close=True).line(ellipse(65, -226, 40), w=4.5, close=True, twice=False).line([(65, -226), (88, -246)], w=5, twice=False).line([(18, -150), (112, -150)], w=4, twice=False)
+    a.line(spline([(130, -200), (186, -150), (176, -40), (150, -96), (146, -180)]), w=7, twice=False)
+    return a.wash([b], c, a=0.84, dx=3, dy=3, holes=[ellipse(65, -226, 40)]).wash([ellipse(65, -350, 46)], YELLOW, a=0.85, dx=2, dy=2)
+
+
+def gavel():
+    """A judge's gavel over its block: 330 x 210."""
+    h = [(36, 46), (78, 4), (168, 92), (126, 134)]
+    a = Art().line(h, w=6, close=True).line([(62, 72), (106, 30)], w=4, twice=False).line([(100, 108), (144, 66)], w=4, twice=False).line([(140, 80), (320, 196)], w=14, twice=False)
+    a.line(rounded(0, 176, 190, 34, 8), w=5.5, close=True)
+    return a.wash([h, rounded(0, 176, 190, 34, 8)], (150, 98, 62), a=0.86, dx=2, dy=2)
+
+
+def carpet(c=RED, l=400, r=52):
+    """A rolled carpet lying on y = 0."""
+    p = [(r, 0), (l, 0), (l, -2 * r), (r, -2 * r)]
+    a = Art().line([(r, 0), (l, 0)], w=6).line([(r, -2 * r), (l, -2 * r)], w=6).line(spline([(l, -2 * r), (l + r * 0.5, -r), (l, 0)]), w=6).line(ellipse(r, -r, r * 0.62, r), w=6, close=True).line(ellipse(r, -r, r * 0.32, r * 0.55), w=4, close=True, twice=False)
+    for x in (0.34, 0.42, 0.82, 0.90):
+        a.line(spline([(l * x, -2 * r), (l * x + r * 0.4, -r), (l * x, 0)]), w=4, twice=False, c=OCHRE)
+    return a.wash([p, spline([(l, -2 * r), (l + r * 0.5, -r), (l, 0)]), ellipse(r, -r, r * 0.62, r)], c, a=0.84, dx=2, dy=2)
+
+
+def pin(c=CORAL, s=1.0):
+    """A map pin, its point at (0, 0), 150 tall."""
+    p = spline([(0, 0), (-46 * s, -78 * s), (-40 * s, -128 * s), (0, -150 * s), (40 * s, -128 * s), (46 * s, -78 * s), (0, 0)])
+    return Art().line(p, w=6, close=True).line(ellipse(0, -100 * s, 17 * s), w=4.5, close=True, twice=False).wash([p], c, a=0.9, dx=2, dy=2, holes=[ellipse(0, -100 * s, 17 * s)])
+
+
+def sofa(c=TEAL):
+    """A sofa on y = 0: 360 wide."""
+    back, seat = rounded(40, -190, 280, 120, 26), rounded(18, -104, 324, 84, 20)
+    a = Art().line(back, w=5.5, close=True).line(seat, w=5.5, close=True).line([(180, -186), (180, -40)], w=3.5, twice=False).line([(50, -20), (50, 0)], w=8, twice=False).line([(310, -20), (310, 0)], w=8, twice=False)
+    return a.wash([back, seat], c, a=0.8, dx=3, dy=3)
+
+
+def cupboard(w=210, h=340, c=OCHRE):
+    """A wooden cupboard on y = 0."""
+    a = Art().line(rect(0, -h, w, h - 16), w=6, close=True).line([(w / 2, -h), (w / 2, -16)], w=4.5, twice=False).line(rect(w * 0.10, -h * 0.92, w * 0.30, h * 0.72), w=3.5, close=True, twice=False).line(rect(w * 0.60, -h * 0.92, w * 0.30, h * 0.72), w=3.5, close=True, twice=False)
+    a.line([(w * 0.44, -h * 0.5), (w * 0.44, -h * 0.42)], w=6, twice=False).line([(w * 0.56, -h * 0.5), (w * 0.56, -h * 0.42)], w=6, twice=False).line([(16, -16), (16, 0)], w=8, twice=False).line([(w - 16, -16), (w - 16, 0)], w=8, twice=False)
+    return a.wash([rect(0, -h, w, h - 16)], c, a=0.84, dx=3, dy=3)
+
+
+def mosque(c=CREAM):
+    """A neighbourhood mosque on y = 0: 430 wide, its minaret 520 tall."""
+    hall, dome = rect(110, -230, 320, 230), spline([(170, -230), (176, -310), (270, -374), (364, -310), (370, -230)])
+    mina = [(20, 0), (20, -400), (80, -400), (80, 0)]
+    top = [(12, -400), (50, -520), (88, -400)]
+    a = Art().line(hall, w=5.5, close=True).line(dome, w=5.5).line(mina, w=5.5, close=True).line(top, w=5, close=True).line([(8, -316), (92, -316)], w=6, twice=False).line([(270, -374), (270, -410)], w=4, twice=False)
+    doors = [spline([(x, 0), (x, -96), (x + 36, -136), (x + 72, -96), (x + 72, 0)]) for x in (140, 234, 328)]
+    for q in doors:
+        a.line(q, w=4.5, twice=False)
+    return a.wash([hall, mina], c, a=0.92, dx=2, dy=2).wash([dome + [(170, -230)], top], TEAL, a=0.72, dx=2, dy=2).wash(doors, OCHRE, a=0.7, dx=1, dy=1)
+
+
+def shop(w=380, h=300, c=CORAL, lit=True):
+    """A small shop on y = 0 with a striped awning and a lit window."""
+    a = Art().line(rect(0, -h, w, h), w=6, close=True).line(rect(w * 0.08, -h * 0.52, w * 0.50, h * 0.36), w=4.5, close=True).line(rect(w * 0.68, -h * 0.56, w * 0.22, h * 0.56), w=4.5, close=True)
+    y0, y1, n = -h * 0.86, -h * 0.62, 7
+    strips = [[(-14 + (w + 28) * k / n, y1), (w * k / n, y0), (w * (k + 1) / n, y0), (-14 + (w + 28) * (k + 1) / n, y1)] for k in range(n)]
+    a.line([(0, y0), (w, y0), (w + 14, y1), (-14, y1)], w=5, close=True)
+    for q in strips[1:]:
+        a.line([q[1], q[0]], w=3.5, twice=False)
+    a.wash([rect(0, -h, w, h)], SAND, a=0.62, dx=3, dy=3).wash([q for k, q in enumerate(strips) if k % 2 == 0], c, a=0.88, dx=1, dy=1)
+    return a.wash([rect(w * 0.08, -h * 0.52, w * 0.50, h * 0.36)], YELLOW if lit else GREY, a=0.72, dx=1, dy=1).wash([rect(w * 0.68, -h * 0.56, w * 0.22, h * 0.56)], TEAL, a=0.7, dx=1, dy=1)
+
+
+def streetmap(w=620, h=420, c=(214, 226, 200)):
+    """A map of a quarter: blocks, streets, one blue line."""
+    a = Art().line(rect(0, 0, w, h), w=6, close=True)
+    for x in (0.24, 0.52, 0.78):
+        a.line([(w * x, 0), (w * (x - 0.05), h)], w=4, twice=False)
+    for y in (0.30, 0.64):
+        a.line([(0, h * y), (w, h * (y + 0.05))], w=4, twice=False)
+    a.line(spline([(w * 0.02, h * 0.86), (w * 0.30, h * 0.80), (w * 0.60, h * 0.90), (w * 0.98, h * 0.78)]), w=9, twice=False, c=BLUE)
+    return a.wash([rect(0, 0, w, h)], c, a=0.85, dx=3, dy=3)
+
+
+def torncard(w=300, h=180):
+    """A business card torn in two."""
+    l = [(0, 0), (w * 0.46, 0), (w * 0.40, h * 0.3), (w * 0.50, h * 0.55), (w * 0.42, h), (0, h)]
+    r = [(w * 0.60, -14), (w * 1.06, 10), (w * 1.02, h + 8), (w * 0.54, h - 12), (w * 0.62, h * 0.50), (w * 0.52, h * 0.26)]
+    a = Art().line(l, w=5, close=True).line(r, w=5, close=True).line([(w * 0.08, h * 0.34), (w * 0.32, h * 0.34)], w=4, twice=False).line([(w * 0.08, h * 0.60), (w * 0.34, h * 0.60)], w=3, twice=False).line([(w * 0.70, h * 0.40), (w * 0.94, h * 0.43)], w=3, twice=False)
+    return a.wash([l, r], CREAM, a=0.95, dx=2, dy=2, clean=True, edge=0.12)
